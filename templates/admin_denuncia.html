@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analisar denúncia | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px;
+            background: #eff8f3;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.08);
+        }
+
+        h1 {
+            color: #285b42;
+            margin-top: 0;
+        }
+
+        .campo {
+            margin: 22px 0;
+        }
+
+        .campo strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #426b55;
+        }
+
+        .conteudo {
+            padding: 14px;
+            border-radius: 9px;
+            background: #f3f8f4;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbded1;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .aviso {
+            padding: 13px;
+            margin: 20px 0;
+            background: #fff8df;
+            color: #765b1b;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .mensagem {
+            padding: 13px;
+            margin: 15px 0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .erro {
+            background: #fdeaea;
+            color: #a33333;
+        }
+
+        .sucesso {
+            background: #e5f5e9;
+            color: #286442;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #39845c;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2d704d;
+        }
+
+        .voltar {
+            display: block;
+            margin-top: 20px;
+            color: #39845c;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>📋 Analisar denúncia</h1>
+
+        <p>
+            Consulte as informações e registre sua decisão
+            sobre a denúncia recebida.
+        </p>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="mensagem {{ categoria }}">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="campo">
+            <strong>Número da denúncia</strong>
+
+            <div class="conteudo">
+                {{ denuncia.id }}
+            </div>
+        </div>
+
+        <div class="campo">
+            <strong>Ouvinte denunciado</strong>
+
+            <div class="conteudo">
+                {{ denuncia.ouvinte }}
+            </div>
+        </div>
+
+        <div class="campo">
+            <strong>Motivo da denúncia</strong>
+
+            <div class="conteudo">
+                {{ denuncia.motivo }}
+            </div>
+        </div>
+
+        <div class="campo">
+            <strong>Descrição apresentada</strong>
+
+            <div class="conteudo">
+                {% if denuncia.descricao %}
+                    {{ denuncia.descricao }}
+                {% else %}
+                    Nenhuma descrição adicional foi informada.
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="campo">
+            <strong>Status atual</strong>
+
+            <div class="conteudo">
+                {{ denuncia.status }}
+            </div>
+        </div>
+
+        <div class="aviso">
+            ⚠️ Uma denúncia não provoca suspensão automática.
+            Analise as informações antes de tomar uma decisão.
+        </div>
+
+        {% if denuncia.status == 'pendente' %}
+
+            <form
+                method="POST"
+                action="{{ url_for('admin_decidir_denuncia', denuncia_id=denuncia.id) }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ token }}"
+                >
+
+                <label for="acao">Decisão administrativa</label>
+
+                <select id="acao" name="acao" required>
+                    <option value="">Selecione uma decisão</option>
+                    <option value="suspender">
+                        Denúncia procedente — suspender ouvinte
+                    </option>
+                    <option value="rejeitar">
+                        Denúncia improcedente — não suspender
+                    </option>
+                </select>
+
+                <label for="observacao">
+                    Observação do administrador (opcional)
+                </label>
+
+                <textarea
+                    id="observacao"
+                    name="observacao"
+                    maxlength="1000"
+                    placeholder="Registre uma justificativa ou observação..."
+                ></textarea>
+
+                <button type="submit">
+                    Registrar decisão
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="aviso">
+                Esta denúncia já foi analisada. Não é possível registrar
+                outra decisão.
+            </div>
+
+            {% if denuncia.observacao_admin %}
+                <div class="campo">
+                    <strong>Observação do administrador</strong>
+
+                    <div class="conteudo">
+                        {{ denuncia.observacao_admin }}
+                    </div>
+                </div>
+            {% endif %}
+
+        {% endif %}
+
+        <a
+            href="{{ url_for('admin_painel') }}"
+            class="voltar"
+        >
+            Voltar ao painel administrativo
+        </a>
+
+    </main>
+
+</body>
+</html>

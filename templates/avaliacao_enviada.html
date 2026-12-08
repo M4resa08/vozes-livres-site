@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avaliação enviada | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eff8f3;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .cartao {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            text-align: center;
+        }
+
+        .icone {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #285b42;
+            font-size: 25px;
+        }
+
+        p {
+            color: #647d6d;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 25px;
+            border-radius: 12px;
+            background: #39845c;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: #2d704d;
+        }
+
+        .botao-denunciar {
+            background: #fff1e8;
+            color: #9b4b32;
+            margin-right: 5px;
+        }
+
+        .botao-denunciar:hover {
+            background: #f9dfd2;
+        }
+
+        .texto-denuncia {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f5ef;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 450px) {
+            .botao-denunciar {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cartao">
+
+        <div class="icone">💚</div>
+
+        <h1>Obrigado pela avaliação!</h1>
+
+        <p>
+            Sua opinião foi registrada com sucesso.
+            Ela contribui para tornar o Vozes Livres
+            um espaço cada vez melhor de escuta e acolhimento.
+        </p>
+
+        <p>
+            Esperamos que você se sinta acolhido(a)
+            sempre que precisar.
+        </p>
+
+        <div class="texto-denuncia">
+            <strong>Algo aconteceu durante o atendimento?</strong>
+
+            <p>
+                Se desejar, você também pode registrar uma denúncia
+                sobre o comportamento do ouvinte.
+            </p>
+
+            <a
+                href="{{ url_for('denunciar', conversa_id=conversa_id) }}"
+                class="botao-denunciar"
+            >
+                ⚠️ Denunciar ouvinte
+            </a>
+        </div>
+
+        <a href="{{ url_for('inicio') }}">
+            Voltar ao início
+        </a>
+
+    </main>
+
+</body>
+</html>

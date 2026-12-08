@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avaliação | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eff8f3;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .cartao {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            text-align: center;
+        }
+
+        .icone {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 25px;
+            color: #285b42;
+        }
+
+        .descricao {
+            margin-bottom: 20px;
+            color: #647d6d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .mensagem-incentivo {
+            padding: 14px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: #eff9f2;
+            color: #39704f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .estrelas {
+            display: flex;
+            justify-content: center;
+            flex-direction: row-reverse;
+            gap: 8px;
+            margin: 25px 0 10px;
+        }
+
+        .estrelas input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .estrelas label {
+            color: #d5ddd7;
+            font-size: 42px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .estrelas label:hover,
+        .estrelas label:hover ~ label,
+        .estrelas input:checked ~ label {
+            color: #f3bd48;
+        }
+
+        .estrelas input:focus-visible + label {
+            outline: 2px solid #39845c;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .legenda {
+            min-height: 20px;
+            margin-bottom: 25px;
+            color: #718679;
+            font-size: 13px;
+        }
+
+        .campo-comentario {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .campo-comentario label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 13px;
+            resize: vertical;
+            border: 1px solid #cbded1;
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        textarea:focus {
+            outline: 2px solid #a9d8b9;
+            border-color: #39845c;
+        }
+
+        .contador {
+            display: block;
+            margin-top: 6px;
+            text-align: right;
+            color: #718679;
+            font-size: 12px;
+        }
+
+        .botao {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #39845c;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background: #2d704d;
+        }
+
+        .privacidade {
+            margin-top: 18px;
+            color: #718679;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .erro {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fff0ed;
+            color: #9c4037;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .cartao {
+                padding: 25px 20px;
+            }
+
+            .estrelas label {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cartao">
+
+        <div class="icone">🌿</div>
+
+        <h1>Como foi seu acolhimento?</h1>
+
+        <p class="descricao">
+            Esperamos que você tenha encontrado um espaço de escuta,
+            respeito e acolhimento.
+        </p>
+
+        <div class="mensagem-incentivo">
+            💚 Sua opinião é importante! Ela ajuda a melhorar o
+            Vozes Livres e a construir um ambiente cada vez mais acolhedor.
+        </div>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="erro">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ token }}"
+            >
+
+            <p><strong>Como você avalia o atendimento?</strong></p>
+
+            <div class="estrelas">
+
+                <input
+                    type="radio"
+                    id="estrela5"
+                    name="nota"
+                    value="5"
+                    required
+                >
+                <label for="estrela5" title="Excelente">★</label>
+
+                <input
+                    type="radio"
+                    id="estrela4"
+                    name="nota"
+                    value="4"
+                >
+                <label for="estrela4" title="Muito bom">★</label>
+
+                <input
+                    type="radio"
+                    id="estrela3"
+                    name="nota"
+                    value="3"
+                >
+                <label for="estrela3" title="Bom">★</label>
+
+                <input
+                    type="radio"
+                    id="estrela2"
+                    name="nota"
+                    value="2"
+                >
+                <label for="estrela2" title="Regular">★</label>
+
+                <input
+                    type="radio"
+                    id="estrela1"
+                    name="nota"
+                    value="1"
+                >
+                <label for="estrela1" title="Ruim">★</label>
+
+            </div>
+
+            <div class="legenda" id="legenda">
+                Selecione uma quantidade de estrelas.
+            </div>
+
+            <div class="campo-comentario">
+
+                <label for="comentario">
+                    Deseja deixar um comentário? (opcional)
+                </label>
+
+                <textarea
+                    id="comentario"
+                    name="comentario"
+                    maxlength="500"
+                    placeholder="Conte como foi sua experiência..."
+                ></textarea>
+
+                <span class="contador" id="contador">
+                    0/500 caracteres
+                </span>
+
+            </div>
+
+            <button type="submit" class="botao">
+                Enviar avaliação
+            </button>
+
+        </form>
+
+        <p class="privacidade">
+            Sua avaliação não exibirá seu código anônimo ao ouvinte.
+            Não informe dados pessoais no comentário.
+            Seja sincero e respeitoso ao compartilhar sua experiência.
+        </p>
+
+    </main>
+
+    <script>
+
+        const estrelas = document.querySelectorAll(
+            'input[name="nota"]'
+        );
+
+        const legenda = document.getElementById("legenda");
+
+        const comentarios = document.getElementById("comentario");
+
+        const contador = document.getElementById("contador");
+
+        const mensagens = {
+            1: "Sentimos muito que sua experiência não tenha sido boa.",
+            2: "Obrigado por compartilhar sua opinião.",
+            3: "Agradecemos sua avaliação!",
+            4: "Que bom que sua experiência foi positiva!",
+            5: "Ficamos felizes que você tenha gostado do acolhimento!"
+        };
+
+        estrelas.forEach(function(estrela) {
+
+            estrela.addEventListener("change", function() {
+
+                legenda.textContent = mensagens[this.value];
+
+            });
+
+        });
+
+        comentarios.addEventListener("input", function() {
+
+            contador.textContent =
+                this.value.length + "/500 caracteres";
+
+        });
+
+    </script>
+
+</body>
+</html>

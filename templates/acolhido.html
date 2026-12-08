@@ -10,6 +10,59 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .orientacoes-acolhimento {
+            background: #effaf4;
+            border: 1px solid #ccebd8;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 22px 0;
+            text-align: left;
+        }
+
+        .orientacoes-acolhimento h2 {
+            color: #276749;
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        .orientacao-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 14px 0;
+            color: #41634f;
+            line-height: 1.5;
+        }
+
+        .orientacao-item span {
+            font-size: 20px;
+        }
+
+        .aviso-limites {
+            background: #fff8e8;
+            border: 1px solid #f0dfb3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .aviso-limites strong {
+            color: #805b18;
+        }
+
+        .aviso-limites p {
+            color: #6c5833;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .pergunta-sentimento {
+            line-height: 1.6;
+        }
+    </style>
 </head>
 
 <body>
@@ -44,6 +97,64 @@
                 <p class="texto-pequeno">
                     Não precisamos saber seu nome, e-mail ou matrícula.
                 </p>
+
+            </div>
+
+            <!-- ORIENTAÇÕES ANTES DO ACOLHIMENTO -->
+
+            <div class="orientacoes-acolhimento">
+
+                <h2>Antes de continuar, saiba que ♡</h2>
+
+                <div class="orientacao-item">
+                    <span>♡</span>
+                    <p>
+                        <strong>Você está no controle.</strong>
+                        Participar é uma escolha sua. Você pode cancelar
+                        a espera quando desejar.
+                    </p>
+                </div>
+
+                <div class="orientacao-item">
+                    <span>🔒</span>
+                    <p>
+                        <strong>Proteja sua privacidade.</strong>
+                        Evite compartilhar endereço, telefone, senhas,
+                        documentos ou outras informações pessoais.
+                    </p>
+                </div>
+
+                <div class="orientacao-item">
+                    <span>💬</span>
+                    <p>
+                        <strong>Fale no seu tempo.</strong>
+                        Você pode conversar sobre o que está sentindo,
+                        sem obrigação de contar algo que não deseja.
+                    </p>
+                </div>
+
+                <div class="orientacao-item">
+                    <span>🤝</span>
+                    <p>
+                        <strong>Você será ouvido com respeito.</strong>
+                        O objetivo é oferecer escuta e apoio entre estudantes,
+                        sem julgamentos.
+                    </p>
+                </div>
+
+                <div class="aviso-limites">
+
+                    <strong>Uma informação importante:</strong>
+
+                    <p>
+                        O Vozes Livres oferece acolhimento entre estudantes
+                        e não substitui acompanhamento psicológico,
+                        atendimento médico ou serviços de emergência.
+                        Se estiver em perigo imediato, procure ajuda
+                        profissional ou um serviço de emergência.
+                    </p>
+
+                </div>
 
             </div>
 

@@ -10,6 +10,93 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .secao-privacidade {
+            margin-top: 45px;
+            padding: 30px;
+            background: #effaf4;
+            border: 1px solid #ccebd8;
+            border-radius: 18px;
+        }
+
+        .secao-privacidade h2 {
+            color: #276749;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .introducao-privacidade {
+            text-align: center;
+            color: #52705d;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .item-privacidade {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .item-privacidade h3 {
+            color: #276749;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .item-privacidade p {
+            color: #52665a;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .aviso-importante {
+            background: #fff8e8;
+            border: 1px solid #f0dfb3;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .aviso-importante h3 {
+            color: #805b18;
+            margin-top: 0;
+        }
+
+        .aviso-importante p {
+            color: #6c5833;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .botao-voltar {
+            display: block;
+            width: fit-content;
+            margin: 20px auto 0;
+            color: #276749;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .botao-voltar:hover {
+            text-decoration: underline;
+        }
+
+        .link-privacidade {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .link-privacidade:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
@@ -91,11 +178,105 @@
             <span>Seus sentimentos merecem ser ouvidos.</span>
         </section>
 
+        <!-- SEÇÃO DE PRIVACIDADE E SEGURANÇA -->
+
+        <section class="secao-privacidade" id="privacidade">
+
+            <h2>Segurança, anonimato e privacidade ♡</h2>
+
+            <p class="introducao-privacidade">
+                O Vozes Livres busca oferecer um ambiente de respeito,
+                acolhimento e confiança. Conheça alguns cuidados importantes
+                antes de participar.
+            </p>
+
+            <div class="item-privacidade">
+
+                <h3>♡ Acolhimento anônimo</h3>
+
+                <p>
+                    Para solicitar acolhimento, não é necessário realizar
+                    cadastro. O estudante recebe um código temporário de
+                    identificação para participar da conversa.
+                </p>
+
+            </div>
+
+            <div class="item-privacidade">
+
+                <h3>♡ Respeito e confidencialidade</h3>
+
+                <p>
+                    As conversas devem ser conduzidas com respeito.
+                    Não compartilhe mensagens, relatos ou informações
+                    pessoais de outros participantes.
+                </p>
+
+            </div>
+
+            <div class="item-privacidade">
+
+                <h3>♡ Proteja suas informações</h3>
+
+                <p>
+                    Evite compartilhar endereço, telefone, senhas,
+                    documentos ou outros dados pessoais durante o atendimento.
+                </p>
+
+            </div>
+
+            <div class="item-privacidade">
+
+                <h3>♡ Denúncias e segurança</h3>
+
+                <p>
+                    Caso aconteça alguma situação inadequada durante o
+                    atendimento, o estudante pode denunciar o ouvinte.
+                    A equipe responsável poderá analisar a denúncia
+                    e tomar as providências necessárias.
+                </p>
+
+            </div>
+
+            <div class="item-privacidade">
+
+                <h3>♡ Um espaço de apoio entre estudantes</h3>
+
+                <p>
+                    Os ouvintes oferecem escuta e apoio, mas não substituem
+                    psicólogos, médicos ou outros profissionais especializados.
+                </p>
+
+            </div>
+
+            <div class="aviso-importante">
+
+                <h3>Importante: você não precisa enfrentar uma emergência sozinho.</h3>
+
+                <p>
+                    O Vozes Livres não é um serviço de emergência nem substitui
+                    atendimento profissional. Se você estiver em perigo imediato
+                    ou precisar de ajuda urgente, procure um adulto de confiança,
+                    os serviços de emergência ou atendimento de saúde.
+                </p>
+
+            </div>
+
+            <a href="#"
+               class="botao-voltar">
+                Voltar ao início ↑
+            </a>
+
+        </section>
+
     </main>
 
     <footer>
         <p>Vozes Livres © 2026 — Sua voz merece ser ouvida.</p>
-        <a href="#">Privacidade e segurança</a>
+
+        <a href="#privacidade" class="link-privacidade">
+            Privacidade e segurança
+        </a>
     </footer>
 
 </body>

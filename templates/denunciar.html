@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Denunciar ouvinte | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eff8f3;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .cartao {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+        }
+
+        .icone {
+            font-size: 38px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #285b42;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        p {
+            color: #647d6d;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .introducao {
+            text-align: center;
+        }
+
+        .orientacao {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #eff9f2;
+            border: 1px solid #d4eadb;
+        }
+
+        .orientacao h2 {
+            margin: 0 0 8px;
+            color: #34704e;
+            font-size: 15px;
+        }
+
+        .orientacao p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        label {
+            display: block;
+            margin: 22px 0 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbded1;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus,
+        textarea:focus {
+            border-color: #39845c;
+            box-shadow: 0 0 0 2px #d9f0e2;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .observacao {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #718679;
+        }
+
+        .contador {
+            display: block;
+            margin-top: 6px;
+            text-align: right;
+            font-size: 12px;
+            color: #718679;
+        }
+
+        .aviso {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #fff8df;
+            color: #765b1b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button,
+        .voltar {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .botao-enviar {
+            background: #39845c;
+            color: white;
+        }
+
+        .botao-enviar:hover {
+            background: #2d704d;
+        }
+
+        .voltar {
+            background: #edf4ef;
+            color: #426b55;
+        }
+
+        .erro {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fff0ed;
+            color: #a33b32;
+            font-size: 13px;
+        }
+
+        .privacidade {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #718679;
+        }
+
+        /* Janela personalizada de confirmação */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgba(20, 45, 32, 0.55);
+        }
+
+        .modal[hidden] {
+            display: none;
+        }
+
+        .modal-conteudo {
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+            text-align: center;
+        }
+
+        .modal-icone {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .modal-conteudo h2 {
+            margin: 0 0 12px;
+            color: #285b42;
+            font-size: 21px;
+        }
+
+        .modal-conteudo p {
+            margin-bottom: 22px;
+        }
+
+        .modal-botoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .botao-cancelar {
+            background: #edf4ef;
+            color: #426b55;
+        }
+
+        .botao-confirmar {
+            background: #39845c;
+            color: white;
+        }
+
+        .botao-confirmar:hover {
+            background: #2d704d;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 500px) {
+            .cartao {
+                padding: 25px 20px;
+            }
+
+            .modal-conteudo {
+                padding: 23px;
+            }
+
+            .modal-botoes {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cartao">
+
+        <div class="icone">⚠️</div>
+
+        <h1>Denunciar ouvinte</h1>
+
+        <p class="introducao">
+            Sua segurança é importante para nós.
+            Conte o que aconteceu para que a equipe do
+            Vozes Livres possa analisar a situação.
+        </p>
+
+        <div class="orientacao">
+
+            <h2>Quando realizar uma denúncia?</h2>
+
+            <p>
+                Você pode denunciar situações de desrespeito,
+                constrangimento, comentários inadequados,
+                pressão para compartilhar informações pessoais
+                ou qualquer comportamento que tenha causado
+                desconforto durante o atendimento.
+            </p>
+
+        </div>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="erro">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" id="form-denuncia">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ token }}"
+            >
+
+            <label for="motivo">
+                Qual é o motivo da denúncia?
+            </label>
+
+            <select
+                name="motivo"
+                id="motivo"
+                required
+            >
+                <option value="">Selecione uma opção</option>
+
+                {% for motivo in motivos %}
+                    <option value="{{ motivo }}">
+                        {{ motivo }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label for="descricao">
+                Conte o que aconteceu (opcional)
+            </label>
+
+            <textarea
+                name="descricao"
+                id="descricao"
+                maxlength="1000"
+                placeholder="Descreva a situação, se desejar..."
+            ></textarea>
+
+            <span class="contador" id="contador">
+                0/1000 caracteres
+            </span>
+
+            <div class="observacao">
+                Não inclua senhas, endereços ou outros dados pessoais
+                desnecessários. Máximo de 1.000 caracteres.
+            </div>
+
+            <div class="aviso">
+                💚 Sua denúncia será encaminhada para análise da
+                equipe responsável. O envio não provoca suspensão
+                automática do ouvinte. A equipe avaliará a situação
+                antes de tomar qualquer medida.
+            </div>
+
+            <div class="botoes">
+
+                <button
+                    type="submit"
+                    class="botao-enviar"
+                    id="botao-enviar"
+                >
+                    Enviar denúncia
+                </button>
+
+                <a
+                    href="{{ url_for('inicio') }}"
+                    class="voltar"
+                >
+                    Voltar ao início
+                </a>
+
+            </div>
+
+        </form>
+
+        <p class="privacidade">
+            O ouvinte denunciado não terá acesso à sua identidade
+            por meio desta página. Sua denúncia será tratada
+            pela equipe responsável.
+        </p>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+
+    <div
+        class="modal"
+        id="modal-confirmacao"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-modal"
+        aria-describedby="texto-modal"
+        hidden
+    >
+
+        <div class="modal-conteudo">
+
+            <div class="modal-icone">🌿</div>
+
+            <h2 id="titulo-modal">
+                Confirmar denúncia
+            </h2>
+
+            <p id="texto-modal">
+                Deseja realmente enviar esta denúncia
+                para análise da equipe do Vozes Livres?
+            </p>
+
+            <div class="modal-botoes">
+
+                <button
+                    type="button"
+                    class="botao-cancelar"
+                    id="botao-cancelar"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="botao-confirmar"
+                    id="botao-confirmar"
+                >
+                    Confirmar envio
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const descricao = document.getElementById("descricao");
+        const contador = document.getElementById("contador");
+
+        const formulario = document.getElementById("form-denuncia");
+
+        const modal = document.getElementById("modal-confirmacao");
+        const botaoCancelar = document.getElementById("botao-cancelar");
+        const botaoConfirmar = document.getElementById("botao-confirmar");
+        const botaoEnviar = document.getElementById("botao-enviar");
+
+        let envioConfirmado = false;
+
+        descricao.addEventListener("input", function() {
+
+            contador.textContent =
+                descricao.value.length + "/1000 caracteres";
+
+        });
+
+        formulario.addEventListener("submit", function(evento) {
+
+            if (envioConfirmado) {
+                return;
+            }
+
+            evento.preventDefault();
+
+            modal.hidden = false;
+            botaoCancelar.focus();
+
+        });
+
+        botaoCancelar.addEventListener("click", function() {
+
+            modal.hidden = true;
+            botaoEnviar.focus();
+
+        });
+
+        botaoConfirmar.addEventListener("click", function() {
+
+            envioConfirmado = true;
+
+            botaoConfirmar.disabled = true;
+            botaoConfirmar.textContent = "Enviando...";
+
+            formulario.requestSubmit();
+
+        });
+
+        modal.addEventListener("click", function(evento) {
+
+            if (evento.target === modal) {
+                modal.hidden = true;
+                botaoEnviar.focus();
+            }
+
+        });
+
+        document.addEventListener("keydown", function(evento) {
+
+            if (evento.key === "Escape" && !modal.hidden) {
+                modal.hidden = true;
+                botaoEnviar.focus();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

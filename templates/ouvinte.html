@@ -12,6 +12,86 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 
     <meta http-equiv="refresh" content="15">
+
+    <style>
+        .guia-acolhimento {
+            background: #effaf4;
+            border: 1px solid #ccebd8;
+            border-radius: 16px;
+            padding: 22px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .guia-acolhimento h2 {
+            color: #276749;
+            margin-top: 0;
+        }
+
+        .guia-introducao {
+            color: #52705d;
+            line-height: 1.6;
+        }
+
+        .guia-item {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 14px;
+        }
+
+        .guia-item h3 {
+            color: #276749;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .guia-item p {
+            color: #52665a;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .guia-alerta {
+            background: #fff8e8;
+            border: 1px solid #f0dfb3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .guia-alerta h3 {
+            color: #805b18;
+            margin-top: 0;
+        }
+
+        .guia-alerta p {
+            color: #6c5833;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .botao-guia {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b8dfc5;
+            background: #ffffff;
+            color: #276749;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .conteudo-guia {
+            display: none;
+        }
+
+        .conteudo-guia.aberto {
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
@@ -90,6 +170,130 @@
                 </p>
 
             </div>
+
+            <!-- GUIA DE BOAS PRÁTICAS -->
+
+            <section class="guia-acolhimento">
+
+                <h2>Guia de boas práticas para acolher ♡</h2>
+
+                <p class="guia-introducao">
+                    Antes de iniciar um atendimento, lembre-se:
+                    ouvir alguém é um gesto de cuidado e responsabilidade.
+                    Algumas atitudes podem tornar essa experiência mais acolhedora.
+                </p>
+
+                <div class="guia-item">
+
+                    <h3>1. Pratique a escuta ativa</h3>
+
+                    <p>
+                        Dê atenção ao que a pessoa está dizendo.
+                        Leia as mensagens com calma, não interrompa
+                        e demonstre interesse pelo relato.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>2. Evite julgamentos</h3>
+
+                    <p>
+                        Não critique os sentimentos ou as experiências
+                        compartilhadas. Cada pessoa vive situações
+                        de maneira diferente.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>3. Demonstre empatia</h3>
+
+                    <p>
+                        Utilize palavras respeitosas e acolhedoras.
+                        Frases como "Estou aqui para ouvir você" e
+                        "Imagino que não esteja sendo fácil" podem
+                        transmitir atenção e compreensão.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>4. Respeite o tempo da pessoa</h3>
+
+                    <p>
+                        Não pressione ninguém a contar algo que não deseja.
+                        Permita que a pessoa compartilhe suas experiências
+                        no próprio ritmo.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>5. Não tente resolver todos os problemas</h3>
+
+                    <p>
+                        Você não precisa apresentar soluções para tudo.
+                        Muitas vezes, ouvir com atenção e oferecer apoio
+                        respeitoso já é importante.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>6. Respeite a privacidade</h3>
+
+                    <p>
+                        Não compartilhe relatos, mensagens ou informações
+                        pessoais dos estudantes. Evite solicitar dados
+                        como endereço, telefone e documentos.
+                    </p>
+
+                </div>
+
+                <div class="guia-alerta">
+
+                    <h3>⚠️ E se a situação for delicada?</h3>
+
+                    <p>
+                        Se o estudante mencionar violência, risco de
+                        autoagressão, intenção de suicídio ou perigo imediato,
+                        não tente lidar com a situação sozinho.
+                        Acolha sem julgamentos, não prometa segredo absoluto
+                        e procure imediatamente a equipe responsável da
+                        instituição para orientação e encaminhamento.
+                        Em situações de emergência, acione os serviços
+                        de emergência adequados.
+                    </p>
+
+                </div>
+
+                <div class="guia-item">
+
+                    <h3>♡ Lembre-se dos seus próprios limites</h3>
+
+                    <p>
+                        Você também merece cuidado. Não assuma responsabilidades
+                        que ultrapassem sua função de ouvinte.
+                        Se não estiver em condições de atender, fique indisponível
+                        e procure apoio da equipe responsável.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="botao-guia"
+                        id="botao-guia"
+                        onclick="alternarGuia()">
+                    Recolher orientações
+                </button>
+
+            </section>
 
             <div class="painel-disponibilidade">
 
@@ -224,6 +428,39 @@
     <footer>
         <p>Vozes Livres © 2026</p>
     </footer>
+
+    <script>
+        function alternarGuia() {
+
+            const guia = document.querySelector(".guia-acolhimento");
+            const botao = document.getElementById("botao-guia");
+
+            if (guia.classList.contains("recolhido")) {
+
+                guia.classList.remove("recolhido");
+                botao.textContent = "Recolher orientações";
+
+            } else {
+
+                guia.classList.add("recolhido");
+                botao.textContent = "Mostrar orientações";
+
+            }
+
+        }
+
+        const estiloGuia = document.createElement("style");
+
+        estiloGuia.textContent = `
+            .guia-acolhimento.recolhido > .guia-item,
+            .guia-acolhimento.recolhido > .guia-alerta,
+            .guia-acolhimento.recolhido > .guia-introducao {
+                display: none;
+            }
+        `;
+
+        document.head.appendChild(estiloGuia);
+    </script>
 
 </body>
 </html>

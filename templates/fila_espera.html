@@ -11,7 +11,70 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
-    <meta http-equiv="refresh" content="10">
+    {% if solicitacao.status == "atendido" and solicitacao.conversa_id %}
+        <meta http-equiv="refresh"
+              content="2;url={{ url_for('chat', conversa_id=solicitacao.conversa_id) }}">
+    {% endif %}
+
+    <style>
+        .mensagem-acolhimento {
+            background: #effaf4;
+            border: 1px solid #ccebd8;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .mensagem-acolhimento h2 {
+            color: #276749;
+            margin-top: 0;
+        }
+
+        .mensagem-acolhimento p {
+            color: #41634f;
+            line-height: 1.6;
+        }
+
+        .respiracao {
+            background: #f5f9f6;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .circulo-respiracao {
+            width: 110px;
+            height: 110px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: #b8e6ca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #245c3b;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 4s ease-in-out;
+        }
+
+        .circulo-respiracao.inspirar {
+            transform: scale(1.3);
+        }
+
+        .circulo-respiracao.expirar {
+            transform: scale(1);
+        }
+
+        .botao-respiracao {
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .texto-pequeno {
+            line-height: 1.6;
+        }
+    </style>
 </head>
 
 <body>
@@ -64,11 +127,50 @@
 
                 </div>
 
+                <div class="mensagem-acolhimento">
+
+                    <h2>Uma mensagem para você ♡</h2>
+
+                    <p id="mensagem-positiva">
+                        Você não precisa enfrentar tudo sozinho.
+                        Estamos aqui para ouvir você.
+                    </p>
+
+                </div>
+
+                <div class="respiracao">
+
+                    <h2>Que tal respirar um pouquinho?</h2>
+
+                    <p>
+                        Se desejar, faça este exercício simples.
+                        Não precisa ter pressa.
+                    </p>
+
+                    <div class="circulo-respiracao"
+                         id="circulo-respiracao">
+                        Pronto?
+                    </div>
+
+                    <p id="instrucao-respiracao">
+                        Clique no botão para começar.
+                    </p>
+
+                    <button type="button"
+                            class="botao botao-respiracao"
+                            id="botao-respiracao">
+                        Começar exercício
+                    </button>
+
+                </div>
+
                 <p class="texto-pequeno">
-                    Esta página atualiza automaticamente a cada 10 segundos.
+                    Esta página atualiza automaticamente a cada 5 segundos.
+                    Durante o exercício de respiração, a atualização fica pausada.
                 </p>
 
-                <form method="POST" action="{{ url_for('cancelar_fila') }}">
+                <form method="POST"
+                      action="{{ url_for('cancelar_fila') }}">
 
                     <input type="hidden"
                            name="csrf_token"
@@ -82,24 +184,54 @@
 
             {% elif solicitacao.status == "atendido" %}
 
-                <h1>Seu atendimento foi encaminhado!</h1>
+                {% if solicitacao.conversa_id %}
 
-                <p class="subtitulo">
-                    Um ouvinte aceitou sua solicitação.
-                    Em breve, você poderá iniciar a conversa.
-                </p>
+                    <h1>Seu ouvinte está esperando por você!</h1>
 
-                <div class="aviso-anonimo">
-                    <h2>Estamos preparando seu atendimento.</h2>
-
-                    <p>
-                        Aguarde enquanto a próxima etapa é disponibilizada.
+                    <p class="subtitulo">
+                        Sua solicitação foi aceita.
+                        Você já pode entrar na conversa.
                     </p>
-                </div>
 
-                <p class="texto-pequeno">
-                    O chat será desenvolvido na próxima etapa do projeto.
-                </p>
+                    <div class="aviso-anonimo">
+
+                        <h2>Seu atendimento está pronto!</h2>
+
+                        <p>
+                            Clique no botão abaixo para iniciar o chat.
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('chat', conversa_id=solicitacao.conversa_id) }}"
+                       class="botao">
+                        Entrar no chat
+                    </a>
+
+                    <p class="texto-pequeno">
+                        Você também será encaminhado automaticamente em instantes.
+                    </p>
+
+                {% else %}
+
+                    <h1>Sua solicitação foi aceita!</h1>
+
+                    <p class="subtitulo">
+                        Estamos preparando sua conversa.
+                        Aguarde só mais um instante.
+                    </p>
+
+                    <div class="aviso-anonimo">
+
+                        <h2>Estamos preparando seu atendimento.</h2>
+
+                        <p>
+                            Esta página será atualizada automaticamente.
+                        </p>
+
+                    </div>
+
+                {% endif %}
 
             {% else %}
 
@@ -122,6 +254,166 @@
     <footer>
         <p>Vozes Livres © 2026</p>
     </footer>
+
+    {% if solicitacao.status == "aguardando" %}
+    <script>
+
+        // MENSAGENS DE ACOLHIMENTO
+
+        const mensagens = [
+            "Você não precisa enfrentar tudo sozinho. Estamos aqui para ouvir você.",
+            "Seus sentimentos importam. Não tenha medo de falar sobre eles.",
+            "Respeite seu tempo. Você não precisa resolver tudo de uma vez.",
+            "Pedir ajuda é um gesto de coragem.",
+            "Você merece ser ouvido com respeito e acolhimento."
+        ];
+
+        let indiceMensagem = 0;
+
+        const mensagemElemento =
+            document.getElementById("mensagem-positiva");
+
+        setInterval(function () {
+
+            indiceMensagem++;
+
+            if (indiceMensagem >= mensagens.length) {
+                indiceMensagem = 0;
+            }
+
+            mensagemElemento.textContent =
+                mensagens[indiceMensagem];
+
+        }, 10000);
+
+
+        // ATUALIZAÇÃO AUTOMÁTICA DA FILA
+
+        let atualizacaoPagina = null;
+
+        function programarAtualizacao() {
+
+            clearTimeout(atualizacaoPagina);
+
+            atualizacaoPagina = setTimeout(function () {
+
+                if (!exercicioAtivo) {
+                    window.location.reload();
+                }
+
+            }, 5000);
+        }
+
+        programarAtualizacao();
+
+
+        // EXERCÍCIO DE RESPIRAÇÃO
+
+        const botaoRespiracao =
+            document.getElementById("botao-respiracao");
+
+        const circulo =
+            document.getElementById("circulo-respiracao");
+
+        const instrucao =
+            document.getElementById("instrucao-respiracao");
+
+        let exercicioAtivo = false;
+        let etapa = 0;
+        let intervaloRespiracao = null;
+
+        const etapas = [
+            {
+                texto: "Inspire lentamente...",
+                circulo: "Inspire",
+                classe: "inspirar",
+                duracao: 4000
+            },
+            {
+                texto: "Expire lentamente...",
+                circulo: "Expire",
+                classe: "expirar",
+                duracao: 4000
+            }
+        ];
+
+        function executarRespiracao() {
+
+            if (!exercicioAtivo) {
+                return;
+            }
+
+            const etapaAtual = etapas[etapa];
+
+            instrucao.textContent = etapaAtual.texto;
+            circulo.textContent = etapaAtual.circulo;
+
+            circulo.classList.remove("inspirar", "expirar");
+
+            // Pequeno intervalo para garantir a transição visual.
+            void circulo.offsetWidth;
+
+            circulo.classList.add(etapaAtual.classe);
+
+            intervaloRespiracao = setTimeout(function () {
+
+                if (!exercicioAtivo) {
+                    return;
+                }
+
+                etapa = (etapa + 1) % etapas.length;
+
+                executarRespiracao();
+
+            }, etapaAtual.duracao);
+        }
+
+        botaoRespiracao.addEventListener("click", function () {
+
+            if (exercicioAtivo) {
+
+                // PARAR O EXERCÍCIO
+
+                exercicioAtivo = false;
+
+                clearTimeout(intervaloRespiracao);
+
+                circulo.classList.remove("inspirar", "expirar");
+                circulo.textContent = "Pronto?";
+
+                instrucao.textContent =
+                    "Quando quiser, você pode começar novamente.";
+
+                botaoRespiracao.textContent =
+                    "Começar novamente";
+
+                etapa = 0;
+
+                // Retoma a atualização da fila.
+                programarAtualizacao();
+
+            } else {
+
+                // INICIAR O EXERCÍCIO
+
+                exercicioAtivo = true;
+
+                // Impede que a página seja recarregada durante o exercício.
+                clearTimeout(atualizacaoPagina);
+
+                etapa = 0;
+
+                botaoRespiracao.textContent =
+                    "Parar exercício";
+
+                executarRespiracao();
+
+            }
+
+        });
+
+    </script>
+    {% endif %}
 
 </body>
 </html>

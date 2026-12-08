@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eff8f3;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .cartao {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            color: #285b42;
+            text-align: center;
+        }
+
+        .subtitulo {
+            margin-bottom: 25px;
+            color: #718679;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbded1;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #a6d5b8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #39845c;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2d704d;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff1e8;
+            color: #9b4b32;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .voltar {
+            display: block;
+            margin-top: 20px;
+            color: #39845c;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cartao">
+
+        <h1>🌿 Vozes Livres</h1>
+
+        <p class="subtitulo">
+            Área administrativa
+        </p>
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ token }}"
+            >
+
+            <label for="usuario">Usuário</label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite seu usuário"
+                autocomplete="username"
+                required
+            >
+
+            <label for="senha">Senha</label>
+
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Entrar na administração
+            </button>
+
+        </form>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('inicio') }}" class="voltar">
+            Voltar ao início
+        </a>
+
+    </main>
+
+</body>
+</html>

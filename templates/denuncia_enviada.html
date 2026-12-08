@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Denúncia enviada | Vozes Livres</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #eaf7f0;
+            font-family: Arial, sans-serif;
+            color: #254b3b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 490px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .icone {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf7f1;
+            border-radius: 50%;
+            font-size: 45px;
+        }
+
+        h1 {
+            color: #286b4d;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #587064;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .aviso {
+            margin-top: 25px;
+            padding: 18px;
+            background: #edf7f1;
+            border-left: 4px solid #347b59;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #426451;
+        }
+
+        .agradecimento {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #347b59;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #347b59;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        a:hover {
+            background: #286344;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #8ac9a6;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="icone" aria-hidden="true">🌿</div>
+
+        <h1>Denúncia registrada!</h1>
+
+        <p>
+            {{ mensagem }}
+        </p>
+
+        <div class="aviso">
+            <strong>O que acontece agora?</strong>
+            <br><br>
+
+            Sua denúncia será encaminhada para análise
+            pela administração do Vozes Livres.
+
+            <br><br>
+
+            O envio da denúncia não provoca a suspensão
+            automática do ouvinte. A equipe responsável
+            avaliará o relato antes de tomar qualquer decisão.
+        </div>
+
+        <p class="agradecimento">
+            Agradecemos por contribuir para um ambiente
+            mais seguro, respeitoso e acolhedor.
+        </p>
+
+        <a href="{{ url_for('inicio') }}">
+            Voltar ao início
+        </a>
+
+    </main>
+
+</body>
+</html>
