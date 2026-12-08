@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vozes Livres | Acolhimento</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="apresentacao">
+
+            <p class="destaque">UM ESPAÇO DE ESCUTA E ACOLHIMENTO</p>
+
+            <h1>Sua voz importa.<br>Aqui você é ouvido.</h1>
+
+            <p class="subtitulo">
+                Um espaço de escuta, acolhimento e apoio entre estudantes.
+                Você não precisa enfrentar tudo sozinho.
+            </p>
+
+        </section>
+
+        <h2 class="titulo-opcoes">
+            Como você deseja participar?
+        </h2>
+
+        <div class="opcoes">
+
+            <section class="card">
+
+                <div class="icone">♡</div>
+
+                <h2>Quero ser acolhido</h2>
+
+                <p>
+                    Precisa conversar ou desabafar?
+                    Entre anonimamente e encontre alguém disposto a ouvir você.
+                </p>
+
+                <a href="{{ url_for('acolhido') }}" class="botao">
+                    Quero ser acolhido
+                </a>
+
+                <span class="informacao">
+                    Não precisa de cadastro
+                </span>
+
+            </section>
+
+            <section class="card">
+
+                <div class="icone">♡</div>
+
+                <h2>Quero ser ouvinte</h2>
+
+                <p>
+                    Deseja oferecer apoio e escuta a outros estudantes?
+                    Faça seu cadastro e participe dessa rede de acolhimento.
+                </p>
+
+                <a href="{{ url_for('cadastro_ouvinte') }}"
+                   class="botao botao-secundario">
+                    Quero ser ouvinte
+                </a>
+
+                <span class="informacao">
+                    Cadastro necessário
+                </span>
+
+            </section>
+
+        </div>
+
+        <section class="mensagem-acolhimento">
+            <p>“Você não precisa resolver tudo hoje.”</p>
+            <span>Seus sentimentos merecem ser ouvidos.</span>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026 — Sua voz merece ser ouvida.</p>
+        <a href="#">Privacidade e segurança</a>
+    </footer>
+
+</body>
+</html>

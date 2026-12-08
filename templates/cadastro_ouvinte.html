@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de ouvinte | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="pagina-secundaria">
+
+        <section class="painel">
+
+            <div class="icone-grande">♡</div>
+
+            <h1>Seja um ouvinte!</h1>
+
+            <p class="subtitulo">
+                Sua escuta pode fazer a diferença na vida de alguém.
+                Faça parte da nossa rede de acolhimento.
+            </p>
+
+            <div class="aviso-fila">
+
+                <h2>Como funciona?</h2>
+
+                <p>
+                    Os ouvintes precisam criar uma conta para acessar
+                    a plataforma, receber estudantes e acompanhar suas
+                    avaliações e pontuações.
+                </p>
+
+            </div>
+
+            <div class="aviso-anonimo">
+
+                <h2>Cadastro de ouvintes</h2>
+
+                <p>
+                    Estamos preparando o cadastro seguro, com criação
+                    de senha e identificação por personagem.
+                </p>
+
+                <p class="texto-pequeno">
+                    Esta página é apenas a apresentação do cadastro.
+                    Ainda não envie dados pessoais ou senhas.
+                </p>
+
+            </div>
+
+            <button class="botao botao-desativado" disabled>
+                Cadastro será disponibilizado em breve
+            </button>
+
+            <a href="{{ url_for('inicio') }}" class="link-voltar">
+                Voltar para o início
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026</p>
+    </footer>
+
+</body>
+</html>

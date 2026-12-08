@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrada anônima | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="pagina-secundaria">
+
+        <section class="painel">
+
+            <div class="icone-grande">♡</div>
+
+            <h1>Seja bem-vindo!</h1>
+
+            <p class="subtitulo">
+                Este é um espaço onde você pode falar sem medo de julgamentos.
+                Estamos aqui para ouvir você.
+            </p>
+
+            <div class="aviso-anonimo">
+
+                <h2>Sua identificação anônima</h2>
+
+                <p>
+                    Este é seu código temporário:
+                </p>
+
+                <strong class="codigo">{{ codigo }}</strong>
+
+                <p class="texto-pequeno">
+                    Não é necessário informar seu nome, e-mail ou matrícula.
+                </p>
+
+            </div>
+
+            <div class="aviso-fila">
+
+                <h2>Como funciona o atendimento?</h2>
+
+                <p>
+                    Você será encaminhado para uma fila de espera.
+                    Quando um ouvinte estiver disponível, poderá iniciar
+                    uma conversa com você.
+                </p>
+
+                <p class="texto-pequeno">
+                    A fila automática será implementada na próxima etapa.
+                    Por enquanto, esta página gera sua identificação anônima.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('inicio') }}" class="botao">
+                Voltar para o início
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026</p>
+    </footer>
+
+</body>
+</html>
