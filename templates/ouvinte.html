@@ -14,82 +14,302 @@
     <meta http-equiv="refresh" content="15">
 
     <style>
-        .guia-acolhimento {
-            background: #effaf4;
-            border: 1px solid #ccebd8;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f8f6;
+        }
+
+        .painel-ouvinte {
+            width: min(100% - 32px, 1000px);
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e3ece6;
+            border-radius: 22px;
+            box-shadow: 0 8px 28px rgba(34, 74, 49, 0.06);
+        }
+
+        .cabecalho-ouvinte {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .cabecalho-ouvinte h1 {
+            color: #245b3d;
+            margin: 8px 0;
+        }
+
+        .cabecalho-ouvinte .subtitulo {
+            color: #718078;
+            line-height: 1.6;
+        }
+
+        .icone-grande {
+            color: #4c9b6b;
+        }
+
+        .secao-painel {
+            background: #ffffff;
+            border: 1px solid #e4ece6;
             border-radius: 16px;
             padding: 22px;
-            margin: 25px 0;
-            text-align: left;
+            margin-top: 20px;
+        }
+
+        .secao-painel h2 {
+            color: #285d40;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .perfil-personagem {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .imagem-personagem {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 50%;
+            border: 2px solid #dcece1;
+            background: #f4f8f5;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .perfil-personagem p {
+            margin: 0 0 10px;
+            color: #42564a;
+        }
+
+        .botao-pequeno {
+            padding: 9px 14px;
+            border: 1px solid #c8dfce;
+            border-radius: 9px;
+            background: #f3faf5;
+            color: #276343;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .botao-pequeno:hover {
+            background: #e6f4e9;
+        }
+
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .estatistica {
+            padding: 15px;
+            background: #f6faf7;
+            border: 1px solid #e5eee7;
+            border-radius: 12px;
+        }
+
+        .estatistica span {
+            display: block;
+            color: #738078;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .estatistica strong {
+            color: #285d40;
+            font-size: 19px;
+        }
+
+        .guia-acolhimento {
+            background: #f2f9f4;
+            border: 1px solid #d8eadc;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
         }
 
         .guia-acolhimento h2 {
             color: #276749;
-            margin-top: 0;
+            font-size: 19px;
+            margin: 0;
         }
 
         .guia-introducao {
-            color: #52705d;
+            color: #617467;
             line-height: 1.6;
+            margin: 12px 0 0;
+        }
+
+        .conteudo-guia {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .guia-acolhimento.aberto .conteudo-guia {
+            display: block;
         }
 
         .guia-item {
             background: #ffffff;
-            padding: 16px;
-            border-radius: 12px;
-            margin-top: 14px;
+            padding: 15px;
+            border-radius: 11px;
+            margin-top: 10px;
         }
 
         .guia-item h3 {
             color: #276749;
-            margin-top: 0;
-            margin-bottom: 8px;
+            font-size: 15px;
+            margin: 0 0 7px;
         }
 
         .guia-item p {
-            color: #52665a;
+            color: #586b5e;
             line-height: 1.6;
-            margin-bottom: 0;
+            margin: 0;
         }
 
         .guia-alerta {
             background: #fff8e8;
             border: 1px solid #f0dfb3;
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 16px;
+            padding: 15px;
+            border-radius: 11px;
+            margin-top: 10px;
         }
 
         .guia-alerta h3 {
             color: #805b18;
-            margin-top: 0;
+            font-size: 15px;
+            margin: 0 0 7px;
         }
 
         .guia-alerta p {
             color: #6c5833;
             line-height: 1.6;
-            margin-bottom: 0;
+            margin: 0;
         }
 
         .botao-guia {
-            display: block;
             width: 100%;
-            padding: 12px;
-            border: 1px solid #b8dfc5;
+            margin-top: 14px;
+            padding: 11px;
+            border: 1px solid #c8dfce;
+            border-radius: 10px;
             background: #ffffff;
             color: #276749;
-            border-radius: 10px;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 15px;
         }
 
-        .conteudo-guia {
-            display: none;
+        .painel-disponibilidade {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
-        .conteudo-guia.aberto {
-            display: block;
+        .painel-disponibilidade p {
+            margin: 6px 0;
+            color: #65756a;
+        }
+
+        .status-disponivel {
+            color: #237447 !important;
+            font-weight: 700;
+        }
+
+        .status-indisponivel {
+            color: #9a5a36 !important;
+            font-weight: 700;
+        }
+
+        .solicitacao {
+            padding: 17px;
+            margin-top: 13px;
+            border: 1px solid #e1ebe3;
+            border-radius: 13px;
+            background: #fafcfb;
+        }
+
+        .solicitacao h3 {
+            color: #315d42;
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        .solicitacao p {
+            color: #596b5e;
+            line-height: 1.5;
+        }
+
+        .personagem-estudante {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .personagem-estudante img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 50%;
+            border: 1px solid #dce9df;
+            background: #f2f7f3;
+            padding: 3px;
+        }
+
+        .mensagem {
+            margin: 12px 0;
+        }
+
+        .rodape-painel {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .texto-pequeno {
+            color: #829087;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 650px) {
+            .painel-ouvinte {
+                padding: 20px 15px;
+                margin: 18px auto;
+            }
+
+            .estatisticas {
+                grid-template-columns: 1fr;
+            }
+
+            .estatistica {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .estatistica span {
+                margin: 0;
+            }
+
+            .painel-disponibilidade {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .perfil-personagem {
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
@@ -104,15 +324,17 @@
 
     <main class="pagina-secundaria">
 
-        <section class="painel">
+        <section class="painel-ouvinte">
 
-            <div class="icone-grande">♡</div>
+            <div class="cabecalho-ouvinte">
+                <div class="icone-grande">♡</div>
 
-            <h1>Olá, ouvinte!</h1>
+                <h1>Olá, ouvinte!</h1>
 
-            <p class="subtitulo">
-                Sua escuta pode fazer a diferença na vida de alguém.
-            </p>
+                <p class="subtitulo">
+                    Sua escuta pode fazer a diferença na vida de alguém.
+                </p>
+            </div>
 
             {% with mensagens = get_flashed_messages(with_categories=true) %}
                 {% for categoria, mensagem in mensagens %}
@@ -122,167 +344,149 @@
                 {% endfor %}
             {% endwith %}
 
-            <div class="aviso-anonimo">
+            <section class="secao-painel">
 
                 <h2>Seu perfil</h2>
 
-                <p>
-                    Identificador:
-                    <strong>{{ usuario.identificador }}</strong>
-                </p>
+                <div class="perfil-personagem">
 
-                <p>
-                    Código interno:
-                    <strong>{{ usuario.codigo[:8] }}</strong>
-                </p>
+                    {% if usuario.personagem_imagem %}
+                        <img
+                            src="{{ url_for('static', filename=usuario.personagem_imagem) }}"
+                            alt="Imagem do personagem"
+                            class="imagem-personagem">
+                    {% endif %}
 
-                {% if usuario.personagem_nome %}
-                    <p>
-                        Personagem:
-                        <strong>{{ usuario.personagem_nome }}</strong>
-                    </p>
-                {% else %}
-                    <p>
-                        Seu personagem será atribuído quando a equipe
-                        cadastrar os personagens da plataforma.
-                    </p>
-                {% endif %}
+                    <div>
+                        <p>
+                            <strong>
+                                {{ usuario.personagem_nome or 'Personagem ainda não atribuído' }}
+                            </strong>
+                        </p>
 
-            </div>
+                        <form method="POST"
+                              action="{{ url_for('trocar_personagem') }}">
 
-            <div class="aviso-fila">
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ token }}">
+
+                            <button type="submit" class="botao-pequeno">
+                                Sortear outro personagem
+                            </button>
+
+                        </form>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="secao-painel">
 
                 <h2>Sua participação</h2>
 
-                <p>
-                    Pontuação:
-                    <strong>{{ usuario.pontos }}</strong>
-                </p>
+                <div class="estatisticas">
 
-                <p>
-                    Média de avaliações:
-                    <strong>{{ "%.1f"|format(usuario.media) }}</strong>
-                </p>
+                    <div class="estatistica">
+                        <span>Pontuação</span>
+                        <strong>{{ usuario.pontos }}</strong>
+                    </div>
 
-                <p>
-                    Situação:
-                    <strong>{{ usuario.status }}</strong>
-                </p>
+                    <div class="estatistica">
+                        <span>Média de avaliações</span>
+                        <strong>{{ "%.1f"|format(usuario.media) }}</strong>
+                    </div>
 
-            </div>
+                    <div class="estatistica">
+                        <span>Situação</span>
+                        <strong>{{ usuario.status }}</strong>
+                    </div>
 
-            <!-- GUIA DE BOAS PRÁTICAS -->
+                </div>
 
-            <section class="guia-acolhimento">
+            </section>
+
+            <section class="guia-acolhimento" id="guia-acolhimento">
 
                 <h2>Guia de boas práticas para acolher ♡</h2>
 
                 <p class="guia-introducao">
-                    Antes de iniciar um atendimento, lembre-se:
-                    ouvir alguém é um gesto de cuidado e responsabilidade.
-                    Algumas atitudes podem tornar essa experiência mais acolhedora.
+                    Algumas atitudes ajudam a tornar a conversa mais respeitosa,
+                    segura e acolhedora.
                 </p>
 
-                <div class="guia-item">
+                <div class="conteudo-guia">
 
-                    <h3>1. Pratique a escuta ativa</h3>
+                    <div class="guia-item">
+                        <h3>1. Pratique a escuta ativa</h3>
+                        <p>
+                            Dê atenção ao que a pessoa está dizendo.
+                            Leia as mensagens com calma e demonstre interesse.
+                        </p>
+                    </div>
 
-                    <p>
-                        Dê atenção ao que a pessoa está dizendo.
-                        Leia as mensagens com calma, não interrompa
-                        e demonstre interesse pelo relato.
-                    </p>
+                    <div class="guia-item">
+                        <h3>2. Evite julgamentos</h3>
+                        <p>
+                            Não critique os sentimentos ou as experiências
+                            compartilhadas. Cada pessoa vive situações diferentes.
+                        </p>
+                    </div>
 
-                </div>
+                    <div class="guia-item">
+                        <h3>3. Demonstre empatia</h3>
+                        <p>
+                            Utilize palavras respeitosas e acolhedoras.
+                            Demonstre atenção sem diminuir o que a pessoa sente.
+                        </p>
+                    </div>
 
-                <div class="guia-item">
+                    <div class="guia-item">
+                        <h3>4. Respeite o tempo da pessoa</h3>
+                        <p>
+                            Não pressione ninguém a contar algo que não deseja.
+                            Permita que a conversa aconteça no próprio ritmo.
+                        </p>
+                    </div>
 
-                    <h3>2. Evite julgamentos</h3>
+                    <div class="guia-item">
+                        <h3>5. Não tente resolver todos os problemas</h3>
+                        <p>
+                            Você não precisa apresentar soluções para tudo.
+                            Ouvir com atenção e oferecer apoio respeitoso já é importante.
+                        </p>
+                    </div>
 
-                    <p>
-                        Não critique os sentimentos ou as experiências
-                        compartilhadas. Cada pessoa vive situações
-                        de maneira diferente.
-                    </p>
+                    <div class="guia-item">
+                        <h3>6. Respeite a privacidade</h3>
+                        <p>
+                            Não compartilhe relatos ou mensagens.
+                            Evite solicitar endereço, telefone, documentos ou senhas.
+                        </p>
+                    </div>
 
-                </div>
+                    <div class="guia-alerta">
+                        <h3>⚠️ E se a situação for delicada?</h3>
+                        <p>
+                            Se o estudante relatar uma situação de violência,
+                            risco à própria segurança ou perigo imediato,
+                            não tente lidar com isso sozinho. Acolha sem julgamentos,
+                            não prometa segredo absoluto e procure imediatamente
+                            a equipe responsável da instituição. Em emergências,
+                            acione os serviços adequados.
+                        </p>
+                    </div>
 
-                <div class="guia-item">
-
-                    <h3>3. Demonstre empatia</h3>
-
-                    <p>
-                        Utilize palavras respeitosas e acolhedoras.
-                        Frases como "Estou aqui para ouvir você" e
-                        "Imagino que não esteja sendo fácil" podem
-                        transmitir atenção e compreensão.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>4. Respeite o tempo da pessoa</h3>
-
-                    <p>
-                        Não pressione ninguém a contar algo que não deseja.
-                        Permita que a pessoa compartilhe suas experiências
-                        no próprio ritmo.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>5. Não tente resolver todos os problemas</h3>
-
-                    <p>
-                        Você não precisa apresentar soluções para tudo.
-                        Muitas vezes, ouvir com atenção e oferecer apoio
-                        respeitoso já é importante.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>6. Respeite a privacidade</h3>
-
-                    <p>
-                        Não compartilhe relatos, mensagens ou informações
-                        pessoais dos estudantes. Evite solicitar dados
-                        como endereço, telefone e documentos.
-                    </p>
-
-                </div>
-
-                <div class="guia-alerta">
-
-                    <h3>⚠️ E se a situação for delicada?</h3>
-
-                    <p>
-                        Se o estudante mencionar violência, risco de
-                        autoagressão, intenção de suicídio ou perigo imediato,
-                        não tente lidar com a situação sozinho.
-                        Acolha sem julgamentos, não prometa segredo absoluto
-                        e procure imediatamente a equipe responsável da
-                        instituição para orientação e encaminhamento.
-                        Em situações de emergência, acione os serviços
-                        de emergência adequados.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>♡ Lembre-se dos seus próprios limites</h3>
-
-                    <p>
-                        Você também merece cuidado. Não assuma responsabilidades
-                        que ultrapassem sua função de ouvinte.
-                        Se não estiver em condições de atender, fique indisponível
-                        e procure apoio da equipe responsável.
-                    </p>
+                    <div class="guia-item">
+                        <h3>♡ Lembre-se dos seus próprios limites</h3>
+                        <p>
+                            Você também merece cuidado. Não assuma responsabilidades
+                            que ultrapassem sua função de ouvinte. Se não estiver
+                            em condições de atender, fique indisponível e procure
+                            apoio da equipe responsável.
+                        </p>
+                    </div>
 
                 </div>
 
@@ -290,63 +494,52 @@
                         class="botao-guia"
                         id="botao-guia"
                         onclick="alternarGuia()">
-                    Recolher orientações
+                    Mostrar orientações
                 </button>
 
             </section>
 
-            <div class="painel-disponibilidade">
+            <section class="secao-painel painel-disponibilidade">
 
-                <h2>Disponibilidade para acolher</h2>
+                <div>
+                    <h2>Disponibilidade para acolher</h2>
 
-                {% if usuario.disponivel %}
+                    {% if usuario.disponivel %}
+                        <p class="status-disponivel">
+                            Você está disponível para atender.
+                        </p>
 
-                    <p class="status-disponivel">
-                        Você está disponível para atender.
-                    </p>
+                        <p>Os estudantes poderão solicitar acolhimento.</p>
+                    {% else %}
+                        <p class="status-indisponivel">
+                            Você não está disponível no momento.
+                        </p>
+                    {% endif %}
+                </div>
 
-                    <p>
-                        Os estudantes poderão solicitar acolhimento.
-                    </p>
+                <form method="POST"
+                      action="{{ url_for('disponibilidade') }}">
 
-                    <form method="POST"
-                          action="{{ url_for('disponibilidade') }}">
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ obter_token() }}">
 
-                        <input type="hidden"
-                               name="csrf_token"
-                               value="{{ obter_token() }}">
-
+                    {% if usuario.disponivel %}
                         <button type="submit"
                                 class="botao botao-secundario">
                             Ficar indisponível
                         </button>
-
-                    </form>
-
-                {% else %}
-
-                    <p class="status-indisponivel">
-                        Você não está disponível no momento.
-                    </p>
-
-                    <form method="POST"
-                          action="{{ url_for('disponibilidade') }}">
-
-                        <input type="hidden"
-                               name="csrf_token"
-                               value="{{ obter_token() }}">
-
+                    {% else %}
                         <button type="submit" class="botao">
                             Ficar disponível
                         </button>
+                    {% endif %}
 
-                    </form>
+                </form>
 
-                {% endif %}
+            </section>
 
-            </div>
-
-            <div class="aviso-fila">
+            <section class="secao-painel">
 
                 <h2>Estudantes aguardando</h2>
 
@@ -363,10 +556,19 @@
 
                             <h3>Solicitação #{{ estudante.id }}</h3>
 
-                            <p>
-                                Código anônimo:
-                                <strong>{{ estudante.codigo_anonimo }}</strong>
-                            </p>
+                            <div class="personagem-estudante">
+
+                                {% if estudante.personagem_imagem %}
+                                    <img
+                                        src="{{ url_for('static', filename=estudante.personagem_imagem) }}"
+                                        alt="Personagem do estudante">
+                                {% endif %}
+
+                                <strong>
+                                    {{ estudante.personagem_nome or 'Estudante anônimo' }}
+                                </strong>
+
+                            </div>
 
                             <p>
                                 Sentimento:
@@ -402,24 +604,28 @@
 
                 {% endif %}
 
+            </section>
+
+            <div class="rodape-painel">
+
+                <p class="texto-pequeno">
+                    O painel atualiza automaticamente a cada 15 segundos.
+                </p>
+
+                <form method="POST" action="{{ url_for('sair') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ obter_token() }}">
+
+                    <button type="submit"
+                            class="botao botao-secundario">
+                        Sair da conta
+                    </button>
+
+                </form>
+
             </div>
-
-            <p class="texto-pequeno">
-                O painel atualiza automaticamente a cada 15 segundos.
-            </p>
-
-            <form method="POST" action="{{ url_for('sair') }}">
-
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ obter_token() }}">
-
-                <button type="submit"
-                        class="botao botao-secundario">
-                    Sair da conta
-                </button>
-
-            </form>
 
         </section>
 
@@ -431,35 +637,17 @@
 
     <script>
         function alternarGuia() {
-
-            const guia = document.querySelector(".guia-acolhimento");
+            const guia = document.getElementById("guia-acolhimento");
             const botao = document.getElementById("botao-guia");
 
-            if (guia.classList.contains("recolhido")) {
+            guia.classList.toggle("aberto");
 
-                guia.classList.remove("recolhido");
+            if (guia.classList.contains("aberto")) {
                 botao.textContent = "Recolher orientações";
-
             } else {
-
-                guia.classList.add("recolhido");
                 botao.textContent = "Mostrar orientações";
-
             }
-
         }
-
-        const estiloGuia = document.createElement("style");
-
-        estiloGuia.textContent = `
-            .guia-acolhimento.recolhido > .guia-item,
-            .guia-acolhimento.recolhido > .guia-alerta,
-            .guia-acolhimento.recolhido > .guia-introducao {
-                display: none;
-            }
-        `;
-
-        document.head.appendChild(estiloGuia);
     </script>
 
 </body>

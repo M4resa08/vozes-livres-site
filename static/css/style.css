@@ -389,6 +389,15 @@ header {
     margin-bottom: 22px;
 }
 
+.imagem-personagem {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    margin: 0 auto 15px;
+}
+
 .painel-disponibilidade h2 {
     color: #287653;
     font-size: 20px;

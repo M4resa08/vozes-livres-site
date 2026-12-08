@@ -27,21 +27,36 @@
             margin: auto;
         }
 
+        /* CABEÇALHO */
+
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+
+            padding: 22px 25px;
+            margin-bottom: 25px;
+
+            background: #e2f1e8;
+            border: 1px solid #d9eade;
+            border-radius: 15px;
         }
 
         h1, h2 {
             color: #285b42;
         }
 
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 28px;
+        }
+
         header p {
+            margin: 0;
             color: #718679;
+            font-size: 14px;
         }
 
         .botao-sair {
@@ -54,13 +69,50 @@
             cursor: pointer;
         }
 
+        .botao-sair:hover {
+            background: #f1d6d2;
+        }
+
+        /* SEÇÕES */
+
         .secao {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding: 25px;
+
             background: white;
             border-radius: 16px;
+
             box-shadow: 0 5px 20px rgba(40, 90, 65, 0.06);
         }
+
+        .secao h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* PERSONAGENS */
+
+        .secao-personagens p {
+            margin: 0 0 12px;
+            color: #536b5d;
+            line-height: 1.5;
+        }
+
+        .link-personagens {
+            display: inline-block;
+            margin-top: 3px;
+
+            color: #34704d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .link-personagens:hover {
+            text-decoration: underline;
+        }
+
+        /* TABELAS */
 
         .tabela-container {
             width: 100%;
@@ -84,6 +136,8 @@
             background: #edf7f1;
             color: #426b55;
         }
+
+        /* STATUS */
 
         .status {
             display: inline-block;
@@ -118,26 +172,47 @@
             font-weight: bold;
         }
 
+        /* BOTÕES */
+
         .botao-detalhes {
             display: inline-block;
             padding: 8px 12px;
+
             background: #39845c;
             color: white;
+
             border-radius: 7px;
             text-decoration: none;
+
             font-size: 12px;
             font-weight: bold;
+        }
+
+        .botao-detalhes:hover {
+            background: #2d704d;
         }
 
         .botao-reativar {
             padding: 8px 12px;
             border: none;
             border-radius: 7px;
+
             background: #d9f0e2;
             color: #286344;
+
             font-weight: bold;
             cursor: pointer;
         }
+
+        .botao-reativar:hover {
+            background: #c5e8d2;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ESTADO VAZIO */
 
         .vazio {
             padding: 20px;
@@ -145,13 +220,33 @@
             text-align: center;
         }
 
+        /* CELULARES */
+
         @media (max-width: 600px) {
             body {
                 padding: 12px;
             }
 
+            header {
+                padding: 18px;
+                margin-bottom: 18px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
             .secao {
-                padding: 15px;
+                padding: 17px;
+                margin-bottom: 18px;
+            }
+
+            .secao h2 {
+                font-size: 19px;
+            }
+
+            th, td {
+                padding: 11px;
             }
         }
     </style>
@@ -161,13 +256,20 @@
 
     <main class="container">
 
+        <!-- CABEÇALHO PRINCIPAL -->
+
         <header>
+
             <div>
                 <h1>🌿 Painel administrativo</h1>
-                <p>Gerenciamento de denúncias e ouvintes do Vozes Livres.</p>
+
+                <p>
+                    Gerenciamento de denúncias e ouvintes do Vozes Livres.
+                </p>
             </div>
 
             <form method="POST" action="{{ url_for('admin_sair') }}">
+
                 <input
                     type="hidden"
                     name="csrf_token"
@@ -177,8 +279,34 @@
                 <button type="submit" class="botao-sair">
                     Sair
                 </button>
+
             </form>
+
         </header>
+
+
+        <!-- GERENCIAMENTO DE PERSONAGENS -->
+
+        <section class="secao secao-personagens">
+
+            <h2>🎭 Personagens</h2>
+
+            <p>
+                Cadastre personagens e controle quais podem ser sorteados
+                para estudantes e ouvintes.
+            </p>
+
+            <a
+                href="{{ url_for('admin_personagens') }}"
+                class="link-personagens"
+            >
+                Gerenciar personagens →
+            </a>
+
+        </section>
+
+
+        <!-- DENÚNCIAS RECEBIDAS -->
 
         <section class="secao">
 
@@ -187,6 +315,7 @@
             {% if denuncias %}
 
                 <div class="tabela-container">
+
                     <table>
 
                         <thead>
@@ -201,42 +330,62 @@
                         </thead>
 
                         <tbody>
+
                             {% for denuncia in denuncias %}
+
                                 <tr>
+
                                     <td>{{ denuncia.id }}</td>
+
                                     <td>{{ denuncia.ouvinte }}</td>
+
                                     <td>{{ denuncia.motivo }}</td>
+
                                     <td>{{ denuncia.criada_em }}</td>
 
                                     <td>
+
                                         {% if denuncia.status == "pendente" %}
+
                                             <span class="status pendente">
                                                 Pendente
                                             </span>
+
                                         {% elif denuncia.status == "procedente" %}
+
                                             <span class="status procedente">
                                                 Procedente
                                             </span>
+
                                         {% else %}
+
                                             <span class="status improcedente">
                                                 Improcedente
                                             </span>
+
                                         {% endif %}
+
                                     </td>
 
                                     <td>
+
                                         <a
                                             href="{{ url_for('admin_denuncia', denuncia_id=denuncia.id) }}"
                                             class="botao-detalhes"
                                         >
                                             Analisar
                                         </a>
+
                                     </td>
+
                                 </tr>
+
                             {% endfor %}
+
                         </tbody>
 
                     </table>
+
                 </div>
 
             {% else %}
@@ -249,6 +398,9 @@
 
         </section>
 
+
+        <!-- GERENCIAMENTO DE OUVINTES -->
+
         <section class="secao">
 
             <h2>👥 Gerenciamento de ouvintes</h2>
@@ -256,6 +408,7 @@
             {% if ouvintes %}
 
                 <div class="tabela-container">
+
                     <table>
 
                         <thead>
@@ -270,27 +423,41 @@
                         </thead>
 
                         <tbody>
+
                             {% for ouvinte in ouvintes %}
+
                                 <tr>
+
                                     <td>{{ ouvinte.id }}</td>
+
                                     <td>{{ ouvinte.identificador }}</td>
 
                                     <td>
+
                                         {% if ouvinte.status == "suspenso" %}
+
                                             <span class="suspenso">
                                                 Suspenso
                                             </span>
+
                                         {% else %}
+
                                             <span class="ativo">
                                                 Ativo
                                             </span>
+
                                         {% endif %}
+
                                     </td>
 
                                     <td>{{ ouvinte.pontos }}</td>
-                                    <td>{{ "%.1f"|format(ouvinte.media) }}</td>
 
                                     <td>
+                                        {{ "%.1f"|format(ouvinte.media) }}
+                                    </td>
+
+                                    <td>
+
                                         {% if ouvinte.status == "suspenso" %}
 
                                             <form
@@ -298,6 +465,7 @@
                                                 action="{{ url_for('admin_reativar_ouvinte', usuario_id=ouvinte.id) }}"
                                                 onsubmit="return confirm('Deseja reativar este ouvinte?');"
                                             >
+
                                                 <input
                                                     type="hidden"
                                                     name="csrf_token"
@@ -310,17 +478,25 @@
                                                 >
                                                     Reativar
                                                 </button>
+
                                             </form>
 
                                         {% else %}
+
                                             —
+
                                         {% endif %}
+
                                     </td>
+
                                 </tr>
+
                             {% endfor %}
+
                         </tbody>
 
                     </table>
+
                 </div>
 
             {% else %}

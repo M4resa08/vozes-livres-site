@@ -16,6 +16,45 @@
             scroll-behavior: smooth;
         }
 
+        /* CABEÇALHO E ACESSO ADMINISTRATIVO */
+
+        header {
+            position: relative;
+        }
+
+        .acesso-admin {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 40px;
+            height: 40px;
+
+            color: #276749;
+            background: #effaf4;
+            border: 1px solid #ccebd8;
+            border-radius: 50%;
+
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .acesso-admin:hover {
+            background: #dff3e7;
+            border-color: #8fc9a5;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .acesso-admin svg {
+            width: 19px;
+            height: 19px;
+        }
+
         .secao-privacidade {
             margin-top: 45px;
             padding: 30px;
@@ -96,6 +135,12 @@
         .link-privacidade:hover {
             text-decoration: underline;
         }
+
+        @media (max-width: 600px) {
+            .acesso-admin {
+                right: 18px;
+            }
+        }
     </style>
 </head>
 
@@ -104,6 +149,26 @@
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
             Vozes <span>Livres</span>
+        </a>
+
+        <!-- ACESSO AO LOGIN DO ADMINISTRADOR -->
+        <a href="{{ url_for('admin_login') }}"
+           class="acesso-admin"
+           title="Acesso do administrador"
+           aria-label="Entrar como administrador">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+
         </a>
     </header>
 

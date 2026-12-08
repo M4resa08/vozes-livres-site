@@ -14,6 +14,7 @@ from werkzeug.security import (
     generate_password_hash,
     check_password_hash
 )
+from werkzeug.utils import secure_filename
 
 from database import conectar, criar_tabelas
 from moderacao import analisar_mensagem
@@ -24,14 +25,32 @@ import secrets
 import re
 import random
 import sqlite3
+from pathlib import Path
 
+# Carregar variáveis do arquivo .env
+caminho_env = Path(__file__).resolve().parent / ".env"
+
+if caminho_env.exists():
+    for linha in caminho_env.read_text().splitlines():
+        linha = linha.strip()
+
+        if linha and not linha.startswith("#") and "=" in linha:
+            chave, valor = linha.split("=", 1)
+            os.environ.setdefault(chave.strip(), valor.strip().strip('"').strip("'"))
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get(
-    "SECRET_KEY",
-    "chave-temporaria-apenas-para-desenvolvimento"
-)
+app.secret_key = os.environ.get("SECRET_KEY")
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB por arquivo
+
+PASTA_PERSONAGENS = Path(app.root_path) / "static" / "uploads" / "personagens"
+PASTA_PERSONAGENS.mkdir(parents=True, exist_ok=True)
+EXTENSOES_IMAGEM = {"png", "jpg", "jpeg", "webp", "gif"}
+
+if not app.secret_key:
+    raise RuntimeError(
+        "A variável de ambiente SECRET_KEY não foi configurada."
+    )
 
 criar_tabelas()
 
@@ -120,6 +139,19 @@ def ouvinte_esta_ativo(usuario_id):
 # VERIFICAR ACESSO ADMINISTRATIVO
 # --------------------------------------------------
 
+def sortear_personagem(conexao):
+    personagens = conexao.execute("""
+        SELECT id
+        FROM personagens
+        WHERE ativo = 1
+    """).fetchall()
+    return random.choice(personagens)["id"] if personagens else None
+
+
+def extensao_permitida(nome_arquivo):
+    return "." in nome_arquivo and nome_arquivo.rsplit(".", 1)[1].lower() in EXTENSOES_IMAGEM
+
+
 def administrador_logado():
     return session.get("papel") == "administrador"
 
@@ -150,6 +182,17 @@ def acolhido():
 
     codigo = session["codigo_anonimo"]
 
+    conexao_personagem = conectar()
+    personagem_sessao = session.get("personagem_id")
+    personagem_ativo = None
+    if personagem_sessao:
+        personagem_ativo = conexao_personagem.execute("""
+            SELECT id FROM personagens WHERE id = ? AND ativo = 1
+        """, (personagem_sessao,)).fetchone()
+    if not personagem_ativo:
+        session["personagem_id"] = sortear_personagem(conexao_personagem)
+    conexao_personagem.close()
+
     if request.method == "POST":
 
         if not verificar_token():
@@ -176,7 +219,7 @@ def acolhido():
         conexao = conectar()
 
         solicitacao = conexao.execute("""
-            SELECT id, status, conversa_id
+            SELECT id, status, conversa_id, personagem_id
             FROM fila_espera
             WHERE codigo_anonimo = ?
             AND status IN ('aguardando', 'atendido')
@@ -188,6 +231,8 @@ def acolhido():
             conexao.close()
 
             session["fila_id"] = solicitacao["id"]
+            if solicitacao["personagem_id"]:
+                session["personagem_id"] = solicitacao["personagem_id"]
 
             if solicitacao["conversa_id"]:
                 return redirect(url_for(
@@ -202,10 +247,11 @@ def acolhido():
         cursor.execute("""
             INSERT INTO fila_espera (
                 codigo_anonimo,
-                sentimento
+                sentimento,
+                personagem_id
             )
-            VALUES (?, ?)
-        """, (codigo, sentimento))
+            VALUES (?, ?, ?)
+        """, (codigo, sentimento, session.get("personagem_id")))
 
         fila_id = cursor.lastrowid
 
@@ -506,6 +552,7 @@ def ouvinte():
         SELECT
             usuarios.identificador,
             usuarios.codigo,
+            usuarios.personagem_id,
             personagens.nome AS personagem_nome,
             personagens.imagem AS personagem_imagem,
             perfis_ouvintes.pontos,
@@ -533,13 +580,15 @@ def ouvinte():
 
     fila = conexao.execute("""
         SELECT
-            id,
-            codigo_anonimo,
-            sentimento,
-            criado_em
+            fila_espera.id,
+            fila_espera.sentimento,
+            fila_espera.criado_em,
+            personagens.nome AS personagem_nome,
+            personagens.imagem AS personagem_imagem
         FROM fila_espera
-        WHERE status = 'aguardando'
-        ORDER BY id ASC
+        LEFT JOIN personagens ON fila_espera.personagem_id = personagens.id
+        WHERE fila_espera.status = 'aguardando'
+        ORDER BY fila_espera.id ASC
     """).fetchall()
 
     conversa_ativa = conexao.execute("""
@@ -776,27 +825,32 @@ def chat(conversa_id):
 
     conexao = conectar()
 
-    nome_personagem = None
+    ouvinte = conexao.execute("""
+        SELECT personagens.nome, personagens.imagem
+        FROM usuarios
+        LEFT JOIN personagens ON usuarios.personagem_id = personagens.id
+        WHERE usuarios.id = ?
+    """, (conversa["ouvinte_id"],)).fetchone()
 
-    if papel == "estudante":
-        resultado = conexao.execute("""
-            SELECT personagens.nome
-            FROM usuarios
-            LEFT JOIN personagens
-                ON usuarios.personagem_id = personagens.id
-            WHERE usuarios.id = ?
-        """, (conversa["ouvinte_id"],)).fetchone()
-
-        if resultado:
-            nome_personagem = resultado["nome"]
+    estudante = conexao.execute("""
+        SELECT personagens.nome, personagens.imagem
+        FROM fila_espera
+        LEFT JOIN personagens ON fila_espera.personagem_id = personagens.id
+        WHERE fila_espera.id = ?
+    """, (conversa["fila_id"],)).fetchone()
 
     conexao.close()
+
+    personagem_proprio = estudante if papel == "estudante" else ouvinte
+    personagem_outro = ouvinte if papel == "estudante" else estudante
 
     return render_template(
         "chat.html",
         conversa=conversa,
         papel=papel,
-        nome_personagem=nome_personagem,
+        personagem_proprio=personagem_proprio,
+        personagem_outro=personagem_outro,
+        nome_personagem=(personagem_outro["nome"] if personagem_outro else None),
         token=obter_token()
     )
 
@@ -1687,6 +1741,150 @@ def admin_reativar_ouvinte(usuario_id):
 
 
 # --------------------------------------------------
+# GERENCIAR PERSONAGENS
+# --------------------------------------------------
+
+@app.route("/admin/personagens", methods=["GET", "POST"])
+def admin_personagens():
+    if not administrador_logado():
+        return redirect(url_for("admin_login"))
+
+    if request.method == "POST":
+        if not verificar_token():
+            flash("Não foi possível validar o formulário.", "erro")
+            return redirect(url_for("admin_personagens"))
+
+        nome = request.form.get("nome", "").strip()
+        arquivo = request.files.get("imagem")
+        if not nome or len(nome) > 80:
+            flash("Informe um nome de até 80 caracteres.", "erro")
+            return redirect(url_for("admin_personagens"))
+        if not arquivo or not arquivo.filename:
+            flash("Selecione uma imagem para o personagem.", "erro")
+            return redirect(url_for("admin_personagens"))
+        if not extensao_permitida(arquivo.filename):
+            flash("Formato inválido. Use PNG, JPG, JPEG, WEBP ou GIF.", "erro")
+            return redirect(url_for("admin_personagens"))
+
+        nome_seguro = secure_filename(arquivo.filename)
+        extensao = nome_seguro.rsplit(".", 1)[1].lower()
+        nome_arquivo = f"{secrets.token_hex(12)}.{extensao}"
+        caminho = PASTA_PERSONAGENS / nome_arquivo
+        arquivo.save(caminho)
+
+        conexao = conectar()
+        conexao.execute("""
+            INSERT INTO personagens (nome, imagem, ativo)
+            VALUES (?, ?, 1)
+        """, (nome, f"uploads/personagens/{nome_arquivo}"))
+        conexao.commit()
+        conexao.close()
+        flash("Personagem cadastrado com sucesso.", "sucesso")
+        return redirect(url_for("admin_personagens"))
+
+    conexao = conectar()
+    personagens = conexao.execute("""
+        SELECT id, nome, imagem, ativo
+        FROM personagens
+        ORDER BY nome COLLATE NOCASE
+    """).fetchall()
+    conexao.close()
+    return render_template("admin_personagens.html", personagens=personagens, token=obter_token())
+
+
+@app.route("/admin/personagem/<int:personagem_id>/alternar", methods=["POST"])
+def admin_alternar_personagem(personagem_id):
+    if not administrador_logado():
+        return redirect(url_for("admin_login"))
+    if not verificar_token():
+        flash("Não foi possível validar a alteração.", "erro")
+        return redirect(url_for("admin_personagens"))
+
+    conexao = conectar()
+    personagem = conexao.execute(
+        "SELECT ativo FROM personagens WHERE id = ?", (personagem_id,)
+    ).fetchone()
+    if personagem is None:
+        conexao.close()
+        flash("Personagem não encontrado.", "erro")
+        return redirect(url_for("admin_personagens"))
+
+    novo_status = 0 if personagem["ativo"] else 1
+    conexao.execute(
+        "UPDATE personagens SET ativo = ? WHERE id = ?",
+        (novo_status, personagem_id)
+    )
+    conexao.commit()
+    conexao.close()
+    flash("Personagem atualizado. A alteração vale para novos sorteios.", "sucesso")
+    return redirect(url_for("admin_personagens"))
+
+
+# --------------------------------------------------
+# TROCAR PERSONAGEM DO USUÁRIO
+# --------------------------------------------------
+
+@app.route("/trocar-personagem", methods=["POST"])
+def trocar_personagem():
+    if not verificar_token():
+        flash("Não foi possível validar a solicitação.", "erro")
+        return redirect(url_for("inicio"))
+
+    conexao = conectar()
+    personagem_id = sortear_personagem(conexao)
+    if personagem_id is None:
+        conexao.close()
+        flash("Ainda não existem personagens ativos cadastrados.", "aviso")
+        return redirect(url_for("ouvinte" if session.get("papel") == "ouvinte" else "acolhido"))
+
+    papel = session.get("papel")
+    if papel == "ouvinte":
+        usuario_id = session.get("usuario_id")
+        if not usuario_id:
+            conexao.close()
+            return redirect(url_for("login_ouvinte"))
+        conexao.execute(
+            "UPDATE usuarios SET personagem_id = ? WHERE id = ? AND papel = 'ouvinte'",
+            (personagem_id, usuario_id)
+        )
+        destino = "ouvinte"
+    elif papel == "estudante":
+        codigo = session.get("codigo_anonimo")
+        fila_id = session.get("fila_id")
+        if fila_id:
+            conexao.execute("""
+                UPDATE fila_espera
+                SET personagem_id = ?
+                WHERE id = ? AND codigo_anonimo = ?
+                AND status IN ('aguardando', 'atendido')
+            """, (personagem_id, fila_id, codigo))
+        session["personagem_id"] = personagem_id
+        destino = "chat" if fila_id and conexao.execute(
+            "SELECT conversa_id FROM fila_espera WHERE id = ? AND codigo_anonimo = ?",
+            (fila_id, codigo)
+        ).fetchone() and conexao.execute(
+            "SELECT conversa_id FROM fila_espera WHERE id = ? AND codigo_anonimo = ?",
+            (fila_id, codigo)
+        ).fetchone()["conversa_id"] else "fila_espera"
+    else:
+        conexao.close()
+        return redirect(url_for("acolhido"))
+
+    conexao.commit()
+    conexao.close()
+    flash("Seu personagem foi trocado. Sua conversa e seu acesso continuam iguais.", "sucesso")
+    if destino == "chat":
+        conexao2 = conectar()
+        fila = conexao2.execute(
+            "SELECT conversa_id FROM fila_espera WHERE id = ?", (session.get("fila_id"),)
+        ).fetchone()
+        conexao2.close()
+        if fila and fila["conversa_id"]:
+            return redirect(url_for("chat", conversa_id=fila["conversa_id"]))
+    return redirect(url_for(destino))
+
+
+# --------------------------------------------------
 # SAIR DO ADMINISTRADOR
 # --------------------------------------------------
 
@@ -1749,5 +1947,13 @@ def sair():
     return redirect(url_for("inicio"))
 
 
+@app.errorhandler(413)
+def arquivo_muito_grande(_erro):
+    flash("A imagem deve ter no máximo 5 MB.", "erro")
+    return redirect(url_for("admin_personagens"))
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
+
+

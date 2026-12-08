@@ -16,163 +16,141 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 20px;
-            background: #eff8f3;
+            padding: 18px;
+            background: #f4f8f5;
             font-family: Arial, sans-serif;
-            color: #254b3b;
+            color: #294d3b;
         }
+
+        /* ESTRUTURA PRINCIPAL */
 
         .pagina-chat {
             width: 100%;
-            max-width: 850px;
-            height: 88vh;
-            min-height: 500px;
+            max-width: 1300px;
+            height: calc(100vh - 36px);
+            min-height: 0;
             margin: 0 auto;
+
             display: flex;
             flex-direction: column;
-            background: white;
-            border-radius: 20px;
+
+            background: #ffffff;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+
+            box-shadow: 0 4px 20px rgba(35, 92, 66, 0.06);
         }
 
+        /* CABEÇALHO */
+
         .cabecalho {
-            padding: 22px;
-            background: #d9f0e2;
-            border-bottom: 1px solid #c6e4d2;
+            flex-shrink: 0;
+            min-height: 90px;
+            padding: 13px 24px;
+
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 20px;
+
+            background: #e7f3eb;
+            border-bottom: 1px solid #e0ebe3;
+        }
+
+        .identidade {
+            min-width: 0;
         }
 
         .cabecalho h1 {
-            margin: 0 0 7px;
-            font-size: 23px;
+            margin: 0 0 5px;
+            font-size: 21px;
+            color: #245c42;
         }
 
         .cabecalho p {
             margin: 0;
-            color: #557563;
-            font-size: 14px;
+            color: #71877a;
+            font-size: 13px;
         }
 
-        .identificacao {
-            margin-top: 12px;
-            font-size: 13px;
+        /* IDENTIFICAÇÃO DA OUTRA PESSOA */
+
+        .identificacao-participante {
+            min-width: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+
+            padding: 8px 15px;
+        }
+
+        .foto-identificacao {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+
+            object-fit: contain;
+            object-position: center;
+
+            border-radius: 50%;
+            border: 2px solid #d1e5d7;
+            background: #ffffff;
+        }
+
+        .texto-identificacao {
             color: #426b55;
-        }
-
-        .aviso {
-            margin: 15px 20px 0;
-            padding: 12px;
-            border-radius: 10px;
-            background: #fff8df;
-            color: #765b1b;
             font-size: 13px;
             line-height: 1.5;
         }
 
-        .orientacoes {
-            margin: 12px 20px 0;
-            border: 1px solid #cce6d5;
-            border-radius: 10px;
-            background: #f2faf5;
-            overflow: hidden;
+        .texto-identificacao strong {
+            color: #245c42;
         }
 
-        .orientacoes summary {
-            padding: 12px 14px;
-            color: #34704e;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .conteudo-orientacoes {
-            padding: 0 14px 14px;
-            color: #526b5b;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .conteudo-orientacoes p {
-            margin: 7px 0;
-        }
-
-        .conteudo-orientacoes ul {
-            padding-left: 20px;
-            margin: 8px 0;
-        }
-
-        .conteudo-orientacoes li {
-            margin-bottom: 5px;
-        }
-
-        .mensagens {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
+        .acoes-cabecalho {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
         }
 
-        .mensagem {
-            max-width: 78%;
-            padding: 12px 15px;
-            border-radius: 15px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
+        .botao-encerrar {
+            padding: 11px 15px;
+
+            background: #f8e9e7;
+            color: #9c4037;
+
+            font-size: 12px;
         }
 
-        .mensagem.estudante {
-            align-self: flex-end;
-            background: #d9f0e2;
-            border-bottom-right-radius: 4px;
+        .botao-encerrar:hover {
+            background: #f2d9d5;
         }
 
-        .mensagem.ouvinte {
-            align-self: flex-start;
-            background: #f0f2ef;
-            border-bottom-left-radius: 4px;
-        }
+        .botao-denunciar {
+            display: inline-block;
 
-        .remetente {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 11px;
+            padding: 10px 13px;
+
+            background: transparent;
+            color: #9b6048;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+            font-size: 12px;
             font-weight: bold;
-            color: #557563;
         }
 
-        .horario {
-            display: block;
-            margin-top: 7px;
-            text-align: right;
-            font-size: 10px;
-            color: #6d8476;
-        }
-
-        .formulario-mensagem {
-            display: flex;
-            gap: 10px;
-            padding: 15px 20px;
-            border-top: 1px solid #e5eee8;
-        }
-
-        .formulario-mensagem textarea {
-            flex: 1;
-            min-height: 48px;
-            max-height: 120px;
-            resize: vertical;
-            padding: 13px;
-            border: 1px solid #cbded1;
-            border-radius: 12px;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
+        .botao-denunciar:hover {
+            background: #fff1e8;
         }
 
         button {
             border: none;
-            border-radius: 12px;
-            padding: 12px 18px;
+            border-radius: 9px;
             cursor: pointer;
             font-weight: bold;
         }
@@ -182,73 +160,212 @@
             cursor: not-allowed;
         }
 
+        /* CONTEÚDO PRINCIPAL */
+
+        .conteudo-principal {
+            flex: 1;
+            min-height: 0;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 245px;
+            gap: 20px;
+
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* CONVERSA */
+
+        .area-conversa {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .aviso {
+            flex-shrink: 0;
+
+            padding: 10px 13px;
+
+            background: #fff9e9;
+            border-radius: 8px;
+
+            color: #806a36;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* MENSAGENS */
+
+        .mensagens {
+            flex: 1;
+            min-height: 0;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            padding: 16px;
+            overflow-y: auto;
+
+            background: #ffffff;
+            border: 1px solid #edf1ed;
+            border-radius: 10px;
+        }
+
+        .mensagem {
+            max-width: 78%;
+            padding: 12px 14px;
+
+            border-radius: 13px;
+
+            color: #244238;
+            font-size: 14px;
+            line-height: 1.5;
+
+            overflow-wrap: anywhere;
+        }
+
+        .minha-mensagem {
+            align-self: flex-end;
+            background: #e2f1e7;
+            border-bottom-right-radius: 4px;
+        }
+
+        .mensagem-recebida {
+            align-self: flex-start;
+            background: #f1f3f1;
+            border-bottom-left-radius: 4px;
+        }
+
+        .cabecalho-mensagem {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .avatar-mensagem {
+            width: 29px;
+            height: 29px;
+            flex-shrink: 0;
+
+            object-fit: contain;
+            object-position: center;
+
+            border-radius: 50%;
+            border: 1px solid #dce9df;
+            background: #ffffff;
+        }
+
+        .remetente {
+            color: #557563;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .conteudo-mensagem {
+            white-space: pre-wrap;
+        }
+
+        .horario {
+            display: block;
+            margin-top: 7px;
+
+            color: #84958a;
+            font-size: 10px;
+            text-align: right;
+        }
+
+        .mensagem-sistema {
+            align-self: center;
+            padding: 10px;
+
+            color: #84958a;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* FORMULÁRIO */
+
+        .formulario-mensagem {
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: stretch;
+            gap: 9px;
+        }
+
+        .formulario-mensagem textarea {
+            flex: 1;
+            min-width: 0;
+
+            min-height: 48px;
+            max-height: 110px;
+
+            padding: 13px;
+            resize: vertical;
+
+            border: 1px solid #d8e4da;
+            border-radius: 9px;
+
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .formulario-mensagem textarea:focus {
+            outline: none;
+            border-color: #75b798;
+        }
+
         .botao-enviar {
+            flex-shrink: 0;
+            padding: 12px 18px;
+
             background: #39845c;
-            color: white;
+            color: #ffffff;
         }
 
         .botao-enviar:hover {
             background: #2d704d;
         }
 
-        .rodape {
+        /* PAINEL DIREITO */
+
+        .painel-orientacoes {
+            min-width: 0;
+            min-height: 0;
+
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 20px;
-            border-top: 1px solid #e5eee8;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+
+            padding-top: 48px;
+            overflow-y: auto;
         }
 
-        .rodape small {
-            color: #718679;
-            line-height: 1.4;
-        }
-
-        .botoes-rodape {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .botao-encerrar {
-            background: #f8e4e1;
-            color: #9c4037;
-        }
-
-        .botao-denunciar {
-            background: #fff1e8;
-            color: #9b4b32;
-            text-decoration: none;
-            display: inline-block;
-            padding: 12px 15px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .botao-denunciar:hover {
-            background: #f9dfd2;
-        }
-
-        .mensagem-sistema {
-            align-self: center;
-            padding: 10px;
-            color: #718679;
-            font-size: 13px;
-            text-align: center;
-        }
+        /* ALERTA DE RISCO */
 
         .alerta-risco {
-            margin: 10px 20px;
-            padding: 14px;
-            border-radius: 10px;
+            flex-shrink: 0;
+
+            padding: 13px;
+
             background: #fff1e8;
+            border: 1px solid #f5dfd2;
+            border-radius: 9px;
+
             color: #7c3e20;
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .alerta-risco p {
+            margin: 0 0 10px;
         }
 
         .alerta-risco a {
@@ -256,10 +373,124 @@
             font-weight: bold;
         }
 
+        /* ORIENTAÇÕES */
+
+        .titulo-orientacoes {
+            margin: 0;
+
+            color: #668575;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .orientacoes {
+            border-bottom: 1px solid #e8eee9;
+            padding-bottom: 12px;
+        }
+
+        .orientacoes summary {
+            color: #34704e;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .conteudo-orientacoes {
+            padding-top: 12px;
+
+            color: #64796b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .conteudo-orientacoes p {
+            margin: 6px 0 10px;
+        }
+
+        .conteudo-orientacoes ul {
+            padding-left: 18px;
+            margin: 8px 0;
+        }
+
+        .conteudo-orientacoes li {
+            margin-bottom: 7px;
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            flex-shrink: 0;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            padding: 12px 20px;
+
+            border-top: 1px solid #edf1ed;
+            background: #ffffff;
+        }
+
+        .rodape small {
+            color: #84958a;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
         .bloqueado {
             opacity: 0.6;
             pointer-events: none;
         }
+
+        /* TABLETS */
+
+        @media (max-width: 900px) {
+            body {
+                padding: 10px;
+                overflow: auto;
+            }
+
+            .pagina-chat {
+                height: auto;
+                min-height: calc(100vh - 20px);
+                overflow: visible;
+            }
+
+            .cabecalho {
+                grid-template-columns: 180px minmax(0, 1fr);
+            }
+
+            .identificacao-participante {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: flex-start;
+                border-top: 1px solid #dce9df;
+            }
+
+            .acoes-cabecalho {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .conteudo-principal {
+                grid-template-columns: minmax(0, 1fr) 220px;
+                overflow: visible;
+            }
+
+            .area-conversa {
+                min-height: 480px;
+            }
+
+            .painel-orientacoes {
+                padding-top: 10px;
+                overflow: visible;
+            }
+        }
+
+        /* CELULARES */
 
         @media (max-width: 600px) {
             body {
@@ -267,32 +498,88 @@
             }
 
             .pagina-chat {
-                height: 100vh;
-                min-height: 100vh;
+                width: 100%;
+                height: 100dvh;
+                min-height: 0;
                 border-radius: 0;
+                overflow: hidden;
+            }
+
+            .cabecalho {
+                padding: 12px 14px;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 8px;
+            }
+
+            .cabecalho h1 {
+                font-size: 18px;
+            }
+
+            .cabecalho p {
+                font-size: 11px;
+            }
+
+            .identificacao-participante {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                padding: 8px 0;
+            }
+
+            .foto-identificacao {
+                width: 48px;
+                height: 48px;
+            }
+
+            .texto-identificacao {
+                font-size: 12px;
+            }
+
+            .acoes-cabecalho {
+                grid-column: 2;
+                grid-row: 1;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 3px;
+            }
+
+            .botao-encerrar {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .conteudo-principal {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-height: 0;
+
+                padding: 12px;
+                gap: 12px;
+
+                overflow-y: auto;
+            }
+
+            .area-conversa {
+                flex: 1;
+                min-height: 380px;
+            }
+
+            .mensagens {
+                min-height: 220px;
             }
 
             .mensagem {
                 max-width: 90%;
             }
 
-            .formulario-mensagem {
-                padding: 12px;
-            }
-
-            .formulario-mensagem textarea {
-                min-width: 0;
+            .painel-orientacoes {
+                flex-shrink: 0;
+                padding-top: 5px;
+                overflow: visible;
             }
 
             .rodape {
-                padding: 12px;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .botoes-rodape {
-                width: 100%;
-                justify-content: flex-end;
+                padding: 11px 14px;
             }
         }
     </style>
@@ -303,139 +590,71 @@
     <main
         class="pagina-chat"
         id="pagina-chat"
+
         data-conversa-id="{{ conversa.id }}"
         data-papel="{{ papel }}"
         data-token="{{ token }}"
+
         data-url-mensagens="{{ url_for('buscar_mensagens', conversa_id=conversa.id) }}"
         data-url-enviar="{{ url_for('enviar_mensagem', conversa_id=conversa.id) }}"
         data-url-avaliar="{{ url_for('avaliar', conversa_id=conversa.id) }}"
+
+        data-personagem-proprio-nome="{{ personagem_proprio.nome if personagem_proprio and personagem_proprio.nome else 'Perfil anônimo' }}"
+        data-personagem-proprio-imagem="{{ url_for('static', filename=personagem_proprio.imagem) if personagem_proprio and personagem_proprio.imagem else '' }}"
+
+        data-personagem-outro-nome="{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}"
+        data-personagem-outro-imagem="{{ url_for('static', filename=personagem_outro.imagem) if personagem_outro and personagem_outro.imagem else '' }}"
     >
 
+        <!-- CABEÇALHO -->
+
         <header class="cabecalho">
-            <h1>🌿 Vozes Livres</h1>
 
-            <p>Um espaço de escuta e acolhimento.</p>
+            <div class="identidade">
+                <h1>🌿 Vozes Livres</h1>
+                <p>Um espaço de escuta e acolhimento.</p>
+            </div>
 
-            <div class="identificacao">
-                {% if papel == "estudante" %}
-                    Você está conversando anonimamente.
+            <!-- IDENTIFICAÇÃO DA OUTRA PESSOA -->
 
-                    {% if nome_personagem %}
-                        Seu ouvinte é {{ nome_personagem }}.
+            <div class="identificacao-participante">
+
+                {% if personagem_outro and personagem_outro.imagem %}
+                    <img
+                        src="{{ url_for('static', filename=personagem_outro.imagem) }}"
+                        alt="Personagem da outra pessoa"
+                        class="foto-identificacao"
+                    >
+                {% endif %}
+
+                <div class="texto-identificacao">
+
+                    {% if papel == "estudante" %}
+
+                        Você será acolhido por uma pessoa identificada por
+                        <strong>{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}</strong>.
+
                     {% else %}
-                        Seu ouvinte está aqui para escutar você.
+
+                        Você deve acolher uma pessoa identificada por
+                        <strong>{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}</strong>.
+
                     {% endif %}
-                {% else %}
-                    Você está acolhendo uma pessoa identificada anonimamente.
-                {% endif %}
-            </div>
-        </header>
 
-        <div class="aviso">
-            💚 Este é um espaço de escuta entre estudantes.
-            Respeite o outro e evite compartilhar informações pessoais.
-            O serviço não substitui atendimento profissional.
-        </div>
-
-        <details class="orientacoes">
-
-            <summary>
-                {% if papel == "estudante" %}
-                    💚 Dicas para aproveitar seu acolhimento
-                {% else %}
-                    💚 Orientações para realizar o acolhimento
-                {% endif %}
-            </summary>
-
-            <div class="conteudo-orientacoes">
-
-                {% if papel == "estudante" %}
-
-                    <p><strong>Este espaço é seu!</strong></p>
-
-                    <ul>
-                        <li>Compartilhe apenas aquilo que se sentir confortável em contar.</li>
-                        <li>Você pode conversar no seu próprio ritmo.</li>
-                        <li>Não precisa ter vergonha de expressar seus sentimentos.</li>
-                        <li>Respeite também quem está conversando com você.</li>
-                        <li>Evite enviar endereço, telefone, senhas ou outros dados pessoais.</li>
-                    </ul>
-
-                    <p>
-                        Se precisar de ajuda além do acolhimento oferecido
-                        aqui, procure alguém de confiança ou um profissional.
-                    </p>
-
-                {% else %}
-
-                    <p><strong>Algumas atitudes fazem a diferença:</strong></p>
-
-                    <ul>
-                        <li>Leia as mensagens com atenção e demonstre interesse.</li>
-                        <li>Não julgue, critique ou diminua os sentimentos do estudante.</li>
-                        <li>Respeite o tempo e os limites de quem está conversando.</li>
-                        <li>Não pressione a pessoa a compartilhar informações.</li>
-                        <li>Não faça diagnósticos nem indique tratamentos ou medicamentos.</li>
-                        <li>Preserve a privacidade e não compartilhe os relatos.</li>
-                    </ul>
-
-                    <p>
-                        Seu papel é acolher e escutar, não substituir
-                        profissionais de saúde ou assumir sozinho
-                        situações que exigem ajuda especializada.
-                    </p>
-
-                {% endif %}
+                </div>
 
             </div>
 
-        </details>
+            <!-- BOTÕES DO CABEÇALHO -->
 
-        <section
-            class="mensagens"
-            id="mensagens"
-            aria-live="polite"
-        >
-            <div class="mensagem-sistema" id="carregando">
-                Carregando conversa...
-            </div>
-        </section>
-
-        <div id="alerta-risco" class="alerta-risco" hidden></div>
-
-        <form
-            class="formulario-mensagem"
-            id="formulario-mensagem"
-        >
-            <textarea
-                id="campo-mensagem"
-                placeholder="Escreva sua mensagem..."
-                maxlength="2000"
-                required
-            ></textarea>
-
-            <button
-                type="submit"
-                class="botao-enviar"
-                id="botao-enviar"
-            >
-                Enviar
-            </button>
-        </form>
-
-        <footer class="rodape">
-            <small>
-                Suas mensagens serão apagadas ao encerrar o atendimento.
-            </small>
-
-            <div class="botoes-rodape">
+            <div class="acoes-cabecalho">
 
                 {% if papel == "estudante" %}
                     <a
                         href="{{ url_for('denunciar', conversa_id=conversa.id) }}"
                         class="botao-denunciar"
                     >
-                        ⚠️ Denunciar ouvinte
+                        ⚠️ Denunciar
                     </a>
                 {% endif %}
 
@@ -443,6 +662,7 @@
                     method="POST"
                     action="{{ url_for('encerrar_conversa', conversa_id=conversa.id) }}"
                 >
+
                     <input
                         type="hidden"
                         name="csrf_token"
@@ -455,14 +675,204 @@
                     >
                         Encerrar conversa
                     </button>
+
                 </form>
 
             </div>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <div class="conteudo-principal">
+
+            <!-- CHAT -->
+
+            <section class="area-conversa">
+
+                <div class="aviso">
+                    💚 Este é um espaço de escuta entre estudantes.
+                    Respeite o outro e evite compartilhar informações pessoais.
+                    O serviço não substitui atendimento profissional.
+                </div>
+
+
+                <!-- MENSAGENS -->
+
+                <section
+                    class="mensagens"
+                    id="mensagens"
+                    aria-live="polite"
+                >
+
+                    <div
+                        class="mensagem-sistema"
+                        id="carregando"
+                    >
+                        Carregando conversa...
+                    </div>
+
+                </section>
+
+
+                <!-- CAMPO DE MENSAGEM -->
+
+                <form
+                    class="formulario-mensagem"
+                    id="formulario-mensagem"
+                >
+
+                    <textarea
+                        id="campo-mensagem"
+                        placeholder="Escreva sua mensagem..."
+                        maxlength="2000"
+                        required
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        class="botao-enviar"
+                        id="botao-enviar"
+                    >
+                        Enviar
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- PAINEL DIREITO -->
+
+            <aside class="painel-orientacoes">
+
+                <!-- ALERTA DE RISCO -->
+
+                <div
+                    id="alerta-risco"
+                    class="alerta-risco"
+                    hidden
+                ></div>
+
+
+                <!-- ORIENTAÇÕES -->
+
+                <h2 class="titulo-orientacoes">
+                    Orientações
+                </h2>
+
+                <details class="orientacoes">
+
+                    <summary>
+
+                        {% if papel == "estudante" %}
+                            💚 Dicas para aproveitar seu acolhimento
+                        {% else %}
+                            💚 Orientações para realizar o acolhimento
+                        {% endif %}
+
+                    </summary>
+
+                    <div class="conteudo-orientacoes">
+
+                        {% if papel == "estudante" %}
+
+                            <p>
+                                <strong>Este espaço é seu!</strong>
+                            </p>
+
+                            <ul>
+                                <li>
+                                    Compartilhe apenas aquilo que se sentir confortável em contar.
+                                </li>
+
+                                <li>
+                                    Você pode conversar no seu próprio ritmo.
+                                </li>
+
+                                <li>
+                                    Não precisa ter vergonha de expressar seus sentimentos.
+                                </li>
+
+                                <li>
+                                    Respeite também quem está conversando com você.
+                                </li>
+
+                                <li>
+                                    Evite enviar endereço, telefone, senhas ou outros dados pessoais.
+                                </li>
+                            </ul>
+
+                            <p>
+                                Se precisar de ajuda além do acolhimento oferecido
+                                aqui, procure alguém de confiança ou um profissional.
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                <strong>Algumas atitudes fazem a diferença:</strong>
+                            </p>
+
+                            <ul>
+                                <li>
+                                    Leia as mensagens com atenção e demonstre interesse.
+                                </li>
+
+                                <li>
+                                    Não julgue, critique ou diminua os sentimentos do estudante.
+                                </li>
+
+                                <li>
+                                    Respeite o tempo e os limites de quem está conversando.
+                                </li>
+
+                                <li>
+                                    Não pressione a pessoa a compartilhar informações.
+                                </li>
+
+                                <li>
+                                    Não faça diagnósticos nem indique tratamentos ou medicamentos.
+                                </li>
+
+                                <li>
+                                    Preserve a privacidade e não compartilhe os relatos.
+                                </li>
+                            </ul>
+
+                            <p>
+                                Seu papel é acolher e escutar, não substituir
+                                profissionais de saúde ou assumir sozinho
+                                situações que exigem ajuda especializada.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </details>
+
+            </aside>
+
+        </div>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape">
+
+            <small>
+                Suas mensagens serão apagadas ao encerrar o atendimento.
+            </small>
+
         </footer>
 
     </main>
 
+
     <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
 
 </body>
+
 </html>
