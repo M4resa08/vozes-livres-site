@@ -12,8 +12,6 @@ body {
     min-height: 100vh;
 }
 
-/* CABEÇALHO */
-
 header {
     background-color: #FFFFFF;
     padding: 22px 8%;
@@ -32,8 +30,6 @@ header {
 .logo span {
     color: #75B798;
 }
-
-/* PÁGINA INICIAL */
 
 .container {
     max-width: 1100px;
@@ -83,8 +79,6 @@ header {
     flex-wrap: wrap;
 }
 
-/* CARTÕES */
-
 .card {
     background-color: #FFFFFF;
     width: 420px;
@@ -96,7 +90,6 @@ header {
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(35, 92, 66, 0.13);
 }
 
 .icone {
@@ -131,8 +124,6 @@ header {
     font-size: 13px;
 }
 
-/* BOTÕES */
-
 .botao {
     display: inline-block;
     text-decoration: none;
@@ -161,19 +152,11 @@ header {
     background-color: #E8F5ED;
 }
 
-.botao-desativado {
-    background-color: #A5BBAE;
-    cursor: not-allowed;
-    width: 100%;
-}
-
 .botao-formulario {
     width: 100%;
     margin-top: 15px;
     font-size: 15px;
 }
-
-/* MENSAGEM DE ACOLHIMENTO */
 
 .mensagem-acolhimento {
     margin-top: 65px;
@@ -193,8 +176,6 @@ header {
     color: #668575;
     font-size: 14px;
 }
-
-/* PÁGINAS SECUNDÁRIAS */
 
 .pagina-secundaria {
     width: 100%;
@@ -230,8 +211,6 @@ header {
     margin: 0 auto 25px;
 }
 
-/* FORMULÁRIOS */
-
 .formulario {
     display: flex;
     flex-direction: column;
@@ -247,7 +226,7 @@ header {
     margin-top: 8px;
 }
 
-.formulario input {
+.formulario input:not([type="radio"]) {
     width: 100%;
     padding: 14px;
     border: 1px solid #C9DED0;
@@ -269,8 +248,6 @@ header {
     line-height: 1.5;
 }
 
-/* MENSAGENS DO SISTEMA */
-
 .mensagem {
     padding: 13px;
     border-radius: 9px;
@@ -285,6 +262,12 @@ header {
     border: 1px solid #F2CACA;
 }
 
+.mensagem.sucesso {
+    background-color: #E5F4EA;
+    color: #287653;
+    border: 1px solid #BBDCC8;
+}
+
 .texto-login {
     margin-top: 25px;
     color: #668575;
@@ -296,12 +279,6 @@ header {
     font-weight: bold;
     text-decoration: none;
 }
-
-.texto-login a:hover {
-    text-decoration: underline;
-}
-
-/* AVISOS E PERFIL */
 
 .aviso-anonimo,
 .aviso-fila {
@@ -341,6 +318,120 @@ header {
 
 .texto-pequeno {
     font-size: 13px;
+    color: #789083;
+    line-height: 1.6;
+}
+
+.pergunta-sentimento {
+    color: #315D46;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.sentimentos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.opcao-sentimento {
+    background-color: #F0F8F3;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcao-sentimento:hover {
+    border-color: #75B798;
+}
+
+.opcao-sentimento:has(input:checked) {
+    border-color: #32845E;
+    background-color: #E5F4EA;
+}
+
+.opcao-sentimento input {
+    accent-color: #32845E;
+}
+
+.opcao-sentimento span {
+    font-size: 30px;
+}
+
+.opcao-sentimento strong {
+    color: #315D46;
+    font-size: 13px;
+}
+
+.aviso-privacidade {
+    margin: 20px 0;
+}
+
+.posicao {
+    display: block;
+    font-size: 42px;
+    color: #287653;
+    margin: 15px;
+}
+
+.painel-disponibilidade {
+    background-color: #F0F8F3;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+}
+
+.painel-disponibilidade h2 {
+    color: #287653;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.painel-disponibilidade p {
+    color: #668575;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.status-disponivel {
+    color: #287653 !important;
+    font-weight: bold;
+}
+
+.status-indisponivel {
+    color: #8A7651 !important;
+    font-weight: bold;
+}
+
+.solicitacao {
+    background-color: #FFFFFF;
+    border: 1px solid #D8E9DE;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.solicitacao h3 {
+    color: #287653;
+    margin-bottom: 12px;
+}
+
+.solicitacao p {
+    color: #668575;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.solicitacao form {
+    margin-top: 15px;
 }
 
 .link-voltar {
@@ -355,8 +446,6 @@ header {
     text-decoration: underline;
 }
 
-/* RODAPÉ */
-
 footer {
     text-align: center;
     padding: 25px;
@@ -370,8 +459,6 @@ footer a {
     color: #32845E;
     text-decoration: none;
 }
-
-/* RESPONSIVIDADE */
 
 @media (max-width: 600px) {
 
@@ -402,6 +489,10 @@ footer a {
 
     .painel h1 {
         font-size: 27px;
+    }
+
+    .sentimentos {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .mensagem-acolhimento {

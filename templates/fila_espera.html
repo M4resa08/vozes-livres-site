@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fila de espera | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta http-equiv="refresh" content="10">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="pagina-secundaria">
+
+        <section class="painel">
+
+            <div class="icone-grande">♡</div>
+
+            {% if solicitacao.status == "aguardando" %}
+
+                <h1>Estamos procurando alguém para ouvir você.</h1>
+
+                <p class="subtitulo">
+                    Sua solicitação foi recebida.
+                    Aguarde um momento, estamos procurando um ouvinte disponível.
+                </p>
+
+                <div class="aviso-anonimo">
+
+                    <h2>Você está na fila de espera</h2>
+
+                    <p>Sua posição atual:</p>
+
+                    <strong class="posicao">{{ posicao }}º</strong>
+
+                    <p>
+                        Sua entrada é organizada por ordem de chegada.
+                    </p>
+
+                </div>
+
+                <div class="aviso-fila">
+
+                    <h2>Sua identificação</h2>
+
+                    <strong>{{ solicitacao.codigo_anonimo }}</strong>
+
+                    <p>
+                        Sentimento informado:
+                        <strong>{{ solicitacao.sentimento }}</strong>
+                    </p>
+
+                </div>
+
+                <p class="texto-pequeno">
+                    Esta página atualiza automaticamente a cada 10 segundos.
+                </p>
+
+                <form method="POST" action="{{ url_for('cancelar_fila') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ obter_token() }}">
+
+                    <button type="submit" class="botao botao-secundario">
+                        Cancelar espera
+                    </button>
+
+                </form>
+
+            {% elif solicitacao.status == "atendido" %}
+
+                <h1>Seu atendimento foi encaminhado!</h1>
+
+                <p class="subtitulo">
+                    Um ouvinte aceitou sua solicitação.
+                    Em breve, você poderá iniciar a conversa.
+                </p>
+
+                <div class="aviso-anonimo">
+                    <h2>Estamos preparando seu atendimento.</h2>
+
+                    <p>
+                        Aguarde enquanto a próxima etapa é disponibilizada.
+                    </p>
+                </div>
+
+                <p class="texto-pequeno">
+                    O chat será desenvolvido na próxima etapa do projeto.
+                </p>
+
+            {% else %}
+
+                <h1>Sua solicitação foi encerrada.</h1>
+
+                <p class="subtitulo">
+                    Você não está mais na fila de espera.
+                </p>
+
+                <a href="{{ url_for('acolhido') }}" class="botao">
+                    Voltar ao acolhimento
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026</p>
+    </footer>
+
+</body>
+</html>

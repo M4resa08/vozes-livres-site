@@ -10,6 +10,8 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta http-equiv="refresh" content="15">
 </head>
 
 <body>
@@ -29,8 +31,16 @@
             <h1>Olá, ouvinte!</h1>
 
             <p class="subtitulo">
-                Que bom ter você fazendo parte dessa rede de acolhimento.
+                Sua escuta pode fazer a diferença na vida de alguém.
             </p>
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
 
             <div class="aviso-anonimo">
 
@@ -42,7 +52,7 @@
                 </p>
 
                 <p>
-                    Código interno da conta:
+                    Código interno:
                     <strong>{{ usuario.codigo[:8] }}</strong>
                 </p>
 
@@ -75,36 +85,136 @@
                 </p>
 
                 <p>
-                    Situação da conta:
+                    Situação:
                     <strong>{{ usuario.status }}</strong>
                 </p>
 
             </div>
 
-            <div class="aviso-fila">
+            <div class="painel-disponibilidade">
 
-                <h2>Área de atendimento</h2>
+                <h2>Disponibilidade para acolher</h2>
 
-                <p>
-                    Em breve, você poderá ficar disponível para receber
-                    estudantes que estejam aguardando acolhimento.
-                </p>
+                {% if usuario.disponivel %}
 
-                <p class="texto-pequeno">
-                    A fila de espera e o chat serão desenvolvidos
-                    nas próximas etapas.
-                </p>
+                    <p class="status-disponivel">
+                        Você está disponível para atender.
+                    </p>
+
+                    <p>
+                        Os estudantes poderão solicitar acolhimento.
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('disponibilidade') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ obter_token() }}">
+
+                        <button type="submit"
+                                class="botao botao-secundario">
+                            Ficar indisponível
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="status-indisponivel">
+                        Você não está disponível no momento.
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('disponibilidade') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ obter_token() }}">
+
+                        <button type="submit" class="botao">
+                            Ficar disponível
+                        </button>
+
+                    </form>
+
+                {% endif %}
 
             </div>
 
+            <div class="aviso-fila">
+
+                <h2>Estudantes aguardando</h2>
+
+                {% if fila %}
+
+                    <p>
+                        Existem {{ fila|length }} solicitação(ões)
+                        aguardando atendimento.
+                    </p>
+
+                    {% for estudante in fila %}
+
+                        <div class="solicitacao">
+
+                            <h3>Solicitação #{{ estudante.id }}</h3>
+
+                            <p>
+                                Código anônimo:
+                                <strong>{{ estudante.codigo_anonimo }}</strong>
+                            </p>
+
+                            <p>
+                                Sentimento:
+                                <strong>{{ estudante.sentimento }}</strong>
+                            </p>
+
+                            {% if usuario.disponivel and usuario.status == "ativo" %}
+
+                                <form method="POST"
+                                      action="{{ url_for('atender', fila_id=estudante.id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ obter_token() }}">
+
+                                    <button type="submit" class="botao">
+                                        Aceitar atendimento
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>
+                        Não há estudantes aguardando atendimento neste momento.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <p class="texto-pequeno">
+                O painel atualiza automaticamente a cada 15 segundos.
+            </p>
+
             <form method="POST" action="{{ url_for('sair') }}">
+
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ obter_token() }}">
 
-                <button type="submit" class="botao botao-secundario">
+                <button type="submit"
+                        class="botao botao-secundario">
                     Sair da conta
                 </button>
+
             </form>
 
         </section>

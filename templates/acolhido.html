@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Entrada anônima | Vozes Livres</title>
+    <title>Quero ser acolhido | Vozes Livres</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -26,47 +26,108 @@
 
             <div class="icone-grande">♡</div>
 
-            <h1>Seja bem-vindo!</h1>
+            <h1>Como você está se sentindo?</h1>
 
             <p class="subtitulo">
-                Este é um espaço onde você pode falar sem medo de julgamentos.
-                Estamos aqui para ouvir você.
+                Antes de iniciar seu acolhimento, queremos saber
+                como você está se sentindo neste momento.
             </p>
 
             <div class="aviso-anonimo">
 
                 <h2>Sua identificação anônima</h2>
 
-                <p>
-                    Este é seu código temporário:
-                </p>
+                <p>Seu código temporário é:</p>
 
                 <strong class="codigo">{{ codigo }}</strong>
 
                 <p class="texto-pequeno">
-                    Não é necessário informar seu nome, e-mail ou matrícula.
+                    Não precisamos saber seu nome, e-mail ou matrícula.
                 </p>
 
             </div>
 
-            <div class="aviso-fila">
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
 
-                <h2>Como funciona o atendimento?</h2>
+            <form method="POST" class="formulario">
 
-                <p>
-                    Você será encaminhado para uma fila de espera.
-                    Quando um ouvinte estiver disponível, poderá iniciar
-                    uma conversa com você.
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ obter_token() }}">
+
+                <p class="pergunta-sentimento">
+                    Escolha a opção que mais representa seu momento:
                 </p>
 
-                <p class="texto-pequeno">
-                    A fila automática será implementada na próxima etapa.
-                    Por enquanto, esta página gera sua identificação anônima.
-                </p>
+                <div class="sentimentos">
 
-            </div>
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Tristeza" required>
+                        <span>😢</span>
+                        <strong>Tristeza</strong>
+                    </label>
 
-            <a href="{{ url_for('inicio') }}" class="botao">
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Ansiedade">
+                        <span>😟</span>
+                        <strong>Ansiedade</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Preocupação">
+                        <span>😰</span>
+                        <strong>Preocupação</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Solidão">
+                        <span>🥺</span>
+                        <strong>Solidão</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Cansaço">
+                        <span>😴</span>
+                        <strong>Cansaço</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Confusão">
+                        <span>😵‍💫</span>
+                        <strong>Confusão</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Alegria">
+                        <span>😊</span>
+                        <strong>Alegria</strong>
+                    </label>
+
+                    <label class="opcao-sentimento">
+                        <input type="radio" name="sentimento" value="Outro">
+                        <span>💭</span>
+                        <strong>Outro</strong>
+                    </label>
+
+                </div>
+
+                <button type="submit" class="botao botao-formulario">
+                    Entrar na fila de espera
+                </button>
+
+            </form>
+
+            <p class="texto-pequeno aviso-privacidade">
+                Seu sentimento será utilizado para orientar o acolhimento.
+            </p>
+
+            <a href="{{ url_for('inicio') }}" class="link-voltar">
                 Voltar para o início
             </a>
 
