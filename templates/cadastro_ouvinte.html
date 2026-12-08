@@ -26,44 +26,81 @@
 
             <div class="icone-grande">♡</div>
 
-            <h1>Seja um ouvinte!</h1>
+            <h1>Faça seu cadastro</h1>
 
             <p class="subtitulo">
-                Sua escuta pode fazer a diferença na vida de alguém.
-                Faça parte da nossa rede de acolhimento.
+                Crie seu acesso para fazer parte da nossa rede de acolhimento.
             </p>
 
-            <div class="aviso-fila">
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
 
-                <h2>Como funciona?</h2>
+            <form method="POST" class="formulario">
 
-                <p>
-                    Os ouvintes precisam criar uma conta para acessar
-                    a plataforma, receber estudantes e acompanhar suas
-                    avaliações e pontuações.
-                </p>
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ obter_token() }}">
 
-            </div>
+                <label for="identificador">
+                    Crie seu identificador de acesso
+                </label>
 
-            <div class="aviso-anonimo">
+                <input
+                    type="text"
+                    id="identificador"
+                    name="identificador"
+                    placeholder="Exemplo: ouvinte123"
+                    minlength="4"
+                    maxlength="20"
+                    pattern="[a-zA-Z0-9_-]{4,20}"
+                    autocomplete="username"
+                    required
+                >
 
-                <h2>Cadastro de ouvintes</h2>
+                <small>
+                    Use um identificador que não revele seu nome verdadeiro.
+                    Ele será utilizado para entrar na sua conta.
+                </small>
 
-                <p>
-                    Estamos preparando o cadastro seguro, com criação
-                    de senha e identificação por personagem.
-                </p>
+                <label for="senha">Crie uma senha</label>
 
-                <p class="texto-pequeno">
-                    Esta página é apenas a apresentação do cadastro.
-                    Ainda não envie dados pessoais ou senhas.
-                </p>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Mínimo de 8 caracteres"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
 
-            </div>
+                <label for="confirmar_senha">Confirme sua senha</label>
 
-            <button class="botao botao-desativado" disabled>
-                Cadastro será disponibilizado em breve
-            </button>
+                <input
+                    type="password"
+                    id="confirmar_senha"
+                    name="confirmar_senha"
+                    placeholder="Digite a senha novamente"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="botao botao-formulario">
+                    Criar minha conta
+                </button>
+
+            </form>
+
+            <p class="texto-login">
+                Já possui uma conta?
+                <a href="{{ url_for('login_ouvinte') }}">Entrar</a>
+            </p>
 
             <a href="{{ url_for('inicio') }}" class="link-voltar">
                 Voltar para o início
@@ -74,7 +111,7 @@
     </main>
 
     <footer>
-        <p>Vozes Livres © 2026</p>
+        <p>Vozes Livres © 2026 — Sua voz merece ser ouvida.</p>
     </footer>
 
 </body>

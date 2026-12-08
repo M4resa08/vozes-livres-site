@@ -167,8 +167,10 @@ header {
     width: 100%;
 }
 
-.botao-desativado:hover {
-    background-color: #A5BBAE;
+.botao-formulario {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 15px;
 }
 
 /* MENSAGEM DE ACOLHIMENTO */
@@ -228,7 +230,78 @@ header {
     margin: 0 auto 25px;
 }
 
-/* AVISOS */
+/* FORMULÁRIOS */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.formulario label {
+    color: #315D46;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.formulario input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #C9DED0;
+    border-radius: 9px;
+    background-color: #FAFCFA;
+    color: #294D3B;
+    font-size: 15px;
+    outline: none;
+}
+
+.formulario input:focus {
+    border-color: #32845E;
+    box-shadow: 0 0 0 3px rgba(50, 132, 94, 0.10);
+}
+
+.formulario small {
+    color: #789083;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* MENSAGENS DO SISTEMA */
+
+.mensagem {
+    padding: 13px;
+    border-radius: 9px;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mensagem.erro {
+    background-color: #FCE8E8;
+    color: #9B3333;
+    border: 1px solid #F2CACA;
+}
+
+.texto-login {
+    margin-top: 25px;
+    color: #668575;
+    font-size: 14px;
+}
+
+.texto-login a {
+    color: #32845E;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.texto-login a:hover {
+    text-decoration: underline;
+}
+
+/* AVISOS E PERFIL */
 
 .aviso-anonimo,
 .aviso-fila {
@@ -251,6 +324,7 @@ header {
     color: #668575;
     line-height: 1.7;
     margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
 .codigo {

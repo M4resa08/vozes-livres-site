@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="pagina-secundaria">
+
+        <section class="painel">
+
+            <div class="icone-grande">♡</div>
+
+            <h1>Bem-vindo de volta!</h1>
+
+            <p class="subtitulo">
+                Entre na sua conta para continuar oferecendo acolhimento.
+            </p>
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" class="formulario">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ obter_token() }}">
+
+                <label for="identificador">
+                    Identificador de acesso
+                </label>
+
+                <input
+                    type="text"
+                    id="identificador"
+                    name="identificador"
+                    placeholder="Digite seu identificador"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="botao botao-formulario">
+                    Entrar na minha conta
+                </button>
+
+            </form>
+
+            <p class="texto-login">
+                Ainda não possui uma conta?
+                <a href="{{ url_for('cadastro_ouvinte') }}">Cadastre-se</a>
+            </p>
+
+            <a href="{{ url_for('inicio') }}" class="link-voltar">
+                Voltar para o início
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026</p>
+    </footer>
+
+</body>
+</html>

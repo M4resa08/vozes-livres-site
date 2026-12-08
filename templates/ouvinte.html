@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do ouvinte | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span>
+        </a>
+    </header>
+
+    <main class="pagina-secundaria">
+
+        <section class="painel">
+
+            <div class="icone-grande">♡</div>
+
+            <h1>Olá, ouvinte!</h1>
+
+            <p class="subtitulo">
+                Que bom ter você fazendo parte dessa rede de acolhimento.
+            </p>
+
+            <div class="aviso-anonimo">
+
+                <h2>Seu perfil</h2>
+
+                <p>
+                    Identificador:
+                    <strong>{{ usuario.identificador }}</strong>
+                </p>
+
+                <p>
+                    Código interno da conta:
+                    <strong>{{ usuario.codigo[:8] }}</strong>
+                </p>
+
+                {% if usuario.personagem_nome %}
+                    <p>
+                        Personagem:
+                        <strong>{{ usuario.personagem_nome }}</strong>
+                    </p>
+                {% else %}
+                    <p>
+                        Seu personagem será atribuído quando a equipe
+                        cadastrar os personagens da plataforma.
+                    </p>
+                {% endif %}
+
+            </div>
+
+            <div class="aviso-fila">
+
+                <h2>Sua participação</h2>
+
+                <p>
+                    Pontuação:
+                    <strong>{{ usuario.pontos }}</strong>
+                </p>
+
+                <p>
+                    Média de avaliações:
+                    <strong>{{ "%.1f"|format(usuario.media) }}</strong>
+                </p>
+
+                <p>
+                    Situação da conta:
+                    <strong>{{ usuario.status }}</strong>
+                </p>
+
+            </div>
+
+            <div class="aviso-fila">
+
+                <h2>Área de atendimento</h2>
+
+                <p>
+                    Em breve, você poderá ficar disponível para receber
+                    estudantes que estejam aguardando acolhimento.
+                </p>
+
+                <p class="texto-pequeno">
+                    A fila de espera e o chat serão desenvolvidos
+                    nas próximas etapas.
+                </p>
+
+            </div>
+
+            <form method="POST" action="{{ url_for('sair') }}">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ obter_token() }}">
+
+                <button type="submit" class="botao botao-secundario">
+                    Sair da conta
+                </button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres © 2026</p>
+    </footer>
+
+</body>
+</html>
