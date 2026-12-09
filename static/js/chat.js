@@ -1,6 +1,11 @@
 
 const paginaChat = document.getElementById("pagina-chat");
 
+if (!paginaChat) {
+    console.error("Elemento pagina-chat não encontrado.");
+    throw new Error("Não foi possível inicializar o chat.");
+}
+
 const configuracao = {
     conversaId: Number(paginaChat.dataset.conversaId),
     papel: paginaChat.dataset.papel,
@@ -29,6 +34,30 @@ const alertaRisco = document.getElementById("alerta-risco");
 
 let ultimaMensagem = 0;
 let conversaEncerrada = false;
+
+
+// ==========================================
+// LER RESPOSTA DO SERVIDOR
+// ==========================================
+
+async function lerRespostaJson(resposta) {
+    const texto = await resposta.text();
+
+    if (!texto) {
+        return {};
+    }
+
+    try {
+        return JSON.parse(texto);
+    } catch (erro) {
+        console.error(
+            "O servidor não retornou um JSON válido:",
+            texto
+        );
+
+        return {};
+    }
+}
 
 
 // ==========================================
@@ -217,7 +246,14 @@ function mostrarAviso(texto) {
 
     function fecharAviso() {
         fundo.remove();
+        document.removeEventListener("keydown", fecharComEsc);
         campoMensagem.focus();
+    }
+
+    function fecharComEsc(evento) {
+        if (evento.key === "Escape") {
+            fecharAviso();
+        }
     }
 
     botaoFechar.addEventListener("click", fecharAviso);
@@ -228,12 +264,6 @@ function mostrarAviso(texto) {
         }
     });
 
-    function fecharComEsc(evento) {
-        if (evento.key === "Escape") {
-            fecharAviso();
-        }
-    }
-
     fundo.appendChild(cartao);
     cartao.appendChild(topo);
     cartao.appendChild(paragrafo);
@@ -242,13 +272,42 @@ function mostrarAviso(texto) {
 
     document.body.appendChild(fundo);
 
-    document.addEventListener("keydown", fecharComEsc, { once: true });
-
-    botaoFechar.addEventListener("click", function() {
-        document.removeEventListener("keydown", fecharComEsc);
-    });
+    document.addEventListener("keydown", fecharComEsc);
 
     botaoFechar.focus();
+}
+
+
+// ==========================================
+// OBTER PERSONAGEM
+// ==========================================
+
+function obterPersonagem(remetente) {
+    if (remetente === configuracao.papel) {
+        return configuracao.personagemProprio;
+    }
+
+    return configuracao.personagemOutro;
+}
+
+
+// ==========================================
+// CRIAR AVATAR
+// ==========================================
+
+function criarAvatar(personagem, classe) {
+    if (!personagem || !personagem.imagem) {
+        return null;
+    }
+
+    const imagem = document.createElement("img");
+
+    imagem.src = personagem.imagem;
+    imagem.alt = "";
+    imagem.className = classe;
+    imagem.loading = "lazy";
+
+    return imagem;
 }
 
 
@@ -272,21 +331,15 @@ function criarMensagem(mensagem) {
 
     const personagem = obterPersonagem(mensagem.remetente);
 
-    /* CABEÇALHO DA MENSAGEM */
-
     const cabecalhoMensagem = document.createElement("div");
 
     cabecalhoMensagem.classList.add("cabecalho-mensagem");
-
-    /* FOTO */
 
     const avatar = criarAvatar(personagem, "avatar-mensagem");
 
     if (avatar) {
         cabecalhoMensagem.appendChild(avatar);
     }
-
-    /* NOME DO PERSONAGEM */
 
     const nome = document.createElement("span");
 
@@ -295,14 +348,10 @@ function criarMensagem(mensagem) {
 
     cabecalhoMensagem.appendChild(nome);
 
-    /* CONTEÚDO */
-
     const conteudo = document.createElement("div");
 
     conteudo.classList.add("conteudo-mensagem");
     conteudo.textContent = mensagem.conteudo;
-
-    /* HORÁRIO */
 
     const horario = document.createElement("span");
 
@@ -408,10 +457,14 @@ async function carregarMensagens() {
         );
 
         if (!resposta.ok) {
+            console.error(
+                "Erro HTTP ao carregar mensagens:",
+                resposta.status
+            );
             return;
         }
 
-        const dados = await resposta.json();
+        const dados = await lerRespostaJson(resposta);
 
         carregando.hidden = true;
 
@@ -482,12 +535,33 @@ formulario.addEventListener("submit", async function(evento) {
             }
         );
 
-        const dados = await resposta.json();
+        const dados = await lerRespostaJson(resposta);
 
         if (!resposta.ok) {
-            mostrarAviso(
-                dados.erro || "Não foi possível enviar a mensagem. Revise o conteúdo e tente novamente."
+
+            console.error(
+                "Erro ao enviar mensagem:",
+                resposta.status,
+                dados
             );
+
+            let mensagemErro = dados.erro;
+
+            if (!mensagemErro) {
+                mensagemErro = `O servidor não conseguiu enviar a mensagem (erro HTTP ${resposta.status}).`;
+            }
+
+            mostrarAviso(mensagemErro);
+
+            return;
+        }
+
+        if (dados.sucesso === false || dados.status === "erro") {
+
+            mostrarAviso(
+                dados.erro || "Não foi possível enviar sua mensagem."
+            );
+
             return;
         }
 
@@ -501,16 +575,15 @@ formulario.addEventListener("submit", async function(evento) {
 
     } catch (erro) {
 
-        console.error("Erro ao enviar mensagem:", erro);
+        console.error("Erro de comunicação ao enviar mensagem:", erro);
 
         mostrarAviso(
-            "Não foi possível enviar sua mensagem neste momento. Verifique sua conexão e tente novamente."
+            "Não foi possível estabelecer comunicação com o servidor. Verifique sua conexão e tente novamente."
         );
 
     } finally {
 
         if (!conversaEncerrada) {
-
             botaoEnviar.disabled = false;
         }
     }

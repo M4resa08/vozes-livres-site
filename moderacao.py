@@ -53,7 +53,7 @@ def normalizar_texto(texto):
     for original, substituto in substituicoes.items():
         texto = texto.replace(original, substituto)
 
-    # Reduz letras repetidas: "buuuurro" -> "buurro".
+    # Reduz letras repetidas.
     texto = re.sub(r"(.)\1{2,}", r"\1\1", texto)
 
     # Transforma pontuação em espaços.
@@ -66,7 +66,21 @@ def normalizar_texto(texto):
 
 
 # ==================================================
-# 3. PALAVRAS VULGARES E OFENSIVAS
+# 3. PREPARAÇÃO DO TEXTO
+# ==================================================
+
+def preparar_texto(texto):
+    normalizado = normalizar_texto(texto)
+
+    # Remove espaços para identificar palavras
+    # escritas com separações artificiais.
+    compacto = re.sub(r"\s+", "", normalizado)
+
+    return normalizado, compacto
+
+
+# ==================================================
+# 4. PALAVRAS VULGARES E OFENSIVAS
 # ==================================================
 
 PALAVRAS_PROIBIDAS = [
@@ -75,7 +89,6 @@ PALAVRAS_PROIBIDAS = [
     "raparigo",
     "cu",
     "cuzinho",
-    "cuzao",
     "cuzao",
     "cuzona",
     "buceta",
@@ -140,7 +153,6 @@ PALAVRAS_PROIBIDAS = [
     "corna",
     "palhaco",
     "palhaca",
-    "babaca",
     "cretino",
     "cretina",
     "asqueroso",
@@ -160,7 +172,7 @@ PALAVRAS_PROIBIDAS = [
 
 
 # ==================================================
-# 4. EXPRESSÕES OFENSIVAS
+# 5. EXPRESSÕES OFENSIVAS
 # ==================================================
 
 EXPRESSOES_PROIBIDAS = [
@@ -194,7 +206,7 @@ EXPRESSOES_PROIBIDAS = [
 
 
 # ==================================================
-# 5. SINAIS DE SOFRIMENTO EMOCIONAL
+# 6. SINAIS DE SOFRIMENTO EMOCIONAL
 # ==================================================
 
 SINAIS_DE_RISCO = [
@@ -224,20 +236,8 @@ SINAIS_DE_RISCO = [
 
 
 # ==================================================
-# 6. VERIFICAR TERMOS
+# 7. VERIFICAR TERMOS
 # ==================================================
-
-def contem_termo(texto, termos):
-
-    for termo in termos:
-
-        termo_normalizado = normalizar_texto(termo)
-
-        padrao = (
-            r"(?<!\w)"
-            + re.escape(termo_normalizado)
-            + r"(?!\w)"
-        )
 
 def contem_termo(texto, termos):
 
@@ -247,13 +247,17 @@ def contem_termo(texto, termos):
 
         termo_normalizado, termo_compacto = preparar_texto(termo)
 
-        # Procura a expressão na escrita normal
-        padrao = r"(?<!\w)" + re.escape(termo_normalizado) + r"(?!\w)"
+        # Procura a expressão com limites de palavra.
+        padrao = (
+            r"(?<!\w)"
+            + re.escape(termo_normalizado)
+            + r"(?!\w)"
+        )
 
         if re.search(padrao, normalizado):
             return True
 
-        # Procura também com espaços e pontuação removidos
+        # Procura também com espaços removidos.
         if termo_compacto and termo_compacto in compacto:
             return True
 
@@ -261,7 +265,7 @@ def contem_termo(texto, termos):
 
 
 # ==================================================
-# 7. ANÁLISE COM INTELIGÊNCIA ARTIFICIAL
+# 8. ANÁLISE COM INTELIGÊNCIA ARTIFICIAL
 # ==================================================
 
 def analisar_com_ia(mensagem):
@@ -297,7 +301,7 @@ def analisar_com_ia(mensagem):
 
 
 # ==================================================
-# 8. ANÁLISE COMPLETA
+# 9. ANÁLISE COMPLETA
 # ==================================================
 
 def analisar_mensagem(mensagem):
@@ -310,14 +314,13 @@ def analisar_mensagem(mensagem):
         or contem_termo(texto, EXPRESSOES_PROIBIDAS)
     )
 
-    # Identifica sinais de sofrimento.
+    # Identifica sinais de sofrimento emocional.
     risco_local = contem_termo(
         texto,
         SINAIS_DE_RISCO
     )
 
-    # Bloqueia termos proibidos mesmo que a IA
-    # não classifique a mensagem como assédio.
+    # Bloqueia termos proibidos.
     if ofensiva_local:
         return {
             "permitida": False,
