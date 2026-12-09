@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -11,77 +11,301 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
-    <meta http-equiv="refresh" content="15">
-
     <style>
-        .guia-acolhimento {
-            background: #effaf4;
-            border: 1px solid #ccebd8;
-            border-radius: 16px;
-            padding: 22px;
-            margin: 25px 0;
-            text-align: left;
+        * {
+            box-sizing: border-box;
         }
 
-        .guia-acolhimento h2 {
-            color: #276749;
-            margin-top: 0;
+        body {
+            background: #FBFAF6;
         }
 
-        .guia-introducao {
-            color: #52705d;
-            line-height: 1.6;
+        header {
+            padding: 18px 6%;
         }
 
-        .guia-item {
-            background: #ffffff;
-            padding: 16px;
+        .painel-ouvinte-container {
+            width: min(100% - 40px, 980px);
+            margin: 48px auto 60px;
+        }
+
+        .cabecalho-painel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .cabecalho-painel .destaque,
+        .secao-painel .destaque {
+            color: #559477;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .cabecalho-painel h1 {
+            margin: 10px 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 38px);
+        }
+
+        .cabecalho-painel p {
+            max-width: 520px;
+            margin: 0;
+            color: #74817B;
+            line-height: 1.7;
+        }
+
+        .icone-painel-ouvinte {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 22px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 32px;
+        }
+
+        .mensagem {
+            margin-bottom: 20px;
+        }
+
+        .secao-painel {
+            padding: 26px;
+            margin-bottom: 20px;
+            border: 1px solid #E7EAE4;
+            border-radius: 18px;
+            background: #FFFFFF;
+        }
+
+        .titulo-secao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .titulo-secao h2 {
+            margin: 6px 0 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .perfil-ouvinte {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .perfil-identificacao {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-ouvinte {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 25px;
+        }
+
+        .perfil-identificacao h3 {
+            margin: 0 0 4px;
+            color: #293A32;
+            font-size: 16px;
+        }
+
+        .perfil-identificacao p {
+            margin: 0;
+            color: #74817B;
+            font-size: 13px;
+        }
+
+        .dados-perfil {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .dado-perfil {
+            padding: 15px;
             border-radius: 12px;
-            margin-top: 14px;
+            background: #F7F9F6;
         }
 
-        .guia-item h3 {
-            color: #276749;
-            margin-top: 0;
-            margin-bottom: 8px;
-        }
-
-        .guia-item p {
-            color: #52665a;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        .guia-alerta {
-            background: #fff8e8;
-            border: 1px solid #f0dfb3;
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 16px;
-        }
-
-        .guia-alerta h3 {
-            color: #805b18;
-            margin-top: 0;
-        }
-
-        .guia-alerta p {
-            color: #6c5833;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        .botao-guia {
+        .dado-perfil span,
+        .informacoes-solicitacao span {
             display: block;
+            margin-bottom: 7px;
+            color: #74817B;
+            font-size: 12px;
+        }
+
+        .dado-perfil strong,
+        .informacoes-solicitacao strong {
+            color: #293A32;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status-perfil {
+            color: #28664F !important;
+        }
+
+        .indicadores-ouvinte {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .indicador-ouvinte {
+            position: relative;
+            padding: 20px;
+            border: 1px solid #E7EAE4;
+            border-radius: 14px;
+            background: #FBFCFA;
+        }
+
+        .indicador-icone {
+            display: block;
+            margin-bottom: 12px;
+            color: #559477;
+            font-size: 22px;
+        }
+
+        .indicador-rotulo {
+            display: block;
+            margin-bottom: 5px;
+            color: #74817B;
+            font-size: 13px;
+        }
+
+        .indicador-ouvinte strong {
+            display: block;
+            color: #28664F;
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+        }
+
+        .indicador-ouvinte small {
+            display: block;
+            margin-top: 3px;
+            color: #89948E;
+            font-size: 12px;
+        }
+
+        /* FORMAÇÃO DE OUVINTES */
+
+        .formacao-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F1F6F0 100%);
+        }
+
+        .formacao-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .formacao-cabecalho h2 {
+            margin: 6px 0 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .formacao-icone {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 16px;
+            background: #E1EFE6;
+            color: #28664F;
+            font-size: 26px;
+        }
+
+        .formacao-descricao {
+            max-width: 680px;
+            margin: 0 0 20px;
+            color: #74817B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .formacao-beneficios {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .formacao-beneficio {
+            padding: 8px 12px;
+            border: 1px solid #D6E5DA;
+            border-radius: 30px;
+            background: #FFFFFF;
+            color: #426C55;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .botao-formacao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
             width: 100%;
-            padding: 12px;
-            border: 1px solid #b8dfc5;
-            background: #ffffff;
-            color: #276749;
+            padding: 14px 20px;
             border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
+            background: #28664F;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .botao-formacao:hover {
+            background: #1D503D;
+            transform: translateY(-1px);
+        }
+
+        /* GUIA DE BOAS PRÁTICAS */
+
+        .guia-cabecalho {
+            margin-bottom: 18px;
+        }
+
+        .guia-cabecalho p {
+            margin: 8px 0 0;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .guia-coracao {
+            color: #559477;
+            font-size: 28px;
         }
 
         .conteudo-guia {
@@ -90,6 +314,475 @@
 
         .conteudo-guia.aberto {
             display: block;
+            animation: aparecer 0.25s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lista-guia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .guia-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .guia-item > span {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .guia-item h3 {
+            margin: 2px 0 6px;
+            color: #293A32;
+            font-size: 14px;
+        }
+
+        .guia-item p {
+            margin: 0;
+            color: #74817B;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .guia-alerta,
+        .guia-limites {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .guia-alerta {
+            background: #FFF8ED;
+            border: 1px solid #F1E4CD;
+        }
+
+        .guia-limites {
+            background: #F1F6F0;
+            border: 1px solid #DCE9DE;
+        }
+
+        .guia-alerta strong,
+        .guia-limites strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #293A32;
+            font-size: 13px;
+        }
+
+        .guia-alerta p,
+        .guia-limites p {
+            margin: 0;
+            color: #65736B;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .botao-guia {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: 1px solid #D6E5DA;
+            border-radius: 10px;
+            background: #F1F6F0;
+            color: #28664F;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-guia:hover {
+            background: #E8F3ED;
+        }
+
+        /* SIMULAÇÃO INTERATIVA */
+
+        .simulacao-ouvinte {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid #D6E5DA;
+            border-radius: 14px;
+            background: #FBFCFA;
+        }
+
+        .simulacao-ouvinte h3 {
+            margin: 0 0 16px;
+            color: #28664F;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+        }
+
+        .introducao-simulacao {
+            margin: 0 0 18px;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .situacao-simulada {
+            padding: 17px;
+            border-radius: 11px;
+            background: #E8F3ED;
+            color: #293A32;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .pergunta-simulada {
+            margin: 20px 0 12px;
+            color: #293A32;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .opcao-simulacao {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 13px;
+            border: 1px solid #E7EAE4;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #526158;
+            font-size: 13px;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .opcao-simulacao:hover {
+            border-color: #A8C8B3;
+            background: #F7FAF7;
+        }
+
+        .opcao-simulacao input {
+            margin-top: 3px;
+            accent-color: #28664F;
+        }
+
+        .botao-simulacao {
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #28664F;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-simulacao:hover {
+            background: #1D503D;
+        }
+
+        .resultado-simulacao {
+            display: none;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .resultado-simulacao.correto {
+            display: block;
+            background: #E8F3ED;
+            border: 1px solid #D6E5DA;
+            color: #28664F;
+        }
+
+        .resultado-simulacao.incorreto {
+            display: block;
+            background: #FFF8ED;
+            border: 1px solid #F1E4CD;
+            color: #805B32;
+        }
+
+        /* DISPONIBILIDADE */
+
+        .disponibilidade-card {
+            padding: 20px;
+            border-radius: 13px;
+            background: #F7F9F6;
+        }
+
+        .status-disponibilidade {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .status-ponto {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-disponibilidade.disponivel {
+            color: #28664F;
+        }
+
+        .status-disponibilidade.indisponivel {
+            color: #A16B3D;
+        }
+
+        .disponibilidade-card p {
+            margin: 0 0 17px;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .disponibilidade-card form {
+            margin: 0;
+        }
+
+        .disponibilidade-card .botao {
+            min-width: 190px;
+        }
+
+        /* FILA */
+
+        .fila-titulo {
+            margin-bottom: 12px;
+        }
+
+        .contador-fila {
+            min-width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .texto-fila {
+            margin: 0 0 18px;
+            color: #74817B;
+            font-size: 13px;
+        }
+
+        .lista-solicitacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .solicitacao-card {
+            padding: 19px;
+            border: 1px solid #E7EAE4;
+            border-radius: 13px;
+            background: #FBFCFA;
+        }
+
+        .solicitacao-cabecalho {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .solicitacao-avatar {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 22px;
+        }
+
+        .solicitacao-cabecalho h3 {
+            margin: 0 0 4px;
+            color: #293A32;
+            font-size: 14px;
+        }
+
+        .solicitacao-cabecalho span {
+            color: #89948E;
+            font-size: 12px;
+        }
+
+        .informacoes-solicitacao {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #FFFFFF;
+        }
+
+        .solicitacao-card form {
+            margin: 0;
+        }
+
+        .botao-atender {
+            width: 100%;
+        }
+
+        .fila-vazia {
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 13px;
+            background: #F7F9F6;
+        }
+
+        .fila-vazia-icone {
+            margin-bottom: 10px;
+            color: #86A995;
+            font-size: 34px;
+        }
+
+        .fila-vazia h3 {
+            margin: 0 0 8px;
+            color: #293A32;
+            font-size: 15px;
+        }
+
+        .fila-vazia p {
+            max-width: 340px;
+            margin: 0 auto;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* RODAPÉ */
+
+        .rodape-painel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 3px;
+        }
+
+        .texto-pequeno {
+            margin: 0;
+            color: #89948E;
+            font-size: 12px;
+        }
+
+        .botao-sair {
+            padding: 10px 16px;
+            border: 1px solid #E7EAE4;
+            border-radius: 9px;
+            background: #FFFFFF;
+            color: #74817B;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-sair:hover {
+            border-color: #D6E5DA;
+            color: #28664F;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #89948E;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 650px) {
+            .painel-ouvinte-container {
+                width: min(100% - 28px, 980px);
+                margin-top: 30px;
+            }
+
+            .secao-painel {
+                padding: 20px;
+            }
+
+            .dados-perfil,
+            .lista-guia {
+                grid-template-columns: 1fr;
+            }
+
+            .cabecalho-painel {
+                align-items: flex-start;
+            }
+
+            .icone-painel-ouvinte {
+                width: 48px;
+                height: 48px;
+                border-radius: 15px;
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .indicadores-ouvinte,
+            .informacoes-solicitacao {
+                grid-template-columns: 1fr;
+            }
+
+            .rodape-painel {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .titulo-secao h2,
+            .formacao-cabecalho h2 {
+                font-size: 19px;
+            }
+
+            .formacao-cabecalho {
+                align-items: flex-start;
+            }
+
+            .formacao-icone {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
         }
     </style>
 </head>
@@ -98,215 +791,379 @@
 
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
-            Vozes <span>Livres</span>
+            Vozes <span>Livres</span> ♡
         </a>
+
+        <span class="privacidade">
+            ♡ Painel do ouvinte
+        </span>
     </header>
 
-    <main class="pagina-secundaria">
+    <main class="painel-ouvinte-container">
 
-        <section class="painel">
+        <div class="cabecalho-painel">
 
-            <div class="icone-grande">♡</div>
+            <div>
+                <span class="destaque">SUA ÁREA DE ACOLHIMENTO</span>
 
-            <h1>Olá, ouvinte!</h1>
+                <h1>Olá, ouvinte! ♡</h1>
 
-            <p class="subtitulo">
-                Sua escuta pode fazer a diferença na vida de alguém.
+                <p>
+                    Sua disponibilidade e sua escuta podem fazer
+                    a diferença na vida de alguém.
+                </p>
+            </div>
+
+            <div class="icone-painel-ouvinte">♡</div>
+
+        </div>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="mensagem {{ categoria }}">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- PERFIL -->
+
+        <section class="secao-painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="destaque">MINHA CONTA</span>
+                    <h2>Seu perfil</h2>
+                </div>
+            </div>
+
+            <div class="perfil-ouvinte">
+
+                <div class="perfil-identificacao">
+
+                    <div class="avatar-ouvinte">♡</div>
+
+                    <div>
+                        <h3>{{ usuario.identificador }}</h3>
+                        <p>Ouvinte do Vozes Livres</p>
+                    </div>
+
+                </div>
+
+                <div class="dados-perfil">
+
+                    <div class="dado-perfil">
+                        <span>Código interno</span>
+                        <strong>{{ usuario.codigo[:8] }}</strong>
+                    </div>
+
+                    <div class="dado-perfil">
+                        <span>Personagem</span>
+
+                        <strong>
+                            {% if usuario.personagem_nome %}
+                                {{ usuario.personagem_nome }}
+                            {% else %}
+                                Não atribuído
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="dado-perfil">
+                        <span>Situação</span>
+
+                        <strong class="status-perfil">
+                            {{ usuario.status }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DESEMPENHO -->
+
+        <section class="secao-painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="destaque">SUA PARTICIPAÇÃO</span>
+                    <h2>Desempenho</h2>
+                </div>
+            </div>
+
+            <div class="indicadores-ouvinte">
+
+                <div class="indicador-ouvinte">
+                    <span class="indicador-icone">♡</span>
+                    <span class="indicador-rotulo">Pontuação</span>
+                    <strong>{{ usuario.pontos }}</strong>
+                    <small>Pontos acumulados</small>
+                </div>
+
+                <div class="indicador-ouvinte">
+                    <span class="indicador-icone">☆</span>
+                    <span class="indicador-rotulo">Avaliação média</span>
+                    <strong>{{ "%.1f"|format(usuario.media) }}</strong>
+                    <small>De 5 estrelas</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FORMAÇÃO DE OUVINTES -->
+
+        <section class="secao-painel formacao-card">
+
+            <div class="formacao-cabecalho">
+
+                <div>
+                    <span class="destaque">APRENDA E SE PREPARE</span>
+                    <h2>Formação de Ouvintes</h2>
+                </div>
+
+                <div class="formacao-icone">🎓</div>
+
+            </div>
+
+            <p class="formacao-descricao">
+                Ser ouvinte envolve responsabilidade, empatia e respeito.
+                Acesse nossa formação e aprenda a acolher, praticar a escuta
+                ativa e agir diante de situações delicadas.
             </p>
 
-            {% with mensagens = get_flashed_messages(with_categories=true) %}
-                {% for categoria, mensagem in mensagens %}
-                    <div class="mensagem {{ categoria }}">
-                        {{ mensagem }}
-                    </div>
-                {% endfor %}
-            {% endwith %}
+            <div class="formacao-beneficios">
+                <span class="formacao-beneficio">♡ Escuta ativa</span>
+                <span class="formacao-beneficio">♡ Empatia</span>
+                <span class="formacao-beneficio">♡ Respeito</span>
+                <span class="formacao-beneficio">♡ Responsabilidade</span>
+            </div>
 
-            <div class="aviso-anonimo">
+            <a href="{{ url_for('formacao') }}" class="botao-formacao">
+                Acessar formação de ouvintes →
+            </a>
 
-                <h2>Seu perfil</h2>
+        </section>
 
-                <p>
-                    Identificador:
-                    <strong>{{ usuario.identificador }}</strong>
-                </p>
+        <!-- GUIA DE BOAS PRÁTICAS -->
 
-                <p>
-                    Código interno:
-                    <strong>{{ usuario.codigo[:8] }}</strong>
-                </p>
+        <section class="secao-painel guia-acolhimento">
 
-                {% if usuario.personagem_nome %}
+            <div class="titulo-secao guia-cabecalho">
+
+                <div>
+                    <span class="destaque">ORIENTAÇÕES</span>
+                    <h2>Como oferecer um bom acolhimento?</h2>
                     <p>
-                        Personagem:
-                        <strong>{{ usuario.personagem_nome }}</strong>
+                        Algumas atitudes ajudam a tornar a conversa
+                        mais respeitosa e acolhedora.
                     </p>
-                {% else %}
-                    <p>
-                        Seu personagem será atribuído quando a equipe
-                        cadastrar os personagens da plataforma.
-                    </p>
-                {% endif %}
+                </div>
+
+                <span class="guia-coracao">♡</span>
 
             </div>
 
-            <div class="aviso-fila">
+            <div class="conteudo-guia" id="conteudo-guia">
 
-                <h2>Sua participação</h2>
+                <div class="lista-guia">
 
-                <p>
-                    Pontuação:
-                    <strong>{{ usuario.pontos }}</strong>
-                </p>
+                    <article class="guia-item">
+                        <span>01</span>
+                        <div>
+                            <h3>Pratique a escuta ativa</h3>
+                            <p>
+                                Dê atenção ao que a pessoa está dizendo.
+                                Leia as mensagens com calma e demonstre interesse.
+                            </p>
+                        </div>
+                    </article>
 
-                <p>
-                    Média de avaliações:
-                    <strong>{{ "%.1f"|format(usuario.media) }}</strong>
-                </p>
+                    <article class="guia-item">
+                        <span>02</span>
+                        <div>
+                            <h3>Evite julgamentos</h3>
+                            <p>
+                                Não critique sentimentos ou experiências.
+                                Cada pessoa vive suas situações de maneira diferente.
+                            </p>
+                        </div>
+                    </article>
 
-                <p>
-                    Situação:
-                    <strong>{{ usuario.status }}</strong>
-                </p>
+                    <article class="guia-item">
+                        <span>03</span>
+                        <div>
+                            <h3>Demonstre empatia</h3>
+                            <p>
+                                Utilize palavras respeitosas e acolhedoras.
+                                Mostre que você está disponível para ouvir.
+                            </p>
+                        </div>
+                    </article>
 
-            </div>
+                    <article class="guia-item">
+                        <span>04</span>
+                        <div>
+                            <h3>Respeite o tempo da pessoa</h3>
+                            <p>
+                                Não pressione ninguém a contar algo que não deseja.
+                                Permita que a conversa aconteça no próprio ritmo.
+                            </p>
+                        </div>
+                    </article>
 
-            <!-- GUIA DE BOAS PRÁTICAS -->
+                    <article class="guia-item">
+                        <span>05</span>
+                        <div>
+                            <h3>Não tente resolver tudo</h3>
+                            <p>
+                                Você não precisa apresentar soluções para todos
+                                os problemas. Ouvir com atenção também é importante.
+                            </p>
+                        </div>
+                    </article>
 
-            <section class="guia-acolhimento">
-
-                <h2>Guia de boas práticas para acolher ♡</h2>
-
-                <p class="guia-introducao">
-                    Antes de iniciar um atendimento, lembre-se:
-                    ouvir alguém é um gesto de cuidado e responsabilidade.
-                    Algumas atitudes podem tornar essa experiência mais acolhedora.
-                </p>
-
-                <div class="guia-item">
-
-                    <h3>1. Pratique a escuta ativa</h3>
-
-                    <p>
-                        Dê atenção ao que a pessoa está dizendo.
-                        Leia as mensagens com calma, não interrompa
-                        e demonstre interesse pelo relato.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>2. Evite julgamentos</h3>
-
-                    <p>
-                        Não critique os sentimentos ou as experiências
-                        compartilhadas. Cada pessoa vive situações
-                        de maneira diferente.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>3. Demonstre empatia</h3>
-
-                    <p>
-                        Utilize palavras respeitosas e acolhedoras.
-                        Frases como "Estou aqui para ouvir você" e
-                        "Imagino que não esteja sendo fácil" podem
-                        transmitir atenção e compreensão.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>4. Respeite o tempo da pessoa</h3>
-
-                    <p>
-                        Não pressione ninguém a contar algo que não deseja.
-                        Permita que a pessoa compartilhe suas experiências
-                        no próprio ritmo.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>5. Não tente resolver todos os problemas</h3>
-
-                    <p>
-                        Você não precisa apresentar soluções para tudo.
-                        Muitas vezes, ouvir com atenção e oferecer apoio
-                        respeitoso já é importante.
-                    </p>
-
-                </div>
-
-                <div class="guia-item">
-
-                    <h3>6. Respeite a privacidade</h3>
-
-                    <p>
-                        Não compartilhe relatos, mensagens ou informações
-                        pessoais dos estudantes. Evite solicitar dados
-                        como endereço, telefone e documentos.
-                    </p>
+                    <article class="guia-item">
+                        <span>06</span>
+                        <div>
+                            <h3>Respeite a privacidade</h3>
+                            <p>
+                                Não compartilhe relatos ou mensagens.
+                                Evite solicitar informações pessoais dos estudantes.
+                            </p>
+                        </div>
+                    </article>
 
                 </div>
 
                 <div class="guia-alerta">
 
-                    <h3>⚠️ E se a situação for delicada?</h3>
+                    <strong>⚠️ Situações de risco exigem atenção</strong>
 
                     <p>
-                        Se o estudante mencionar violência, risco de
-                        autoagressão, intenção de suicídio ou perigo imediato,
-                        não tente lidar com a situação sozinho.
-                        Acolha sem julgamentos, não prometa segredo absoluto
-                        e procure imediatamente a equipe responsável da
-                        instituição para orientação e encaminhamento.
-                        Em situações de emergência, acione os serviços
-                        de emergência adequados.
+                        Se o estudante mencionar violência, autoagressão,
+                        intenção de suicídio ou perigo imediato, não tente
+                        lidar com a situação sozinho. Acolha sem julgamentos,
+                        não prometa segredo absoluto e procure imediatamente
+                        a equipe responsável da instituição. Em emergências,
+                        acione os serviços adequados.
                     </p>
 
                 </div>
 
-                <div class="guia-item">
+                <div class="guia-limites">
 
-                    <h3>♡ Lembre-se dos seus próprios limites</h3>
+                    <strong>♡ Cuide também de você</strong>
 
                     <p>
-                        Você também merece cuidado. Não assuma responsabilidades
-                        que ultrapassem sua função de ouvinte.
+                        Não assuma responsabilidades que ultrapassem sua função.
                         Se não estiver em condições de atender, fique indisponível
                         e procure apoio da equipe responsável.
                     </p>
 
                 </div>
 
-                <button type="button"
-                        class="botao-guia"
-                        id="botao-guia"
-                        onclick="alternarGuia()">
-                    Recolher orientações
-                </button>
+                <!-- SIMULAÇÃO INTERATIVA -->
 
-            </section>
+                <div class="simulacao-ouvinte">
 
-            <div class="painel-disponibilidade">
+                    <h3>🎓 Pratique seu acolhimento</h3>
 
-                <h2>Disponibilidade para acolher</h2>
+                    <p class="introducao-simulacao">
+                        Agora que você conhece algumas orientações,
+                        vamos praticar? Leia a situação e escolha
+                        a resposta que considera mais acolhedora.
+                    </p>
+
+                    <p class="situacao-simulada">
+                        <strong>Situação:</strong>
+                        <br><br>
+                        Uma pessoa diz:
+                        <br><br>
+                        "Ultimamente, sinto que ninguém se importa comigo.
+                        Parece que estou sozinho no mundo."
+                    </p>
+
+                    <p class="pergunta-simulada">
+                        Como você responderia?
+                    </p>
+
+                    <label class="opcao-simulacao">
+                        <input type="radio" name="resposta" value="a">
+                        <span>
+                            Isso é besteira. Você precisa pensar positivo.
+                        </span>
+                    </label>
+
+                    <label class="opcao-simulacao">
+                        <input type="radio" name="resposta" value="b">
+                        <span>
+                            Existem pessoas com problemas piores.
+                        </span>
+                    </label>
+
+                    <label class="opcao-simulacao">
+                        <input type="radio" name="resposta" value="c">
+                        <span>
+                            Imagino que esteja sendo difícil. Quer me contar
+                            um pouco mais sobre o que está sentindo?
+                        </span>
+                    </label>
+
+                    <button type="button"
+                            class="botao-simulacao"
+                            id="botao-simulacao">
+                        Verificar resposta
+                    </button>
+
+                    <div id="resultado-simulacao"
+                         class="resultado-simulacao"
+                         role="status"
+                         aria-live="polite">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="botao-guia"
+                    id="botao-guia"
+                    aria-expanded="false"
+                    aria-controls="conteudo-guia">
+
+                Ler orientações →
+
+            </button>
+
+        </section>
+
+        <!-- DISPONIBILIDADE -->
+
+        <section class="secao-painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="destaque">STATUS DE ATENDIMENTO</span>
+                    <h2>Minha disponibilidade</h2>
+                </div>
+            </div>
+
+            <div class="disponibilidade-card">
 
                 {% if usuario.disponivel %}
 
-                    <p class="status-disponivel">
-                        Você está disponível para atender.
-                    </p>
+                    <div class="status-disponibilidade disponivel">
+                        <span class="status-ponto"></span>
+                        Você está disponível
+                    </div>
 
                     <p>
-                        Os estudantes poderão solicitar acolhimento.
+                        Os estudantes podem solicitar acolhimento
+                        enquanto você estiver disponível.
                     </p>
 
                     <form method="POST"
@@ -325,8 +1182,14 @@
 
                 {% else %}
 
-                    <p class="status-indisponivel">
-                        Você não está disponível no momento.
+                    <div class="status-disponibilidade indisponivel">
+                        <span class="status-ponto"></span>
+                        Você não está disponível
+                    </div>
+
+                    <p>
+                        Ative sua disponibilidade quando estiver
+                        pronto para acolher alguém.
                     </p>
 
                     <form method="POST"
@@ -346,32 +1209,62 @@
 
             </div>
 
-            <div class="aviso-fila">
+        </section>
 
-                <h2>Estudantes aguardando</h2>
+        <!-- FILA DE ATENDIMENTO -->
 
-                {% if fila %}
+        <section class="secao-painel" id="fila-atendimento">
 
-                    <p>
-                        Existem {{ fila|length }} solicitação(ões)
-                        aguardando atendimento.
-                    </p>
+            <div class="titulo-secao fila-titulo">
+
+                <div>
+                    <span class="destaque">SOLICITAÇÕES</span>
+                    <h2>Estudantes aguardando</h2>
+                </div>
+
+                <span class="contador-fila">
+                    {{ fila|length }}
+                </span>
+
+            </div>
+
+            {% if fila %}
+
+                <p class="texto-fila">
+                    Há {{ fila|length }} solicitação(ões)
+                    aguardando atendimento.
+                </p>
+
+                <div class="lista-solicitacoes">
 
                     {% for estudante in fila %}
 
-                        <div class="solicitacao">
+                        <article class="solicitacao-card">
 
-                            <h3>Solicitação #{{ estudante.id }}</h3>
+                            <div class="solicitacao-cabecalho">
 
-                            <p>
-                                Código anônimo:
-                                <strong>{{ estudante.codigo_anonimo }}</strong>
-                            </p>
+                                <div class="solicitacao-avatar">♡</div>
 
-                            <p>
-                                Sentimento:
-                                <strong>{{ estudante.sentimento }}</strong>
-                            </p>
+                                <div>
+                                    <h3>Solicitação #{{ estudante.id }}</h3>
+                                    <span>Estudante anônimo</span>
+                                </div>
+
+                            </div>
+
+                            <div class="informacoes-solicitacao">
+
+                                <div>
+                                    <span>Código anônimo</span>
+                                    <strong>{{ estudante.codigo_anonimo }}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Sentimento informado</span>
+                                    <strong>{{ estudante.sentimento }}</strong>
+                                </div>
+
+                            </div>
 
                             {% if usuario.disponivel and usuario.status == "ativo" %}
 
@@ -382,30 +1275,44 @@
                                            name="csrf_token"
                                            value="{{ obter_token() }}">
 
-                                    <button type="submit" class="botao">
-                                        Aceitar atendimento
+                                    <button type="submit"
+                                            class="botao botao-atender">
+                                        Aceitar atendimento →
                                     </button>
 
                                 </form>
 
                             {% endif %}
 
-                        </div>
+                        </article>
 
                     {% endfor %}
 
-                {% else %}
+                </div>
+
+            {% else %}
+
+                <div class="fila-vazia">
+
+                    <div class="fila-vazia-icone">☁</div>
+
+                    <h3>Nenhuma solicitação por enquanto</h3>
 
                     <p>
-                        Não há estudantes aguardando atendimento neste momento.
+                        Quando um estudante solicitar acolhimento,
+                        a solicitação aparecerá aqui.
                     </p>
 
-                {% endif %}
+                </div>
 
-            </div>
+            {% endif %}
 
-            <p class="texto-pequeno">
-                O painel atualiza automaticamente a cada 15 segundos.
+        </section>
+
+        <div class="rodape-painel">
+
+            <p class="texto-pequeno" id="status-atualizacao">
+                Fila atualizada automaticamente.
             </p>
 
             <form method="POST" action="{{ url_for('sair') }}">
@@ -414,52 +1321,179 @@
                        name="csrf_token"
                        value="{{ obter_token() }}">
 
-                <button type="submit"
-                        class="botao botao-secundario">
+                <button type="submit" class="botao-sair">
                     Sair da conta
                 </button>
 
             </form>
 
-        </section>
+        </div>
 
     </main>
 
     <footer>
-        <p>Vozes Livres © 2026</p>
+        <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
     </footer>
 
     <script>
-        function alternarGuia() {
+        const botaoGuia = document.getElementById("botao-guia");
+        const conteudoGuia = document.getElementById("conteudo-guia");
 
-            const guia = document.querySelector(".guia-acolhimento");
-            const botao = document.getElementById("botao-guia");
+        botaoGuia.addEventListener("click", function () {
 
-            if (guia.classList.contains("recolhido")) {
+            const estaAberto =
+                botaoGuia.getAttribute("aria-expanded") === "true";
 
-                guia.classList.remove("recolhido");
-                botao.textContent = "Recolher orientações";
+            botaoGuia.setAttribute("aria-expanded", String(!estaAberto));
+
+            conteudoGuia.classList.toggle("aberto", !estaAberto);
+
+            botaoGuia.textContent = estaAberto
+                ? "Ler orientações →"
+                : "Recolher orientações ↑";
+
+        });
+
+        const botaoSimulacao = document.getElementById(
+            "botao-simulacao"
+        );
+
+        botaoSimulacao.addEventListener("click", function () {
+
+            const resposta = document.querySelector(
+                'input[name="resposta"]:checked'
+            );
+
+            const resultado = document.getElementById(
+                "resultado-simulacao"
+            );
+
+            if (!resposta) {
+
+                resultado.className =
+                    "resultado-simulacao incorreto";
+
+                resultado.textContent =
+                    "Escolha uma resposta antes de continuar.";
+
+                return;
+            }
+
+            if (resposta.value === "c") {
+
+                resultado.className =
+                    "resultado-simulacao correto";
+
+                resultado.innerHTML = `
+                    <strong>♡ Muito bem! Essa é a resposta mais adequada.</strong>
+                    <br><br>
+                    Você demonstrou empatia, evitou julgamentos
+                    e permitiu que a pessoa falasse sobre seus sentimentos.
+                    Escutar também é uma forma de acolher!
+                `;
 
             } else {
 
-                guia.classList.add("recolhido");
-                botao.textContent = "Mostrar orientações";
+                resultado.className =
+                    "resultado-simulacao incorreto";
+
+                resultado.innerHTML = `
+                    <strong>Vamos refletir um pouco?</strong>
+                    <br><br>
+                    Essa resposta pode fazer a pessoa sentir que
+                    seu sofrimento está sendo minimizado.
+                    Tente demonstrar empatia, sem comparar experiências
+                    ou julgar sentimentos.
+                    <br><br>
+                    Experimente escolher outra alternativa.
+                `;
+
+            }
+
+        });
+
+        // ATUALIZAÇÃO AUTOMÁTICA SOMENTE DA FILA
+
+        async function atualizarFila() {
+
+            // Não atualiza enquanto a aba estiver em segundo plano.
+            if (document.visibilityState !== "visible") {
+                return;
+            }
+
+            const statusAtualizacao = document.getElementById(
+                "status-atualizacao"
+            );
+
+            const filaAtual = document.getElementById(
+                "fila-atendimento"
+            );
+
+            if (!filaAtual) {
+                return;
+            }
+
+            try {
+
+                const resposta = await fetch(
+                    "{{ url_for('ouvinte') }}",
+                    {
+                        method: "GET",
+                        cache: "no-store",
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    }
+                );
+
+                if (!resposta.ok) {
+                    return;
+                }
+
+                const html = await resposta.text();
+
+                const documento = new DOMParser().parseFromString(
+                    html,
+                    "text/html"
+                );
+
+                const filaNova = documento.getElementById(
+                    "fila-atendimento"
+                );
+
+                // Se a sessão expirou ou a resposta não contém a fila,
+                // não substituímos o conteúdo atual.
+                if (!filaNova) {
+                    return;
+                }
+
+                // Substitui somente o conteúdo da fila.
+                filaAtual.innerHTML = filaNova.innerHTML;
+
+                if (statusAtualizacao) {
+                    statusAtualizacao.textContent =
+                        "Fila atualizada automaticamente.";
+                }
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao atualizar a fila:",
+                    erro
+                );
+
+                if (statusAtualizacao) {
+                    statusAtualizacao.textContent =
+                        "Não foi possível atualizar a fila. Tentaremos novamente.";
+                }
 
             }
 
         }
 
-        const estiloGuia = document.createElement("style");
+        // Atualiza a fila a cada 15 segundos.
+        setInterval(atualizarFila, 15000);
 
-        estiloGuia.textContent = `
-            .guia-acolhimento.recolhido > .guia-item,
-            .guia-acolhimento.recolhido > .guia-alerta,
-            .guia-acolhimento.recolhido > .guia-introducao {
-                display: none;
-            }
-        `;
-
-        document.head.appendChild(estiloGuia);
     </script>
 
 </body>

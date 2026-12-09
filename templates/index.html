@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -12,89 +12,135 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        /* APRESENTAÇÃO INICIAL */
+
+        .inicio-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 75px 20px 90px;
+            gap: 0;
         }
 
-        .secao-privacidade {
-            margin-top: 45px;
-            padding: 30px;
-            background: #effaf4;
-            border: 1px solid #ccebd8;
+        .inicio-conteudo {
+            max-width: 760px;
+            width: 100%;
+        }
+
+        .inicio-conteudo .destaque {
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .inicio-conteudo h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin: 0 auto 22px;
+            max-width: 750px;
+        }
+
+        .inicio-conteudo .subtitulo {
+            max-width: 570px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .inicio-conteudo > .botao {
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* ESCOLHA DE PARTICIPAÇÃO */
+
+        .secao-participacao {
+            padding: 20px 0 65px;
+            scroll-margin-top: 30px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .titulo-secao h2 {
+            margin-top: 12px;
+            margin-bottom: 10px;
+        }
+
+        .opcoes {
+            gap: 25px;
+        }
+
+        /* ESPAÇO DE CONSCIENTIZAÇÃO */
+
+        .secao-conscientizacao {
+            padding: 15px 0 70px;
+        }
+
+        .card-conscientizacao {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 38px 35px;
+            background: var(--verde-claro, #E8F3ED);
+            border: 1px solid var(--borda-verde, #D6E5DA);
             border-radius: 18px;
-        }
-
-        .secao-privacidade h2 {
-            color: #276749;
             text-align: center;
-            margin-bottom: 12px;
         }
 
-        .introducao-privacidade {
-            text-align: center;
-            color: #52705d;
-            line-height: 1.7;
-            margin-bottom: 25px;
+        .icone-conscientizacao {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border-radius: 50%;
+            color: var(--verde, #28664F);
+            font-size: 27px;
         }
 
-        .item-privacidade {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 14px;
+        .card-conscientizacao h2 {
+            margin: 0 0 14px;
         }
 
-        .item-privacidade h3 {
-            color: #276749;
-            margin-top: 0;
-            margin-bottom: 8px;
+        .card-conscientizacao p {
+            max-width: 650px;
+            margin: 0 auto 23px;
+            line-height: 1.8;
         }
 
-        .item-privacidade p {
-            color: #52665a;
-            line-height: 1.6;
-            margin-bottom: 0;
+        .card-conscientizacao .botao {
+            display: inline-block;
         }
 
-        .aviso-importante {
-            background: #fff8e8;
-            border: 1px solid #f0dfb3;
-            border-radius: 12px;
-            padding: 18px;
-            margin-top: 20px;
+        /* ILUSTRAÇÃO NÃO UTILIZADA */
+
+        .inicio-ilustracao,
+        .vantagens-inicio {
+            display: none;
         }
 
-        .aviso-importante h3 {
-            color: #805b18;
-            margin-top: 0;
-        }
+        /* RESPONSIVIDADE */
 
-        .aviso-importante p {
-            color: #6c5833;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
+        @media (max-width: 600px) {
+            .inicio-hero {
+                padding: 55px 15px 65px;
+            }
 
-        .botao-voltar {
-            display: block;
-            width: fit-content;
-            margin: 20px auto 0;
-            color: #276749;
-            font-weight: bold;
-            text-decoration: none;
-        }
+            .inicio-conteudo h1 {
+                font-size: 2.4rem;
+            }
 
-        .botao-voltar:hover {
-            text-decoration: underline;
-        }
+            .secao-participacao {
+                padding-top: 10px;
+            }
 
-        .link-privacidade {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .link-privacidade:hover {
-            text-decoration: underline;
+            .card-conscientizacao {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
@@ -103,180 +149,311 @@
 
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
-            Vozes <span>Livres</span>
+            Vozes <span>Livres</span> ♡
         </a>
+
+        <span class="privacidade">
+            ♡ Espaço de acolhimento
+        </span>
     </header>
 
-    <main class="container">
+    <main class="container inicio-container">
 
-        <section class="apresentacao">
+        <!-- APRESENTAÇÃO PRINCIPAL -->
 
-            <p class="destaque">UM ESPAÇO DE ESCUTA E ACOLHIMENTO</p>
+        <section class="inicio-hero">
 
-            <h1>Sua voz importa.<br>Aqui você é ouvido.</h1>
+            <div class="inicio-conteudo">
 
-            <p class="subtitulo">
-                Um espaço de escuta, acolhimento e apoio entre estudantes.
-                Você não precisa enfrentar tudo sozinho.
-            </p>
+                <span class="destaque">
+                    UM ESPAÇO PARA VOCÊ
+                </span>
+
+                <h1>
+                    Sua voz importa.
+                    <span class="texto-destaque">Você merece ser ouvido.</span>
+                </h1>
+
+                <p class="subtitulo">
+                    Um espaço seguro para conversar, desabafar
+                    e encontrar uma escuta respeitosa, sem julgamentos.
+                </p>
+
+                <a href="#participar" class="botao">
+                    Encontrar acolhimento →
+                </a>
+
+            </div>
 
         </section>
 
-        <h2 class="titulo-opcoes">
-            Como você deseja participar?
-        </h2>
 
-        <div class="opcoes">
+        <!-- ESCOLHA DE PARTICIPAÇÃO -->
 
-            <section class="card">
+        <section class="secao-participacao" id="participar">
 
-                <div class="icone">♡</div>
+            <div class="titulo-secao">
 
-                <h2>Quero ser acolhido</h2>
-
-                <p>
-                    Precisa conversar ou desabafar?
-                    Entre anonimamente e encontre alguém disposto a ouvir você.
-                </p>
-
-                <a href="{{ url_for('acolhido') }}" class="botao">
-                    Quero ser acolhido
-                </a>
-
-                <span class="informacao">
-                    Não precisa de cadastro
+                <span class="destaque">
+                    COMO PODEMOS AJUDAR?
                 </span>
 
-            </section>
+                <h2>Como você deseja participar?</h2>
 
-            <section class="card">
+            </div>
 
-                <div class="icone">♡</div>
+            <div class="opcoes">
 
-                <h2>Quero ser ouvinte</h2>
+                <section class="card">
 
-                <p>
-                    Deseja oferecer apoio e escuta a outros estudantes?
-                    Faça seu cadastro e participe dessa rede de acolhimento.
-                </p>
+                    <div class="icone">☁</div>
 
-                <a href="{{ url_for('cadastro_ouvinte') }}"
-                   class="botao botao-secundario">
-                    Quero ser ouvinte
-                </a>
+                    <h2>Quero ser acolhido</h2>
 
-                <span class="informacao">
-                    Cadastro necessário
+                    <p>
+                        Está precisando conversar ou desabafar?
+                        Entre anonimamente e encontre alguém disposto
+                        a ouvir você com atenção.
+                    </p>
+
+                    <a href="{{ url_for('acolhido') }}" class="botao">
+                        Buscar acolhimento →
+                    </a>
+
+                    <span class="informacao">
+                        Não precisa de cadastro
+                    </span>
+
+                </section>
+
+
+                <section class="card">
+
+                    <div class="icone">♡</div>
+
+                    <h2>Quero ser ouvinte</h2>
+
+                    <p>
+                        Deseja oferecer apoio a outros estudantes?
+                        Cadastre-se e faça parte dessa rede de escuta
+                        e acolhimento.
+                    </p>
+
+                    <a href="{{ url_for('cadastro_ouvinte') }}"
+                       class="botao botao-secundario">
+                        Quero oferecer apoio →
+                    </a>
+
+                    <span class="informacao">
+                        Cadastro necessário
+                    </span>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESPAÇO DE CONSCIENTIZAÇÃO -->
+
+        <section class="secao-conscientizacao">
+
+            <div class="card-conscientizacao">
+
+                <div class="icone-conscientizacao">♡</div>
+
+                <span class="destaque">
+                    CONHECIMENTO E AUTOCUIDADO
                 </span>
 
-            </section>
+                <h2>Informação também é uma forma de cuidado.</h2>
 
-        </div>
+                <p>
+                    Conheça mais sobre saúde emocional, ansiedade,
+                    bullying, autoestima, solidão e a importância
+                    de pedir ajuda. Acesse conteúdos preparados
+                    para promover conhecimento e conscientização.
+                </p>
+
+                <a href="{{ url_for('conscientizacao') }}"
+                   class="botao">
+                    Conhecer o espaço educativo →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENSAGEM DE ACOLHIMENTO -->
 
         <section class="mensagem-acolhimento">
+
             <p>“Você não precisa resolver tudo hoje.”</p>
-            <span>Seus sentimentos merecem ser ouvidos.</span>
+
+            <span>
+                Seus sentimentos merecem espaço, respeito e atenção.
+            </span>
+
         </section>
 
-        <!-- SEÇÃO DE PRIVACIDADE E SEGURANÇA -->
+
+        <!-- PRIVACIDADE E SEGURANÇA -->
 
         <section class="secao-privacidade" id="privacidade">
 
-            <h2>Segurança, anonimato e privacidade ♡</h2>
+            <div class="titulo-secao">
 
-            <p class="introducao-privacidade">
-                O Vozes Livres busca oferecer um ambiente de respeito,
-                acolhimento e confiança. Conheça alguns cuidados importantes
-                antes de participar.
-            </p>
+                <span class="destaque">
+                    CUIDADO E RESPONSABILIDADE
+                </span>
 
-            <div class="item-privacidade">
-
-                <h3>♡ Acolhimento anônimo</h3>
+                <h2>Seu bem-estar importa.</h2>
 
                 <p>
-                    Para solicitar acolhimento, não é necessário realizar
-                    cadastro. O estudante recebe um código temporário de
-                    identificação para participar da conversa.
+                    Conheça alguns cuidados importantes para participar
+                    do Vozes Livres com responsabilidade.
                 </p>
 
             </div>
 
-            <div class="item-privacidade">
 
-                <h3>♡ Respeito e confidencialidade</h3>
+            <div class="privacidade-grid">
 
-                <p>
-                    As conversas devem ser conduzidas com respeito.
-                    Não compartilhe mensagens, relatos ou informações
-                    pessoais de outros participantes.
-                </p>
+                <article class="item-privacidade">
+
+                    <span class="icone-privacidade">♡</span>
+
+                    <div>
+                        <h3>Identificação temporária</h3>
+
+                        <p>
+                            Para solicitar acolhimento, não é necessário
+                            realizar cadastro. Um código temporário será
+                            utilizado durante sua participação.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="item-privacidade">
+
+                    <span class="icone-privacidade">☁</span>
+
+                    <div>
+                        <h3>Respeito e privacidade</h3>
+
+                        <p>
+                            As conversas devem ser conduzidas com respeito.
+                            Não compartilhe mensagens, relatos ou informações
+                            pessoais de outros participantes.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="item-privacidade">
+
+                    <span class="icone-privacidade">⌑</span>
+
+                    <div>
+                        <h3>Proteja seus dados</h3>
+
+                        <p>
+                            Evite compartilhar endereço, telefone, senhas,
+                            documentos ou outros dados que possam identificar
+                            você.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="item-privacidade">
+
+                    <span class="icone-privacidade">⚑</span>
+
+                    <div>
+                        <h3>Denúncias e segurança</h3>
+
+                        <p>
+                            Se acontecer alguma situação inadequada durante
+                            o atendimento, você poderá denunciar o ouvinte
+                            para análise da equipe responsável.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="item-privacidade">
+
+                    <span class="icone-privacidade">♡</span>
+
+                    <div>
+                        <h3>Acolhimento entre estudantes</h3>
+
+                        <p>
+                            Os ouvintes oferecem escuta e apoio, mas não
+                            substituem psicólogos, médicos ou outros
+                            profissionais especializados.
+                        </p>
+                    </div>
+
+                </article>
 
             </div>
 
-            <div class="item-privacidade">
-
-                <h3>♡ Proteja suas informações</h3>
-
-                <p>
-                    Evite compartilhar endereço, telefone, senhas,
-                    documentos ou outros dados pessoais durante o atendimento.
-                </p>
-
-            </div>
-
-            <div class="item-privacidade">
-
-                <h3>♡ Denúncias e segurança</h3>
-
-                <p>
-                    Caso aconteça alguma situação inadequada durante o
-                    atendimento, o estudante pode denunciar o ouvinte.
-                    A equipe responsável poderá analisar a denúncia
-                    e tomar as providências necessárias.
-                </p>
-
-            </div>
-
-            <div class="item-privacidade">
-
-                <h3>♡ Um espaço de apoio entre estudantes</h3>
-
-                <p>
-                    Os ouvintes oferecem escuta e apoio, mas não substituem
-                    psicólogos, médicos ou outros profissionais especializados.
-                </p>
-
-            </div>
 
             <div class="aviso-importante">
 
-                <h3>Importante: você não precisa enfrentar uma emergência sozinho.</h3>
+                <div class="aviso-importante-icone">!</div>
 
-                <p>
-                    O Vozes Livres não é um serviço de emergência nem substitui
-                    atendimento profissional. Se você estiver em perigo imediato
-                    ou precisar de ajuda urgente, procure um adulto de confiança,
-                    os serviços de emergência ou atendimento de saúde.
-                </p>
+                <div>
+
+                    <h3>Precisa de ajuda imediata?</h3>
+
+                    <p>
+                        O Vozes Livres não é um serviço de emergência
+                        nem substitui atendimento profissional.
+                        Se você estiver em perigo imediato ou precisar
+                        de ajuda urgente, procure um adulto de confiança,
+                        os serviços de emergência ou atendimento de saúde.
+                    </p>
+
+                    <p class="contato-cvv">
+                        Para apoio emocional, o CVV atende gratuitamente
+                        pelo telefone <strong>188</strong>, 24 horas.
+                        Você também pode acessar
+                        <a href="https://cvv.org.br"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            cvv.org.br
+                        </a>.
+                    </p>
+
+                </div>
 
             </div>
-
-            <a href="#"
-               class="botao-voltar">
-                Voltar ao início ↑
-            </a>
 
         </section>
 
     </main>
 
-    <footer>
-        <p>Vozes Livres © 2026 — Sua voz merece ser ouvida.</p>
 
-        <a href="#privacidade" class="link-privacidade">
+    <footer>
+
+        <p>
+            Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.
+        </p>
+
+        <a href="#privacidade">
             Privacidade e segurança
         </a>
+
     </footer>
 
 </body>

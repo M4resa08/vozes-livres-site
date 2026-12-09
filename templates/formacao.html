@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formação de Ouvintes | Vozes Livres</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FBFAF6;
+        }
+
+        header {
+            padding: 18px 6%;
+        }
+
+        .formacao-container {
+            width: min(100% - 36px, 950px);
+            margin: 45px auto 65px;
+        }
+
+        .voltar {
+            display: inline-flex;
+            margin-bottom: 25px;
+            color: #559477;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .voltar:hover {
+            color: #1D503D;
+        }
+
+        .formacao-hero {
+            padding: 42px 35px;
+            margin-bottom: 25px;
+            border: 1px solid #D6E5DA;
+            border-radius: 20px;
+            background: #E8F3ED;
+            text-align: center;
+        }
+
+        .formacao-icone {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: #28664F;
+            font-size: 30px;
+        }
+
+        .destaque {
+            color: #559477;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .formacao-hero h1 {
+            margin: 12px 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 5vw, 39px);
+            line-height: 1.2;
+        }
+
+        .formacao-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #65736B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .mensagem-abertura {
+            padding: 20px 23px;
+            margin-bottom: 25px;
+            border-left: 4px solid #559477;
+            border-radius: 0 12px 12px 0;
+            background: #FFFFFF;
+            color: #65736B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .mensagem-abertura strong {
+            color: #28664F;
+        }
+
+        .titulo-modulos {
+            margin: 35px 0 18px;
+        }
+
+        .titulo-modulos h2 {
+            margin: 7px 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+        }
+
+        .titulo-modulos p {
+            margin: 0;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .modulo {
+            margin-bottom: 14px;
+            overflow: hidden;
+            border: 1px solid #E7EAE4;
+            border-radius: 15px;
+            background: #FFFFFF;
+        }
+
+        .modulo summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 19px;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .modulo summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .modulo summary::after {
+            content: "+";
+            margin-left: auto;
+            color: #559477;
+            font-size: 23px;
+            font-weight: 400;
+        }
+
+        .modulo[open] summary::after {
+            content: "−";
+        }
+
+        .numero-modulo {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 11px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 12px;
+        }
+
+        .conteudo-modulo {
+            padding: 0 22px 23px 70px;
+            color: #65736B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .conteudo-modulo h3 {
+            margin: 18px 0 7px;
+            color: #293A32;
+            font-size: 14px;
+        }
+
+        .conteudo-modulo p {
+            margin: 8px 0;
+        }
+
+        .conteudo-modulo ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .conteudo-modulo li {
+            margin-bottom: 6px;
+        }
+
+        .exemplo-fala {
+            padding: 13px 15px;
+            margin: 13px 0;
+            border-radius: 10px;
+            background: #F1F6F0;
+            color: #28664F;
+            font-style: italic;
+        }
+
+        .alerta-formacao {
+            padding: 19px;
+            margin: 22px 0;
+            border: 1px solid #F1E4CD;
+            border-radius: 13px;
+            background: #FFF8ED;
+        }
+
+        .alerta-formacao strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #805B32;
+        }
+
+        .alerta-formacao p {
+            margin: 0;
+            color: #806E57;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .caixa-autocuidado {
+            padding: 20px;
+            margin-top: 22px;
+            border: 1px solid #D6E5DA;
+            border-radius: 13px;
+            background: #F1F6F0;
+        }
+
+        .caixa-autocuidado h3 {
+            margin-top: 0;
+            color: #28664F;
+        }
+
+        .caixa-autocuidado p {
+            margin-bottom: 0;
+        }
+
+        /* ATIVIDADE */
+
+        .atividade {
+            padding: 25px;
+            margin-top: 35px;
+            border: 1px solid #D6E5DA;
+            border-radius: 17px;
+            background: #FFFFFF;
+        }
+
+        .atividade h2 {
+            margin: 8px 0;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+        }
+
+        .atividade-intro {
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .questao {
+            padding: 17px 0;
+            border-bottom: 1px solid #E7EAE4;
+        }
+
+        .questao:last-of-type {
+            border-bottom: none;
+        }
+
+        .questao strong {
+            display: block;
+            margin-bottom: 12px;
+            color: #293A32;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .alternativa {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px;
+            margin-bottom: 8px;
+            border: 1px solid #E7EAE4;
+            border-radius: 9px;
+            color: #65736B;
+            font-size: 13px;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .alternativa:hover {
+            background: #F7FAF7;
+            border-color: #A8C8B3;
+        }
+
+        .alternativa input {
+            margin-top: 4px;
+            accent-color: #28664F;
+        }
+
+        .botao-atividade {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #28664F;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-atividade:hover {
+            background: #1D503D;
+        }
+
+        .resultado-atividade {
+            display: none;
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .resultado-atividade.visivel {
+            display: block;
+        }
+
+        .resultado-atividade.sucesso {
+            border: 1px solid #D6E5DA;
+            background: #E8F3ED;
+            color: #28664F;
+        }
+
+        .resultado-atividade.atencao {
+            border: 1px solid #F1E4CD;
+            background: #FFF8ED;
+            color: #805B32;
+        }
+
+        .lembrete-final {
+            padding: 27px;
+            margin-top: 25px;
+            border-radius: 15px;
+            background: #E8F3ED;
+            text-align: center;
+        }
+
+        .lembrete-final h2 {
+            margin: 0 0 10px;
+            color: #28664F;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .lembrete-final p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #65736B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .acoes-final {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .acoes-final a {
+            text-decoration: none;
+        }
+
+        .botao-voltar-painel {
+            display: inline-block;
+            padding: 13px 20px;
+            border: 1px solid #D6E5DA;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #28664F;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #89948E;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .formacao-container {
+                margin-top: 25px;
+            }
+
+            .formacao-hero {
+                padding: 32px 20px;
+            }
+
+            .modulo summary {
+                padding: 15px;
+                font-size: 13px;
+            }
+
+            .conteudo-modulo {
+                padding: 0 17px 20px;
+            }
+
+            .atividade {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            Vozes <span>Livres</span> ♡
+        </a>
+
+        <span class="privacidade">
+            ♡ Formação de ouvintes
+        </span>
+    </header>
+
+    <main class="formacao-container">
+
+        <a href="{{ url_for('ouvinte') }}" class="voltar">
+            ← Voltar ao painel do ouvinte
+        </a>
+
+        <section class="formacao-hero">
+
+            <div class="formacao-icone">🎓</div>
+
+            <span class="destaque">APRENDER PARA ACOLHER</span>
+
+            <h1>Formação de Ouvintes</h1>
+
+            <p>
+                Uma jornada de aprendizagem para desenvolver uma escuta
+                respeitosa, empática e responsável. Aprenda a acolher
+                sem julgar e reconheça os limites do seu papel.
+            </p>
+
+        </section>
+
+        <div class="mensagem-abertura">
+            <strong>Antes de começar:</strong>
+            ser ouvinte não significa ter todas as respostas ou resolver
+            os problemas de outra pessoa. Significa oferecer atenção,
+            respeito e disponibilidade para escutar, reconhecendo quando
+            é necessário buscar ajuda da equipe responsável.
+        </div>
+
+        <section>
+
+            <div class="titulo-modulos">
+                <span class="destaque">CONTEÚDO FORMATIVO</span>
+                <h2>Conheça os módulos</h2>
+                <p>
+                    Abra cada módulo para estudar os conteúdos no seu ritmo.
+                </p>
+            </div>
+
+            <!-- MÓDULO 1 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">01</span>
+                    O papel do ouvinte no Vozes Livres
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        O ouvinte é um participante que oferece atenção
+                        e escuta respeitosa a outro estudante. Sua função
+                        é criar um espaço de conversa no qual a pessoa
+                        possa expressar o que está sentindo sem medo
+                        de ser ridicularizada ou julgada.
+                    </p>
+
+                    <h3>O que faz um ouvinte?</h3>
+
+                    <ul>
+                        <li>Recebe a pessoa com respeito e cordialidade.</li>
+                        <li>Escuta com atenção, sem interromper desnecessariamente.</li>
+                        <li>Respeita o tempo e os limites de quem está conversando.</li>
+                        <li>Evita julgamentos, comparações e comentários ofensivos.</li>
+                        <li>Procura a equipe responsável diante de situações de risco.</li>
+                    </ul>
+
+                    <h3>O que não faz parte dessa função?</h3>
+
+                    <ul>
+                        <li>Diagnosticar transtornos ou condições de saúde.</li>
+                        <li>Prescrever tratamentos ou recomendar medicamentos.</li>
+                        <li>Prometer que conseguirá resolver todos os problemas.</li>
+                        <li>Assumir o lugar de psicólogos ou outros profissionais.</li>
+                        <li>Investigar a vida pessoal de quem está sendo acolhido.</li>
+                    </ul>
+
+                </div>
+            </details>
+
+            <!-- MÓDULO 2 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">02</span>
+                    Escuta ativa e comunicação acolhedora
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        Escutar ativamente é prestar atenção ao que a pessoa
+                        comunica, procurando compreender seus sentimentos
+                        e sua experiência. Não se trata apenas de ler ou
+                        responder mensagens, mas de demonstrar interesse
+                        verdadeiro pelo relato.
+                    </p>
+
+                    <h3>Como praticar a escuta ativa?</h3>
+
+                    <ul>
+                        <li>Leia as mensagens com calma antes de responder.</li>
+                        <li>Evite mudar de assunto enquanto a pessoa relata algo importante.</li>
+                        <li>Faça perguntas abertas, sem pressionar.</li>
+                        <li>Confirme se compreendeu corretamente o que foi dito.</li>
+                        <li>Evite respostas automáticas ou apressadas.</li>
+                    </ul>
+
+                    <h3>Exemplos de perguntas acolhedoras</h3>
+
+                    <div class="exemplo-fala">
+                        "Você gostaria de me contar um pouco mais sobre isso?"
+                    </div>
+
+                    <div class="exemplo-fala">
+                        "Como você se sentiu diante dessa situação?"
+                    </div>
+
+                    <div class="exemplo-fala">
+                        "O que você considera mais difícil neste momento?"
+                    </div>
+
+                    <h3>Pequenos cuidados na comunicação</h3>
+
+                    <p>
+                        Prefira mensagens claras, gentis e respeitosas.
+                        Evite ironias, brincadeiras sobre o sofrimento
+                        da pessoa ou respostas que possam transmitir
+                        impaciência.
+                    </p>
+
+                </div>
+            </details>
+
+            <!-- MÓDULO 3 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">03</span>
+                    Empatia e acolhimento sem julgamentos
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        Empatia é procurar compreender a experiência
+                        de outra pessoa, reconhecendo que sentimentos
+                        e situações podem ser vividos de maneiras diferentes.
+                        Demonstrar empatia não exige concordar com tudo,
+                        mas tratar o relato com consideração.
+                    </p>
+
+                    <h3>Atitudes que ajudam</h3>
+
+                    <ul>
+                        <li>Reconheça os sentimentos apresentados.</li>
+                        <li>Não compare o sofrimento de pessoas diferentes.</li>
+                        <li>Não responsabilize a pessoa por sentir o que sente.</li>
+                        <li>Respeite experiências e opiniões diferentes das suas.</li>
+                        <li>Permita que a pessoa fale sem precisar se justificar.</li>
+                    </ul>
+
+                    <h3>O que evitar dizer?</h3>
+
+                    <div class="exemplo-fala">
+                        Evite: "Isso não é motivo para ficar assim."
+                    </div>
+
+                    <div class="exemplo-fala">
+                        Prefira: "Entendo que isso esteja sendo difícil para você."
+                    </div>
+
+                    <div class="exemplo-fala">
+                        Evite: "Você precisa parar de pensar nisso."
+                    </div>
+
+                    <div class="exemplo-fala">
+                        Prefira: "Quer conversar um pouco sobre o que está passando pela sua cabeça?"
+                    </div>
+
+                </div>
+            </details>
+
+            <!-- MÓDULO 4 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">04</span>
+                    Como lidar com relatos delicados
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        Algumas conversas podem envolver sofrimento intenso,
+                        violência, ameaças, autoagressão ou pensamentos
+                        relacionados ao suicídio. Nessas situações,
+                        é importante manter a calma e reconhecer que
+                        o ouvinte não deve lidar com tudo sozinho.
+                    </p>
+
+                    <h3>Como agir?</h3>
+
+                    <ul>
+                        <li>Receba o relato sem repreender ou demonstrar choque.</li>
+                        <li>Não minimize a gravidade do que foi compartilhado.</li>
+                        <li>Não faça promessas de segredo absoluto.</li>
+                        <li>Não tente investigar ou conduzir uma investigação.</li>
+                        <li>Comunique imediatamente a equipe responsável, seguindo o protocolo da instituição.</li>
+                        <li>Em perigo imediato, procure ajuda emergencial adequada.</li>
+                    </ul>
+
+                    <div class="alerta-formacao">
+                        <strong>⚠️ Atenção especial a situações de risco</strong>
+
+                        <p>
+                            Se alguém mencionar intenção de se machucar,
+                            suicídio, violência ou perigo imediato, não
+                            encerre a conversa como se nada tivesse acontecido.
+                            Mantenha uma postura acolhedora e acione
+                            imediatamente a equipe responsável. Não assuma
+                            sozinho a responsabilidade pela segurança
+                            da pessoa.
+                        </p>
+                    </div>
+
+                    <h3>Se a pessoa falar sobre sofrimento emocional</h3>
+
+                    <p>
+                        Você pode demonstrar disponibilidade para ouvir,
+                        perguntar do que ela precisa naquele momento
+                        e incentivar a busca por apoio de pessoas
+                        de confiança e profissionais qualificados.
+                    </p>
+
+                    <div class="exemplo-fala">
+                        "Obrigado por confiar em mim para compartilhar isso.
+                        Quero que você saiba que não precisa enfrentar
+                        essa situação sem apoio. Vamos buscar ajuda
+                        da equipe responsável."
+                    </div>
+
+                    <p>
+                        Em situações de emergência, devem ser acionados
+                        os serviços adequados. No Brasil, o SAMU atende
+                        pelo número 192. Para apoio emocional, o CVV
+                        atende pelo número 188, gratuitamente.
+                    </p>
+
+                </div>
+            </details>
+
+            <!-- MÓDULO 5 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">05</span>
+                    Limites e responsabilidades do ouvinte
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        O acolhimento entre estudantes exige responsabilidade.
+                        Reconhecer os limites da própria atuação protege
+                        tanto quem procura apoio quanto quem oferece escuta.
+                    </p>
+
+                    <h3>Respeite os limites</h3>
+
+                    <ul>
+                        <li>Não solicite endereço, telefone, senhas ou documentos.</li>
+                        <li>Não tente descobrir a identidade de quem está anônimo.</li>
+                        <li>Não estabeleça relações de dependência emocional.</li>
+                        <li>Não pressione a pessoa a manter contato fora da plataforma.</li>
+                        <li>Não compartilhe relatos ou informações das conversas.</li>
+                        <li>Não ofereça orientações profissionais para as quais não está habilitado.</li>
+                    </ul>
+
+                    <h3>Responsabilidade com a privacidade</h3>
+
+                    <p>
+                        As informações compartilhadas durante o atendimento
+                        devem ser tratadas com cuidado. Caso exista uma
+                        situação de risco, a comunicação com a equipe
+                        responsável deve seguir os procedimentos
+                        de proteção estabelecidos pela instituição.
+                    </p>
+
+                    <div class="caixa-autocuidado">
+                        <h3>♡ O seu bem-estar também importa</h3>
+
+                        <p>
+                            Você pode sentir cansaço ou ficar sensibilizado
+                            após uma conversa difícil. Respeite seus limites,
+                            interrompa novas solicitações quando necessário
+                            e procure apoio da equipe responsável.
+                            Você também merece cuidado.
+                        </p>
+                    </div>
+
+                </div>
+            </details>
+
+            <!-- MÓDULO 6 -->
+
+            <details class="modulo">
+                <summary>
+                    <span class="numero-modulo">06</span>
+                    Situações práticas do acolhimento
+                </summary>
+
+                <div class="conteudo-modulo">
+
+                    <p>
+                        Conhecer conceitos é importante, mas saber aplicá-los
+                        em situações cotidianas também faz parte da formação.
+                        Veja alguns exemplos.
+                    </p>
+
+                    <h3>Situação 1: alguém não consegue explicar o que sente</h3>
+
+                    <p>
+                        Não pressione a pessoa para encontrar as palavras
+                        certas. Demonstre paciência e permita que ela
+                        organize seus pensamentos.
+                    </p>
+
+                    <div class="exemplo-fala">
+                        "Tudo bem se você ainda não souber explicar.
+                        Podemos conversar com calma."
+                    </div>
+
+                    <h3>Situação 2: alguém relata um conflito com colegas</h3>
+
+                    <p>
+                        Evite tomar partido sem compreender o relato
+                        ou incentivar confrontos. Escute e reconheça
+                        o impacto que a situação teve sobre a pessoa.
+                    </p>
+
+                    <div class="exemplo-fala">
+                        "Parece que essa situação mexeu bastante com você.
+                        Quer me contar como tudo aconteceu?"
+                    </div>
+
+                    <h3>Situação 3: alguém apresenta sofrimento intenso</h3>
+
+                    <p>
+                        Demonstre acolhimento, não minimize o sofrimento
+                        e procure imediatamente a equipe responsável
+                        quando houver sinais de risco.
+                    </p>
+
+                    <div class="exemplo-fala">
+                        "Sinto muito que você esteja passando por isso.
+                        Quero ajudar a buscar o apoio adequado."
+                    </div>
+
+                </div>
+            </details>
+
+        </section>
+
+        <!-- ATIVIDADE DE APRENDIZAGEM -->
+
+        <section class="atividade">
+
+            <span class="destaque">VERIFIQUE SEU APRENDIZADO</span>
+
+            <h2>Vamos praticar? ♡</h2>
+
+            <p class="atividade-intro">
+                Responda às três questões abaixo com base nos conteúdos
+                apresentados. A atividade é educativa e ajuda você
+                a refletir sobre as atitudes de um bom ouvinte.
+            </p>
+
+            <form id="formulario-atividade">
+
+                <div class="questao">
+
+                    <strong>
+                        1. Uma pessoa relata que está passando por um
+                        momento difícil. Qual atitude demonstra escuta ativa?
+                    </strong>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q1" value="a">
+                        <span>Interromper para contar uma experiência própria.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q1" value="b">
+                        <span>Prestar atenção e permitir que ela fale no próprio ritmo.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q1" value="c">
+                        <span>Dizer rapidamente o que ela deve fazer.</span>
+                    </label>
+
+                </div>
+
+                <div class="questao">
+
+                    <strong>
+                        2. Durante uma conversa, um estudante relata
+                        que pretende se machucar. O que o ouvinte deve fazer?
+                    </strong>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q2" value="a">
+                        <span>Prometer que não contará a ninguém.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q2" value="b">
+                        <span>Tentar resolver a situação sozinho.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q2" value="c">
+                        <span>Acolher sem julgamentos e acionar imediatamente a equipe responsável.</span>
+                    </label>
+
+                </div>
+
+                <div class="questao">
+
+                    <strong>
+                        3. Qual alternativa representa um limite importante
+                        da atuação do ouvinte?
+                    </strong>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q3" value="a">
+                        <span>Não realizar diagnósticos nem substituir profissionais especializados.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q3" value="b">
+                        <span>Dar conselhos médicos sempre que solicitado.</span>
+                    </label>
+
+                    <label class="alternativa">
+                        <input type="radio" name="q3" value="c">
+                        <span>Solicitar informações pessoais para conhecer melhor o estudante.</span>
+                    </label>
+
+                </div>
+
+                <button type="submit" class="botao-atividade">
+                    Conferir minhas respostas →
+                </button>
+
+            </form>
+
+            <div id="resultado-atividade"
+                 class="resultado-atividade"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="lembrete-final">
+
+            <h2>Escutar também é uma forma de cuidar. ♡</h2>
+
+            <p>
+                Você não precisa ter todas as respostas. Ofereça respeito,
+                atenção e empatia. Reconheça seus limites e lembre-se
+                de procurar a equipe responsável sempre que necessário.
+            </p>
+
+        </section>
+
+        <div class="acoes-final">
+
+            <a href="{{ url_for('ouvinte') }}"
+               class="botao-voltar-painel">
+                ← Voltar ao painel
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById(
+            "formulario-atividade"
+        );
+
+        const resultado = document.getElementById(
+            "resultado-atividade"
+        );
+
+        formulario.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const respostasCorretas = {
+                q1: "b",
+                q2: "c",
+                q3: "a"
+            };
+
+            let pontuacao = 0;
+            let respondidas = 0;
+
+            for (const questao in respostasCorretas) {
+
+                const resposta = formulario.querySelector(
+                    `input[name="${questao}"]:checked`
+                );
+
+                if (resposta) {
+
+                    respondidas++;
+
+                    if (resposta.value === respostasCorretas[questao]) {
+                        pontuacao++;
+                    }
+
+                }
+
+            }
+
+            if (respondidas < 3) {
+
+                resultado.className =
+                    "resultado-atividade visivel atencao";
+
+                resultado.textContent =
+                    "Responda às três questões antes de conferir o resultado.";
+
+                return;
+            }
+
+            if (pontuacao === 3) {
+
+                resultado.className =
+                    "resultado-atividade visivel sucesso";
+
+                resultado.innerHTML = `
+                    <strong>Parabéns! Você acertou as três questões. ♡</strong>
+                    <br>
+                    Você demonstrou compreensão dos princípios fundamentais
+                    da escuta ativa, da responsabilidade e dos limites
+                    do papel do ouvinte.
+                `;
+
+            } else {
+
+                resultado.className =
+                    "resultado-atividade visivel atencao";
+
+                resultado.innerHTML = `
+                    <strong>Você acertou ${pontuacao} de 3 questões.</strong>
+                    <br>
+                    Não desanime! Releia os módulos e tente novamente.
+                    A formação é uma oportunidade de aprender e refletir.
+                `;
+
+            }
+
+            resultado.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        });
+    </script>
+
+</body>
+</html>

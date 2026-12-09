@@ -8,6 +8,8 @@
 
     <title>Analisar denúncia | Vozes Livres</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
@@ -16,120 +18,222 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 25px;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            padding: 35px 20px;
+            background: var(--creme);
+            color: var(--texto);
         }
 
         .container {
             width: 100%;
-            max-width: 650px;
-            margin: 30px auto;
-            padding: 30px;
-            background: white;
+            max-width: 680px;
+            margin: 15px auto;
+            padding: 35px;
+            border: 1px solid var(--borda);
             border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.08);
+            background: var(--branco);
+            box-shadow: 0 7px 28px rgba(40, 90, 65, 0.05);
+        }
+
+        .cabecalho {
+            margin-bottom: 27px;
+        }
+
+        .icone {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--verde-claro);
+            font-size: 23px;
         }
 
         h1 {
-            color: #285b42;
-            margin-top: 0;
+            margin: 0 0 9px;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .cabecalho p {
+            margin: 0;
+            color: var(--texto-suave);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .mensagem {
+            padding: 13px 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .erro {
+            border: 1px solid #F0D5D0;
+            background: #FFF2EF;
+            color: #A33B32;
+        }
+
+        .sucesso {
+            border: 1px solid var(--borda-verde);
+            background: var(--verde-suave);
+            color: var(--verde);
+        }
+
+        .informacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 25px;
         }
 
         .campo {
-            margin: 22px 0;
+            margin: 0;
         }
 
         .campo strong {
             display: block;
             margin-bottom: 8px;
-            color: #426b55;
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .conteudo {
-            padding: 14px;
-            border-radius: 9px;
-            background: #f3f8f4;
-            line-height: 1.6;
+            min-height: 43px;
+            padding: 13px 15px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            background: #FAFBF9;
+            color: var(--texto);
+            font-size: 14px;
+            line-height: 1.7;
             overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .aviso {
+            margin: 25px 0;
+            padding: 15px 16px;
+            border: 1px solid #EEE5C8;
+            border-radius: 11px;
+            background: #FFFBEE;
+            color: #78652F;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .formulario-decisao {
+            margin-top: 27px;
+            padding-top: 24px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .formulario-decisao h2 {
+            margin: 0 0 7px;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+        }
+
+        .descricao-decisao {
+            margin: 0 0 20px;
+            color: var(--texto-suave);
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         label {
             display: block;
-            margin: 15px 0 8px;
-            font-weight: bold;
+            margin: 19px 0 8px;
+            color: var(--texto);
+            font-size: 14px;
+            font-weight: 600;
         }
 
         select,
         textarea {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #cbded1;
-            border-radius: 9px;
-            font-family: Arial, sans-serif;
+            padding: 13px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            background: white;
+            color: var(--texto);
+            font-family: 'DM Sans', sans-serif;
             font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:focus,
+        textarea:focus {
+            border-color: var(--verde-medio);
+            box-shadow: 0 0 0 3px rgba(85, 148, 119, 0.12);
         }
 
         textarea {
-            min-height: 110px;
+            min-height: 115px;
             resize: vertical;
         }
 
-        .aviso {
-            padding: 13px;
-            margin: 20px 0;
-            background: #fff8df;
-            color: #765b1b;
-            border-radius: 9px;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .mensagem {
-            padding: 13px;
-            margin: 15px 0;
-            border-radius: 9px;
-            font-size: 14px;
-        }
-
-        .erro {
-            background: #fdeaea;
-            color: #a33333;
-        }
-
-        .sucesso {
-            background: #e5f5e9;
-            color: #286442;
+        textarea::placeholder {
+            color: #9AA59E;
         }
 
         button {
             width: 100%;
-            margin-top: 20px;
-            padding: 14px;
+            min-height: 46px;
+            margin-top: 23px;
+            padding: 13px 16px;
             border: none;
             border-radius: 10px;
-            background: #39845c;
+            background: var(--verde);
             color: white;
-            font-size: 15px;
-            font-weight: bold;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            transition: background 0.2s;
         }
 
         button:hover {
-            background: #2d704d;
+            background: var(--verde-escuro);
         }
 
         .voltar {
             display: block;
-            margin-top: 20px;
-            color: #39845c;
+            margin-top: 23px;
+            padding-top: 18px;
+            border-top: 1px solid var(--borda);
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
             text-align: center;
             text-decoration: none;
         }
 
         .voltar:hover {
             text-decoration: underline;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .container {
+                margin: 5px auto;
+                padding: 25px 19px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
         }
     </style>
 </head>
@@ -138,12 +242,18 @@
 
     <main class="container">
 
-        <h1>📋 Analisar denúncia</h1>
+        <header class="cabecalho">
 
-        <p>
-            Consulte as informações e registre sua decisão
-            sobre a denúncia recebida.
-        </p>
+            <div class="icone">📋</div>
+
+            <h1>Analisar denúncia</h1>
+
+            <p>
+                Consulte as informações e registre sua decisão
+                sobre a denúncia recebida.
+            </p>
+
+        </header>
 
         {% with mensagens = get_flashed_messages(with_categories=true) %}
             {% for categoria, mensagem in mensagens %}
@@ -153,48 +263,52 @@
             {% endfor %}
         {% endwith %}
 
-        <div class="campo">
-            <strong>Número da denúncia</strong>
+        <div class="informacoes">
 
-            <div class="conteudo">
-                {{ denuncia.id }}
+            <div class="campo">
+                <strong>Número da denúncia</strong>
+
+                <div class="conteudo">
+                    {{ denuncia.id }}
+                </div>
             </div>
-        </div>
 
-        <div class="campo">
-            <strong>Ouvinte denunciado</strong>
+            <div class="campo">
+                <strong>Ouvinte denunciado</strong>
 
-            <div class="conteudo">
-                {{ denuncia.ouvinte }}
+                <div class="conteudo">
+                    {{ denuncia.ouvinte }}
+                </div>
             </div>
-        </div>
 
-        <div class="campo">
-            <strong>Motivo da denúncia</strong>
+            <div class="campo">
+                <strong>Motivo da denúncia</strong>
 
-            <div class="conteudo">
-                {{ denuncia.motivo }}
+                <div class="conteudo">
+                    {{ denuncia.motivo }}
+                </div>
             </div>
-        </div>
 
-        <div class="campo">
-            <strong>Descrição apresentada</strong>
+            <div class="campo">
+                <strong>Descrição apresentada</strong>
 
-            <div class="conteudo">
-                {% if denuncia.descricao %}
-                    {{ denuncia.descricao }}
-                {% else %}
-                    Nenhuma descrição adicional foi informada.
-                {% endif %}
+                <div class="conteudo">
+                    {% if denuncia.descricao %}
+                        {{ denuncia.descricao }}
+                    {% else %}
+                        Nenhuma descrição adicional foi informada.
+                    {% endif %}
+                </div>
             </div>
-        </div>
 
-        <div class="campo">
-            <strong>Status atual</strong>
+            <div class="campo">
+                <strong>Status atual</strong>
 
-            <div class="conteudo">
-                {{ denuncia.status }}
+                <div class="conteudo">
+                    {{ denuncia.status }}
+                </div>
             </div>
+
         </div>
 
         <div class="aviso">
@@ -207,6 +321,7 @@
             <form
                 method="POST"
                 action="{{ url_for('admin_decidir_denuncia', denuncia_id=denuncia.id) }}"
+                class="formulario-decisao"
             >
 
                 <input
@@ -215,16 +330,29 @@
                     value="{{ token }}"
                 >
 
-                <label for="acao">Decisão administrativa</label>
+                <h2>Decisão administrativa</h2>
+
+                <p class="descricao-decisao">
+                    Selecione o resultado da análise e, se necessário,
+                    registre uma observação para documentar sua decisão.
+                </p>
+
+                <label for="acao">
+                    Resultado da análise
+                </label>
 
                 <select id="acao" name="acao" required>
+
                     <option value="">Selecione uma decisão</option>
+
                     <option value="suspender">
                         Denúncia procedente — suspender ouvinte
                     </option>
+
                     <option value="rejeitar">
                         Denúncia improcedente — não suspender
                     </option>
+
                 </select>
 
                 <label for="observacao">
@@ -252,6 +380,7 @@
             </div>
 
             {% if denuncia.observacao_admin %}
+
                 <div class="campo">
                     <strong>Observação do administrador</strong>
 
@@ -259,6 +388,7 @@
                         {{ denuncia.observacao_admin }}
                     </div>
                 </div>
+
             {% endif %}
 
         {% endif %}
@@ -267,7 +397,7 @@
             href="{{ url_for('admin_painel') }}"
             class="voltar"
         >
-            Voltar ao painel administrativo
+            ← Voltar ao painel administrativo
         </a>
 
     </main>

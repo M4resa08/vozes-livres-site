@@ -8,6 +8,8 @@
 
     <title>Painel administrativo | Vozes Livres</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
@@ -15,15 +17,15 @@
 
         body {
             margin: 0;
-            padding: 25px;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            min-height: 100vh;
+            padding: 35px 22px;
+            background: var(--creme);
+            color: var(--texto);
         }
 
         .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1150px;
             margin: auto;
         }
 
@@ -31,40 +33,91 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
-        h1, h2 {
-            color: #285b42;
+        .cabecalho-texto {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icone-painel {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: var(--verde-claro);
+            font-size: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
         }
 
         header p {
-            color: #718679;
+            margin: 5px 0 0;
+            color: var(--texto-suave);
+            font-size: 14px;
         }
 
         .botao-sair {
-            padding: 11px 18px;
-            border: none;
-            background: #f8e4e1;
-            color: #9c4037;
+            padding: 11px 19px;
+            border: 1px solid #F0DCD8;
             border-radius: 9px;
-            font-weight: bold;
+            background: #FFF5F2;
+            color: #A34B40;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .botao-sair:hover {
+            background: #FBE8E4;
         }
 
         .secao {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding: 25px;
-            background: white;
+            border: 1px solid var(--borda);
             border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(40, 90, 65, 0.06);
+            background: var(--branco);
+            box-shadow: 0 5px 20px rgba(40, 90, 65, 0.04);
+        }
+
+        .secao-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 750;
         }
 
         .tabela-container {
             width: 100%;
             overflow-x: auto;
+            border: 1px solid var(--borda);
+            border-radius: 11px;
         }
 
         table {
@@ -73,85 +126,150 @@
             min-width: 650px;
         }
 
-        th, td {
-            padding: 14px;
-            border-bottom: 1px solid #e5eee8;
+        th,
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid var(--borda);
             text-align: left;
-            font-size: 14px;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         th {
-            background: #edf7f1;
-            color: #426b55;
+            background: var(--verde-suave);
+            color: var(--verde);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--texto);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #FAFCFA;
         }
 
         .status {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             padding: 6px 10px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .pendente {
-            background: #fff3d6;
-            color: #8a671d;
+            background: #FFF5DF;
+            color: #8A671D;
         }
 
         .procedente {
-            background: #f8e4e1;
-            color: #9c4037;
+            background: #FFF0ED;
+            color: #A33B32;
         }
 
         .improcedente {
-            background: #e5f2e9;
-            color: #34704d;
+            background: var(--verde-claro);
+            color: #34704D;
         }
 
         .ativo {
-            color: #34704d;
-            font-weight: bold;
+            color: #34704D;
+            font-weight: 700;
         }
 
         .suspenso {
-            color: #b0443a;
-            font-weight: bold;
+            color: #B0443A;
+            font-weight: 700;
         }
 
         .botao-detalhes {
-            display: inline-block;
-            padding: 8px 12px;
-            background: #39845c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 13px;
+            border-radius: 8px;
+            background: var(--verde);
             color: white;
-            border-radius: 7px;
             text-decoration: none;
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .botao-detalhes:hover {
+            background: var(--verde-escuro);
         }
 
         .botao-reativar {
             padding: 8px 12px;
-            border: none;
-            border-radius: 7px;
-            background: #d9f0e2;
-            color: #286344;
-            font-weight: bold;
+            border: 1px solid var(--borda-verde);
+            border-radius: 8px;
+            background: var(--verde-claro);
+            color: var(--verde);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .botao-reativar:hover {
+            background: #D8EBDD;
         }
 
         .vazio {
-            padding: 20px;
-            color: #718679;
+            margin: 0;
+            padding: 30px 15px;
+            border: 1px dashed var(--borda-verde);
+            border-radius: 11px;
+            background: var(--verde-suave);
+            color: var(--texto-suave);
+            font-size: 13px;
             text-align: center;
         }
 
         @media (max-width: 600px) {
             body {
-                padding: 12px;
+                padding: 22px 13px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+
+            .cabecalho-texto {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            header p {
+                font-size: 13px;
+                line-height: 1.5;
             }
 
             .secao {
-                padding: 15px;
+                padding: 18px 14px;
+            }
+
+            .secao-cabecalho {
+                margin-bottom: 15px;
+            }
+
+            h2 {
+                font-size: 15px;
+            }
+
+            .botao-sair {
+                padding: 10px 15px;
             }
         }
     </style>
@@ -162,12 +280,23 @@
     <main class="container">
 
         <header>
-            <div>
-                <h1>🌿 Painel administrativo</h1>
-                <p>Gerenciamento de denúncias e ouvintes do Vozes Livres.</p>
+
+            <div class="cabecalho-texto">
+
+                <div class="icone-painel">🌿</div>
+
+                <div>
+                    <h1>Painel administrativo</h1>
+
+                    <p>
+                        Gerenciamento de denúncias e ouvintes do Vozes Livres.
+                    </p>
+                </div>
+
             </div>
 
             <form method="POST" action="{{ url_for('admin_sair') }}">
+
                 <input
                     type="hidden"
                     name="csrf_token"
@@ -177,16 +306,21 @@
                 <button type="submit" class="botao-sair">
                     Sair
                 </button>
+
             </form>
+
         </header>
 
         <section class="secao">
 
-            <h2>📋 Denúncias recebidas</h2>
+            <div class="secao-cabecalho">
+                <h2>📋 Denúncias recebidas</h2>
+            </div>
 
             {% if denuncias %}
 
                 <div class="tabela-container">
+
                     <table>
 
                         <thead>
@@ -201,42 +335,62 @@
                         </thead>
 
                         <tbody>
+
                             {% for denuncia in denuncias %}
+
                                 <tr>
+
                                     <td>{{ denuncia.id }}</td>
+
                                     <td>{{ denuncia.ouvinte }}</td>
+
                                     <td>{{ denuncia.motivo }}</td>
+
                                     <td>{{ denuncia.criada_em }}</td>
 
                                     <td>
+
                                         {% if denuncia.status == "pendente" %}
+
                                             <span class="status pendente">
                                                 Pendente
                                             </span>
+
                                         {% elif denuncia.status == "procedente" %}
+
                                             <span class="status procedente">
                                                 Procedente
                                             </span>
+
                                         {% else %}
+
                                             <span class="status improcedente">
                                                 Improcedente
                                             </span>
+
                                         {% endif %}
+
                                     </td>
 
                                     <td>
+
                                         <a
                                             href="{{ url_for('admin_denuncia', denuncia_id=denuncia.id) }}"
                                             class="botao-detalhes"
                                         >
                                             Analisar
                                         </a>
+
                                     </td>
+
                                 </tr>
+
                             {% endfor %}
+
                         </tbody>
 
                     </table>
+
                 </div>
 
             {% else %}
@@ -251,11 +405,14 @@
 
         <section class="secao">
 
-            <h2>👥 Gerenciamento de ouvintes</h2>
+            <div class="secao-cabecalho">
+                <h2>👥 Gerenciamento de ouvintes</h2>
+            </div>
 
             {% if ouvintes %}
 
                 <div class="tabela-container">
+
                     <table>
 
                         <thead>
@@ -270,27 +427,39 @@
                         </thead>
 
                         <tbody>
+
                             {% for ouvinte in ouvintes %}
+
                                 <tr>
+
                                     <td>{{ ouvinte.id }}</td>
+
                                     <td>{{ ouvinte.identificador }}</td>
 
                                     <td>
+
                                         {% if ouvinte.status == "suspenso" %}
+
                                             <span class="suspenso">
                                                 Suspenso
                                             </span>
+
                                         {% else %}
+
                                             <span class="ativo">
                                                 Ativo
                                             </span>
+
                                         {% endif %}
+
                                     </td>
 
                                     <td>{{ ouvinte.pontos }}</td>
+
                                     <td>{{ "%.1f"|format(ouvinte.media) }}</td>
 
                                     <td>
+
                                         {% if ouvinte.status == "suspenso" %}
 
                                             <form
@@ -298,6 +467,7 @@
                                                 action="{{ url_for('admin_reativar_ouvinte', usuario_id=ouvinte.id) }}"
                                                 onsubmit="return confirm('Deseja reativar este ouvinte?');"
                                             >
+
                                                 <input
                                                     type="hidden"
                                                     name="csrf_token"
@@ -310,17 +480,25 @@
                                                 >
                                                     Reativar
                                                 </button>
+
                                             </form>
 
                                         {% else %}
+
                                             —
+
                                         {% endif %}
+
                                     </td>
+
                                 </tr>
+
                             {% endfor %}
+
                         </tbody>
 
                     </table>
+
                 </div>
 
             {% else %}

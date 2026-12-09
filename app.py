@@ -134,6 +134,44 @@ def inicio():
 
 
 # --------------------------------------------------
+# ESPAÇO DE CONSCIENTIZAÇÃO
+# --------------------------------------------------
+
+@app.route("/conscientizacao")
+def conscientizacao():
+    return render_template("conscientizacao.html")
+
+
+# --------------------------------------------------
+# FORMAÇÃO DE OUVINTES
+# --------------------------------------------------
+
+@app.route("/formacao")
+def formacao():
+
+    if session.get("papel") != "ouvinte":
+        flash(
+            "Entre na sua conta de ouvinte para acessar a formação.",
+            "aviso"
+        )
+        return redirect(url_for("login_ouvinte"))
+
+    usuario_id = session.get("usuario_id")
+
+    if not ouvinte_esta_ativo(usuario_id):
+        session.clear()
+
+        flash(
+            "Sua conta não está habilitada para acessar a formação.",
+            "erro"
+        )
+
+        return redirect(url_for("login_ouvinte"))
+
+    return render_template("formacao.html")
+
+
+# --------------------------------------------------
 # ENTRADA ANÔNIMA DO ESTUDANTE
 # --------------------------------------------------
 
@@ -820,7 +858,6 @@ def buscar_mensagens(conversa_id):
             "erro": "Sua conta não está habilitada."
         }), 403
 
-    # Se a conversa foi encerrada, não devolve mensagens antigas.
     if conversa["status"] != "ativa":
         return jsonify({
             "mensagens": [],
@@ -857,7 +894,7 @@ def buscar_mensagens(conversa_id):
 
 
 # --------------------------------------------------
-# ENVIAR MENSAGEM
+# ENVIAR MENSAGEM COM MODERAÇÃO POR IA
 # --------------------------------------------------
 
 @app.route("/enviar-mensagem/<int:conversa_id>", methods=["POST"])
@@ -901,8 +938,20 @@ def enviar_mensagem(conversa_id):
     analise = analisar_mensagem(conteudo)
 
     if not analise["permitida"]:
+
+        if analise["motivo"] == "indisponivel":
+            return jsonify({
+                "erro": (
+                    "Não foi possível verificar sua mensagem neste momento. "
+                    "Verifique sua conexão e tente novamente."
+                )
+            }), 503
+
         return jsonify({
-            "erro": "Sua mensagem contém linguagem ofensiva e não foi enviada. Mantenha o respeito durante a conversa."
+            "erro": (
+                "Sua mensagem contém linguagem ofensiva e não foi enviada. "
+                "Mantenha o respeito durante a conversa."
+            )
         }), 400
 
     conexao = conectar()
@@ -1018,7 +1067,6 @@ def denunciar(conversa_id):
         try:
             conexao.execute("BEGIN IMMEDIATE")
 
-            # Confere novamente a conversa dentro da transação.
             conversa_atual = conexao.execute("""
                 SELECT *
                 FROM conversas
@@ -1047,7 +1095,6 @@ def denunciar(conversa_id):
                     mensagem="Esta conversa já possui uma denúncia registrada."
                 )
 
-            # 1. Registra a denúncia.
             conexao.execute("""
                 INSERT INTO denuncias (
                     conversa_id,
@@ -1063,7 +1110,6 @@ def denunciar(conversa_id):
                 descricao if descricao else None
             ))
 
-            # 2. Encerra a conversa.
             conexao.execute("""
                 UPDATE conversas
                 SET status = 'encerrada',
@@ -1072,21 +1118,17 @@ def denunciar(conversa_id):
                 AND status = 'ativa'
             """, (conversa_id,))
 
-            # 3. Apaga as mensagens, preservando a regra do aplicativo.
             conexao.execute("""
                 DELETE FROM mensagens
                 WHERE conversa_id = ?
             """, (conversa_id,))
 
-            # 4. Finaliza a solicitação da fila.
             conexao.execute("""
                 UPDATE fila_espera
                 SET status = 'finalizado'
                 WHERE id = ?
             """, (conversa_atual["fila_id"],))
 
-            # 5. Libera o ouvinte, se ele ainda estiver ativo.
-            # Se estiver suspenso, permanece indisponível.
             conexao.execute("""
                 UPDATE perfis_ouvintes
                 SET disponivel = CASE

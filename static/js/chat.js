@@ -21,6 +21,231 @@ let ultimaMensagem = 0;
 let conversaEncerrada = false;
 
 
+// ==========================================
+// AVISO PERSONALIZADO
+// ==========================================
+
+function adicionarEstilosAviso() {
+    if (document.getElementById("estilos-aviso-chat")) {
+        return;
+    }
+
+    const estilo = document.createElement("style");
+    estilo.id = "estilos-aviso-chat";
+
+    estilo.textContent = `
+        .aviso-chat-fundo {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 43, 34, 0.42);
+            backdrop-filter: blur(4px);
+            animation: aparecerFundoChat 0.2s ease;
+        }
+
+        .aviso-chat-cartao {
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border: 1px solid #D6E5DA;
+            border-radius: 20px;
+            background: #FFFFFF;
+            box-shadow: 0 15px 45px rgba(30, 65, 47, 0.18);
+            font-family: 'DM Sans', sans-serif;
+            animation: aparecerCartaoChat 0.25s ease;
+        }
+
+        .aviso-chat-topo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 17px;
+        }
+
+        .aviso-chat-icone {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 23px;
+        }
+
+        .aviso-chat-titulo {
+            margin: 0;
+            color: #28664F;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .aviso-chat-texto {
+            margin: 0;
+            color: #40564A;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .aviso-chat-rodape {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .aviso-chat-botao {
+            min-width: 105px;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #28664F;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .aviso-chat-botao:hover {
+            background: #1D503D;
+            transform: translateY(-1px);
+        }
+
+        .aviso-chat-botao:focus-visible {
+            outline: 3px solid #A7CFB5;
+            outline-offset: 3px;
+        }
+
+        @keyframes aparecerFundoChat {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes aparecerCartaoChat {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .aviso-chat-cartao {
+                padding: 23px;
+            }
+
+            .aviso-chat-titulo {
+                font-size: 17px;
+            }
+        }
+    `;
+
+    document.head.appendChild(estilo);
+}
+
+
+function mostrarAviso(texto) {
+    adicionarEstilosAviso();
+
+    const avisoAnterior = document.getElementById("aviso-chat-fundo");
+
+    if (avisoAnterior) {
+        avisoAnterior.remove();
+    }
+
+    const fundo = document.createElement("div");
+    fundo.id = "aviso-chat-fundo";
+    fundo.className = "aviso-chat-fundo";
+    fundo.setAttribute("role", "presentation");
+
+    const cartao = document.createElement("div");
+    cartao.className = "aviso-chat-cartao";
+    cartao.setAttribute("role", "alertdialog");
+    cartao.setAttribute("aria-modal", "true");
+    cartao.setAttribute("aria-labelledby", "aviso-chat-titulo");
+    cartao.setAttribute("aria-describedby", "aviso-chat-texto");
+
+    const topo = document.createElement("div");
+    topo.className = "aviso-chat-topo";
+
+    const icone = document.createElement("div");
+    icone.className = "aviso-chat-icone";
+    icone.textContent = "!";
+    icone.setAttribute("aria-hidden", "true");
+
+    const titulo = document.createElement("h2");
+    titulo.id = "aviso-chat-titulo";
+    titulo.className = "aviso-chat-titulo";
+    titulo.textContent = "Atenção: mensagem não enviada";
+
+    topo.appendChild(icone);
+    topo.appendChild(titulo);
+
+    const paragrafo = document.createElement("p");
+    paragrafo.id = "aviso-chat-texto";
+    paragrafo.className = "aviso-chat-texto";
+    paragrafo.textContent = texto;
+
+    const rodape = document.createElement("div");
+    rodape.className = "aviso-chat-rodape";
+
+    const botaoFechar = document.createElement("button");
+    botaoFechar.type = "button";
+    botaoFechar.className = "aviso-chat-botao";
+    botaoFechar.textContent = "Entendi";
+
+    function fecharAviso() {
+        fundo.remove();
+        campoMensagem.focus();
+    }
+
+    botaoFechar.addEventListener("click", fecharAviso);
+
+    fundo.addEventListener("click", function(evento) {
+        if (evento.target === fundo) {
+            fecharAviso();
+        }
+    });
+
+    function fecharComEsc(evento) {
+        if (evento.key === "Escape") {
+            fecharAviso();
+        }
+    }
+
+    fundo.appendChild(cartao);
+    cartao.appendChild(topo);
+    cartao.appendChild(paragrafo);
+    cartao.appendChild(rodape);
+    rodape.appendChild(botaoFechar);
+
+    document.body.appendChild(fundo);
+
+    document.addEventListener("keydown", fecharComEsc, { once: true });
+
+    botaoFechar.addEventListener("click", function() {
+        document.removeEventListener("keydown", fecharComEsc);
+    });
+
+    botaoFechar.focus();
+}
+
+
+// ==========================================
+// CRIAR MENSAGENS
+// ==========================================
+
 function criarMensagem(mensagem) {
     const elemento = document.createElement("div");
 
@@ -71,6 +296,10 @@ function criarMensagem(mensagem) {
 }
 
 
+// ==========================================
+// ALERTA DE RISCO
+// ==========================================
+
 function mostrarAlertaRisco(texto) {
     alertaRisco.replaceChildren();
 
@@ -89,6 +318,10 @@ function mostrarAlertaRisco(texto) {
     alertaRisco.hidden = false;
 }
 
+
+// ==========================================
+// ENCERRAR CONVERSA
+// ==========================================
 
 function mostrarConversaEncerrada() {
     if (conversaEncerrada) {
@@ -122,6 +355,10 @@ function mostrarConversaEncerrada() {
     }, 1500);
 }
 
+
+// ==========================================
+// CARREGAR MENSAGENS
+// ==========================================
 
 async function carregarMensagens() {
     if (conversaEncerrada) {
@@ -170,6 +407,10 @@ async function carregarMensagens() {
 }
 
 
+// ==========================================
+// ENVIAR MENSAGENS
+// ==========================================
+
 formulario.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
@@ -203,7 +444,9 @@ formulario.addEventListener("submit", async function(evento) {
         const dados = await resposta.json();
 
         if (!resposta.ok) {
-            alert(dados.erro || "Não foi possível enviar a mensagem.");
+            mostrarAviso(
+                dados.erro || "Não foi possível enviar a mensagem. Revise o conteúdo e tente novamente."
+            );
             return;
         }
 
@@ -217,16 +460,22 @@ formulario.addEventListener("submit", async function(evento) {
 
     } catch (erro) {
         console.error("Erro ao enviar mensagem:", erro);
-        alert("Não foi possível enviar a mensagem. Tente novamente.");
+
+        mostrarAviso(
+            "Não foi possível enviar sua mensagem neste momento. Verifique sua conexão e tente novamente."
+        );
 
     } finally {
         if (!conversaEncerrada) {
             botaoEnviar.disabled = false;
-            campoMensagem.focus();
         }
     }
 });
 
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
 
 carregarMensagens();
 

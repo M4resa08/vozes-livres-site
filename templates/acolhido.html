@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -12,55 +12,205 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 
     <style>
-        .orientacoes-acolhimento {
-            background: #effaf4;
-            border: 1px solid #ccebd8;
-            border-radius: 15px;
+        /* ORGANIZAÇÃO DA PÁGINA */
+
+        .acolhido-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding-top: 25px;
+            padding-bottom: 55px;
+        }
+
+        .acolhido-voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .painel-acolhido {
+            padding: 38px;
+        }
+
+        .painel-acolhido > .icone-grande {
+            margin-bottom: 15px;
+        }
+
+        .painel-acolhido > .destaque {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .painel-acolhido > h1 {
+            margin-bottom: 12px;
+        }
+
+        .acolhido-subtitulo {
+            max-width: 540px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        /* CÓDIGO ANÔNIMO */
+
+        .aviso-anonimo {
+            max-width: 480px;
+            margin: 0 auto 30px;
             padding: 20px;
-            margin: 22px 0;
+            border-radius: 14px;
+        }
+
+        .aviso-anonimo .codigo {
+            display: block;
+            margin: 12px 0;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+        }
+
+        /* ORIENTAÇÕES */
+
+        .orientacoes-acolhimento {
+            margin: 0 auto 35px;
+            padding: 24px;
+            border-radius: 16px;
+            background: #F5F8F4;
             text-align: left;
         }
 
-        .orientacoes-acolhimento h2 {
-            color: #276749;
-            margin-top: 0;
-            font-size: 19px;
+        .orientacoes-titulo {
+            margin-bottom: 20px;
+        }
+
+        .lista-orientacoes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .orientacao-item {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            margin: 14px 0;
-            color: #41634f;
-            line-height: 1.5;
+            gap: 12px;
         }
 
-        .orientacao-item span {
-            font-size: 20px;
+        .orientacao-icone {
+            flex-shrink: 0;
+        }
+
+        .orientacao-item h3 {
+            margin: 0 0 5px;
+            font-size: 0.95rem;
+        }
+
+        .orientacao-item p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--texto-suave);
         }
 
         .aviso-limites {
-            background: #fff8e8;
-            border: 1px solid #f0dfb3;
+            margin-top: 22px;
+            padding: 15px 17px;
             border-radius: 12px;
-            padding: 16px;
-            margin-top: 18px;
-            text-align: left;
         }
 
-        .aviso-limites strong {
-            color: #805b18;
+        /* SENTIMENTOS */
+
+        .secao-sentimentos {
+            padding-top: 10px;
         }
 
-        .aviso-limites p {
-            color: #6c5833;
+        .titulo-sentimentos {
+            margin-bottom: 25px;
+        }
+
+        .titulo-sentimentos .destaque {
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .titulo-sentimentos h2 {
+            margin-bottom: 8px;
+        }
+
+        .titulo-sentimentos p {
+            margin: 0;
             line-height: 1.6;
-            margin-bottom: 0;
         }
 
-        .pergunta-sentimento {
+        .sentimentos {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .opcao-sentimento {
+            min-height: 115px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 8px;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .opcao-sentimento:hover {
+            border-color: var(--verde-medio);
+            background: var(--verde-suave);
+            transform: translateY(-2px);
+        }
+
+        .opcao-sentimento:has(input:checked) {
+            border: 2px solid var(--verde);
+            background: var(--verde-claro);
+        }
+
+        .opcao-sentimento input {
+            accent-color: var(--verde);
+        }
+
+        .opcao-sentimento span {
+            font-size: 1.8rem;
+        }
+
+        .opcao-sentimento strong {
+            font-size: 0.9rem;
+            color: var(--texto);
+        }
+
+        .botao-formulario {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .aviso-privacidade {
+            margin-top: 20px;
             line-height: 1.6;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 650px) {
+            .painel-acolhido {
+                padding: 25px 18px;
+            }
+
+            .lista-orientacoes {
+                grid-template-columns: 1fr;
+            }
+
+            .sentimentos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .orientacoes-acolhimento {
+                padding: 20px 16px;
+            }
         }
     </style>
 </head>
@@ -69,28 +219,46 @@
 
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
-            Vozes <span>Livres</span>
+            Vozes <span>Livres</span> ♡
         </a>
+
+        <span class="privacidade">
+            ♡ Espaço anônimo
+        </span>
     </header>
 
-    <main class="pagina-secundaria">
 
-        <section class="painel">
+    <main class="pagina-secundaria acolhido-container">
+
+        <a href="{{ url_for('inicio') }}" class="link-voltar acolhido-voltar">
+            ← Voltar ao início
+        </a>
+
+        <section class="painel painel-acolhido">
 
             <div class="icone-grande">♡</div>
 
+            <span class="destaque">
+                UM MOMENTO PARA VOCÊ
+            </span>
+
             <h1>Como você está se sentindo?</h1>
 
-            <p class="subtitulo">
-                Antes de iniciar seu acolhimento, queremos saber
-                como você está se sentindo neste momento.
+            <p class="acolhido-subtitulo">
+                Este é um espaço para você. Escolha o sentimento
+                que melhor representa seu momento.
             </p>
+
+
+            <!-- IDENTIFICAÇÃO ANÔNIMA -->
 
             <div class="aviso-anonimo">
 
-                <h2>Sua identificação anônima</h2>
+                <span class="destaque">
+                    SUA IDENTIFICAÇÃO TEMPORÁRIA
+                </span>
 
-                <p>Seu código temporário é:</p>
+                <p>Este é o seu código de identificação:</p>
 
                 <strong class="codigo">{{ codigo }}</strong>
 
@@ -100,51 +268,96 @@
 
             </div>
 
-            <!-- ORIENTAÇÕES ANTES DO ACOLHIMENTO -->
 
-            <div class="orientacoes-acolhimento">
+            <!-- ORIENTAÇÕES -->
 
-                <h2>Antes de continuar, saiba que ♡</h2>
+            <section class="orientacoes-acolhimento">
 
-                <div class="orientacao-item">
+                <div class="orientacoes-titulo">
                     <span>♡</span>
-                    <p>
-                        <strong>Você está no controle.</strong>
-                        Participar é uma escolha sua. Você pode cancelar
-                        a espera quando desejar.
-                    </p>
+
+                    <div>
+                        <h2>Antes de continuar...</h2>
+
+                        <p>
+                            Algumas informações importantes para
+                            sua participação.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="orientacao-item">
-                    <span>🔒</span>
-                    <p>
-                        <strong>Proteja sua privacidade.</strong>
-                        Evite compartilhar endereço, telefone, senhas,
-                        documentos ou outras informações pessoais.
-                    </p>
+
+                <div class="lista-orientacoes">
+
+                    <article class="orientacao-item">
+
+                        <span class="orientacao-icone">♡</span>
+
+                        <div>
+                            <h3>Você está no controle</h3>
+
+                            <p>
+                                Participar é uma escolha sua.
+                                Você pode cancelar a espera quando desejar.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="orientacao-item">
+
+                        <span class="orientacao-icone">⌑</span>
+
+                        <div>
+                            <h3>Proteja sua privacidade</h3>
+
+                            <p>
+                                Evite compartilhar endereço, telefone,
+                                senhas, documentos ou outras informações pessoais.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="orientacao-item">
+
+                        <span class="orientacao-icone">☁</span>
+
+                        <div>
+                            <h3>Fale no seu tempo</h3>
+
+                            <p>
+                                Você pode conversar sobre o que está sentindo,
+                                sem obrigação de contar algo que não deseja.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="orientacao-item">
+
+                        <span class="orientacao-icone">♡</span>
+
+                        <div>
+                            <h3>Você será ouvido com respeito</h3>
+
+                            <p>
+                                O objetivo é oferecer escuta e apoio entre
+                                estudantes, sem julgamentos.
+                            </p>
+                        </div>
+
+                    </article>
+
                 </div>
 
-                <div class="orientacao-item">
-                    <span>💬</span>
-                    <p>
-                        <strong>Fale no seu tempo.</strong>
-                        Você pode conversar sobre o que está sentindo,
-                        sem obrigação de contar algo que não deseja.
-                    </p>
-                </div>
-
-                <div class="orientacao-item">
-                    <span>🤝</span>
-                    <p>
-                        <strong>Você será ouvido com respeito.</strong>
-                        O objetivo é oferecer escuta e apoio entre estudantes,
-                        sem julgamentos.
-                    </p>
-                </div>
 
                 <div class="aviso-limites">
 
-                    <strong>Uma informação importante:</strong>
+                    <strong>Uma informação importante</strong>
 
                     <p>
                         O Vozes Livres oferece acolhimento entre estudantes
@@ -156,98 +369,171 @@
 
                 </div>
 
-            </div>
+            </section>
+
+
+            <!-- MENSAGENS DO FLASK -->
 
             {% with mensagens = get_flashed_messages(with_categories=true) %}
+
                 {% for categoria, mensagem in mensagens %}
+
                     <div class="mensagem {{ categoria }}">
                         {{ mensagem }}
                     </div>
+
                 {% endfor %}
+
             {% endwith %}
 
-            <form method="POST" class="formulario">
 
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ obter_token() }}">
+            <!-- ESCOLHA DE SENTIMENTO -->
 
-                <p class="pergunta-sentimento">
-                    Escolha a opção que mais representa seu momento:
-                </p>
+            <section class="secao-sentimentos">
 
-                <div class="sentimentos">
+                <div class="titulo-sentimentos">
 
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Tristeza" required>
-                        <span>😢</span>
-                        <strong>Tristeza</strong>
-                    </label>
+                    <span class="destaque">
+                        SEU MOMENTO
+                    </span>
 
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Ansiedade">
-                        <span>😟</span>
-                        <strong>Ansiedade</strong>
-                    </label>
+                    <h2>O que você está sentindo?</h2>
 
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Preocupação">
-                        <span>😰</span>
-                        <strong>Preocupação</strong>
-                    </label>
-
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Solidão">
-                        <span>🥺</span>
-                        <strong>Solidão</strong>
-                    </label>
-
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Cansaço">
-                        <span>😴</span>
-                        <strong>Cansaço</strong>
-                    </label>
-
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Confusão">
-                        <span>😵‍💫</span>
-                        <strong>Confusão</strong>
-                    </label>
-
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Alegria">
-                        <span>😊</span>
-                        <strong>Alegria</strong>
-                    </label>
-
-                    <label class="opcao-sentimento">
-                        <input type="radio" name="sentimento" value="Outro">
-                        <span>💭</span>
-                        <strong>Outro</strong>
-                    </label>
+                    <p>
+                        Não existe resposta certa ou errada.
+                    </p>
 
                 </div>
 
-                <button type="submit" class="botao botao-formulario">
-                    Entrar na fila de espera
-                </button>
 
-            </form>
+                <form method="POST" class="formulario">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ obter_token() }}">
+
+
+                    <div class="sentimentos">
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Tristeza"
+                                   required>
+
+                            <span>😢</span>
+                            <strong>Tristeza</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Ansiedade">
+
+                            <span>😟</span>
+                            <strong>Ansiedade</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Preocupação">
+
+                            <span>😰</span>
+                            <strong>Preocupação</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Solidão">
+
+                            <span>🥺</span>
+                            <strong>Solidão</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Cansaço">
+
+                            <span>😴</span>
+                            <strong>Cansaço</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Confusão">
+
+                            <span>😵‍💫</span>
+                            <strong>Confusão</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Alegria">
+
+                            <span>😊</span>
+                            <strong>Alegria</strong>
+
+                        </label>
+
+
+                        <label class="opcao-sentimento">
+
+                            <input type="radio"
+                                   name="sentimento"
+                                   value="Outro">
+
+                            <span>💭</span>
+                            <strong>Outro</strong>
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="botao botao-formulario">
+                        Entrar na fila de espera →
+                    </button>
+
+                </form>
+
+            </section>
+
 
             <p class="texto-pequeno aviso-privacidade">
                 Seu sentimento será utilizado para orientar o acolhimento.
             </p>
 
-            <a href="{{ url_for('inicio') }}" class="link-voltar">
-                Voltar para o início
-            </a>
-
         </section>
 
     </main>
 
+
     <footer>
-        <p>Vozes Livres © 2026</p>
+        <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
     </footer>
 
 </body>

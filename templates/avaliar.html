@@ -8,6 +8,9 @@
 
     <title>Avaliação | Vozes Livres</title>
 
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
@@ -16,51 +19,82 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            background: #FBFAF6;
+            font-family: 'DM Sans', sans-serif;
+            color: #293A32;
         }
 
         .cartao {
             width: 100%;
-            max-width: 520px;
-            padding: 35px;
-            background: white;
+            max-width: 510px;
+            padding: 36px;
+            border: 1px solid #E7EAE4;
             border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            background: #FFFFFF;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.07);
             text-align: center;
         }
 
         .icone {
-            font-size: 42px;
-            margin-bottom: 12px;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: #E8F3ED;
+            color: #28664F;
+            font-size: 29px;
         }
 
         h1 {
             margin: 0 0 12px;
+            color: #293A32;
+            font-family: 'Manrope', sans-serif;
             font-size: 25px;
-            color: #285b42;
+            font-weight: 800;
         }
 
         .descricao {
-            margin-bottom: 20px;
-            color: #647d6d;
-            font-size: 14px;
-            line-height: 1.6;
+            margin: 0 0 22px;
+            color: #74817B;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .mensagem-incentivo {
-            padding: 14px;
-            margin-bottom: 22px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            border: 1px solid #DCE9DE;
             border-radius: 12px;
-            background: #eff9f2;
-            color: #39704f;
-            font-size: 13px;
-            line-height: 1.6;
+            background: #F1F6F0;
+            color: #426B55;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .erro {
+            margin-bottom: 15px;
+            padding: 11px 13px;
+            border: 1px solid #F0DAD5;
+            border-radius: 9px;
+            background: #FFF4F1;
+            color: #9C5148;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        form > p {
+            margin: 0;
+            color: #293A32;
+            font-size: 14px;
+            font-weight: 700;
         }
 
         .estrelas {
@@ -68,7 +102,7 @@
             justify-content: center;
             flex-direction: row-reverse;
             gap: 8px;
-            margin: 25px 0 10px;
+            margin: 19px 0 8px;
         }
 
         .estrelas input {
@@ -78,65 +112,79 @@
         }
 
         .estrelas label {
-            color: #d5ddd7;
-            font-size: 42px;
+            color: #DDE3DE;
+            font-size: 43px;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: color 0.2s, transform 0.2s;
         }
 
         .estrelas label:hover,
         .estrelas label:hover ~ label,
         .estrelas input:checked ~ label {
-            color: #f3bd48;
+            color: #E9B94E;
+        }
+
+        .estrelas label:hover {
+            transform: scale(1.1);
         }
 
         .estrelas input:focus-visible + label {
-            outline: 2px solid #39845c;
+            outline: 2px solid #559477;
             outline-offset: 4px;
             border-radius: 4px;
         }
 
         .legenda {
             min-height: 20px;
-            margin-bottom: 25px;
-            color: #718679;
-            font-size: 13px;
+            margin-bottom: 27px;
+            color: #74817B;
+            font-size: 12px;
         }
 
         .campo-comentario {
-            text-align: left;
             margin-top: 20px;
+            text-align: left;
         }
 
         .campo-comentario label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 14px;
+            margin-bottom: 9px;
+            color: #293A32;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         textarea {
             width: 100%;
-            min-height: 110px;
-            padding: 13px;
+            min-height: 115px;
+            padding: 13px 14px;
             resize: vertical;
-            border: 1px solid #cbded1;
-            border-radius: 12px;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
+            border: 1px solid #DCE5DC;
+            border-radius: 11px;
+            outline: none;
+            background: #FBFCFA;
+            color: #293A32;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            line-height: 1.6;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea::placeholder {
+            color: #9AA59E;
         }
 
         textarea:focus {
-            outline: 2px solid #a9d8b9;
-            border-color: #39845c;
+            border-color: #86A995;
+            box-shadow: 0 0 0 3px rgba(85, 148, 119, 0.10);
         }
 
         .contador {
             display: block;
-            margin-top: 6px;
+            margin-top: 7px;
+            color: #89948E;
+            font-size: 11px;
             text-align: right;
-            color: #718679;
-            font-size: 12px;
         }
 
         .botao {
@@ -144,41 +192,51 @@
             margin-top: 22px;
             padding: 14px;
             border: none;
-            border-radius: 12px;
-            background: #39845c;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
+            border-radius: 11px;
+            background: #28664F;
+            color: #FFFFFF;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
         }
 
         .botao:hover {
-            background: #2d704d;
+            background: #1D503D;
+        }
+
+        .botao:active {
+            transform: scale(0.99);
         }
 
         .privacidade {
-            margin-top: 18px;
-            color: #718679;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .erro {
-            margin-bottom: 15px;
-            padding: 10px;
-            border-radius: 8px;
-            background: #fff0ed;
-            color: #9c4037;
-            font-size: 13px;
+            margin: 19px 0 0;
+            color: #89948E;
+            font-size: 11px;
+            line-height: 1.7;
         }
 
         @media (max-width: 500px) {
+            body {
+                padding: 14px;
+            }
+
             .cartao {
-                padding: 25px 20px;
+                padding: 27px 20px;
+                border-radius: 17px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .estrelas {
+                gap: 5px;
             }
 
             .estrelas label {
-                font-size: 36px;
+                font-size: 38px;
             }
         }
     </style>
@@ -218,7 +276,7 @@
                 value="{{ token }}"
             >
 
-            <p><strong>Como você avalia o atendimento?</strong></p>
+            <p>Como você avalia o atendimento?</p>
 
             <div class="estrelas">
 

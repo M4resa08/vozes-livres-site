@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -10,41 +10,130 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .login-container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 40px 20px 55px;
+        }
+
+        .login-painel {
+            padding: 40px;
+        }
+
+        .login-painel .icone-grande {
+            margin-bottom: 18px;
+        }
+
+        .login-painel > .destaque {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .login-painel h1 {
+            margin-bottom: 10px;
+        }
+
+        .login-painel .subtitulo {
+            max-width: 380px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .login-formulario {
+            text-align: left;
+            gap: 10px;
+        }
+
+        .login-formulario label {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .login-formulario input {
+            width: 100%;
+        }
+
+        .login-formulario button {
+            margin-top: 22px;
+        }
+
+        .texto-login {
+            margin-top: 26px;
+        }
+
+        .link-voltar {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 20px 14px 40px;
+            }
+
+            .login-painel {
+                padding: 30px 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
-            Vozes <span>Livres</span>
+            Vozes <span>Livres</span> ♡
         </a>
+
+        <span class="privacidade">
+            ♡ Rede de acolhimento
+        </span>
     </header>
 
-    <main class="pagina-secundaria">
 
-        <section class="painel">
+    <main class="pagina-secundaria login-container">
+
+        <section class="painel login-painel">
 
             <div class="icone-grande">♡</div>
+
+            <span class="destaque">
+                BOM TER VOCÊ DE VOLTA
+            </span>
 
             <h1>Bem-vindo de volta!</h1>
 
             <p class="subtitulo">
-                Entre na sua conta para continuar oferecendo acolhimento.
+                Entre na sua conta para continuar oferecendo
+                escuta e acolhimento a outros estudantes.
             </p>
 
+
+            <!-- MENSAGENS DO FLASK -->
+
             {% with mensagens = get_flashed_messages(with_categories=true) %}
+
                 {% for categoria, mensagem in mensagens %}
+
                     <div class="mensagem {{ categoria }}">
                         {{ mensagem }}
                     </div>
+
                 {% endfor %}
+
             {% endwith %}
 
-            <form method="POST" class="formulario">
+
+            <!-- FORMULÁRIO DE LOGIN -->
+
+            <form method="POST" class="formulario login-formulario">
 
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ obter_token() }}">
+
 
                 <label for="identificador">
                     Identificador de acesso
@@ -59,7 +148,10 @@
                     required
                 >
 
-                <label for="senha">Senha</label>
+
+                <label for="senha">
+                    Senha
+                </label>
 
                 <input
                     type="password"
@@ -70,11 +162,13 @@
                     required
                 >
 
+
                 <button type="submit" class="botao botao-formulario">
-                    Entrar na minha conta
+                    Entrar na minha conta →
                 </button>
 
             </form>
+
 
             <p class="texto-login">
                 Ainda não possui uma conta?
@@ -82,15 +176,16 @@
             </p>
 
             <a href="{{ url_for('inicio') }}" class="link-voltar">
-                Voltar para o início
+                ← Voltar para o início
             </a>
 
         </section>
 
     </main>
 
+
     <footer>
-        <p>Vozes Livres © 2026</p>
+        <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
     </footer>
 
 </body>

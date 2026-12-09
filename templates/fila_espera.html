@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -17,43 +17,141 @@
     {% endif %}
 
     <style>
-        .mensagem-acolhimento {
-            background: #effaf4;
-            border: 1px solid #ccebd8;
+        /* ESTRUTURA */
+
+        .espera-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 45px 20px 55px;
+        }
+
+        .espera-painel {
+            padding: 38px;
+            text-align: center;
+        }
+
+        .espera-painel > .icone-grande {
+            margin-bottom: 18px;
+        }
+
+        .espera-painel > .destaque {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .espera-painel > h1 {
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .espera-painel > .subtitulo {
+            max-width: 480px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        /* POSIÇÃO NA FILA */
+
+        .aviso-anonimo {
+            padding: 25px 20px;
+            margin: 25px 0 18px;
             border-radius: 16px;
-            padding: 20px;
+            background: #F1F6F0;
+        }
+
+        .aviso-anonimo h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .posicao {
+            display: block;
+            margin: 8px 0;
+            color: var(--verde);
+            font-size: 3.5rem;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+        }
+
+        .aviso-fila {
+            padding: 18px;
+            margin: 18px 0;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            background: #FFFFFF;
+        }
+
+        .aviso-fila h2 {
+            margin-top: 0;
+            font-size: 1.05rem;
+        }
+
+        .aviso-fila > strong {
+            display: inline-block;
+            margin: 5px 0 10px;
+            color: var(--verde);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .aviso-fila p {
+            margin-bottom: 0;
+        }
+
+        /* MENSAGEM DE ACOLHIMENTO */
+
+        .mensagem-acolhimento {
+            padding: 22px;
             margin: 25px 0;
+            border: 1px solid #D6E5DA;
+            border-radius: 16px;
+            background: #F1F6F0;
         }
 
         .mensagem-acolhimento h2 {
-            color: #276749;
             margin-top: 0;
+            color: var(--verde);
+            font-size: 1.1rem;
         }
 
         .mensagem-acolhimento p {
-            color: #41634f;
+            margin-bottom: 0;
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* EXERCÍCIO DE RESPIRAÇÃO */
+
+        .respiracao {
+            padding: 25px 20px;
+            margin: 25px 0;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            background: #FFFFFF;
+        }
+
+        .respiracao h2 {
+            margin-top: 0;
+            font-size: 1.15rem;
+        }
+
+        .respiracao > p {
+            color: var(--texto-suave);
             line-height: 1.6;
         }
 
-        .respiracao {
-            background: #f5f9f6;
-            border-radius: 16px;
-            padding: 20px;
-            margin: 20px 0;
-        }
-
         .circulo-respiracao {
-            width: 110px;
-            height: 110px;
-            margin: 20px auto;
+            width: 115px;
+            height: 115px;
+            margin: 28px auto;
             border-radius: 50%;
-            background: #b8e6ca;
+            background: #DCEDE1;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #245c3b;
-            font-size: 18px;
-            font-weight: bold;
+            color: var(--verde-escuro);
+            font-size: 1rem;
+            font-weight: 700;
             transition: transform 4s ease-in-out;
         }
 
@@ -66,13 +164,81 @@
         }
 
         .botao-respiracao {
-            border: none;
+            border: 1px solid var(--borda-verde);
+            background: var(--verde-suave);
+            color: var(--verde-escuro);
             cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .botao-respiracao:hover {
+            background: var(--verde-claro);
+        }
+
+        /* INFORMAÇÕES E BOTÕES */
+
+        .texto-pequeno {
+            margin: 20px 0;
+            line-height: 1.7;
+            color: var(--texto-suave);
+        }
+
+        .form-cancelar {
+            margin-top: 22px;
+        }
+
+        .form-cancelar .botao {
+            min-width: 220px;
+        }
+
+        /* ATENDIMENTO ACEITO */
+
+        .botao-entrar-chat {
+            display: inline-block;
+            margin: 10px 0;
+            min-width: 250px;
+        }
+
+        .mensagem-preparacao {
+            padding: 22px;
+            border-radius: 15px;
+            background: #F1F6F0;
+        }
+
+        .mensagem-preparacao h2 {
+            margin-top: 0;
+        }
+
+        /* SOLICITAÇÃO ENCERRADA */
+
+        .espera-painel > .botao {
+            display: inline-block;
             margin-top: 10px;
         }
 
-        .texto-pequeno {
-            line-height: 1.6;
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+            .espera-container {
+                padding: 25px 14px 40px;
+            }
+
+            .espera-painel {
+                padding: 27px 18px;
+            }
+
+            .espera-painel > h1 {
+                font-size: 1.7rem;
+            }
+
+            .posicao {
+                font-size: 3rem;
+            }
+
+            .mensagem-acolhimento,
+            .respiracao {
+                padding: 20px 15px;
+            }
         }
     </style>
 </head>
@@ -81,17 +247,27 @@
 
     <header>
         <a href="{{ url_for('inicio') }}" class="logo">
-            Vozes <span>Livres</span>
+            Vozes <span>Livres</span> ♡
         </a>
+
+        <span class="privacidade">
+            ♡ Espaço de acolhimento
+        </span>
     </header>
 
-    <main class="pagina-secundaria">
 
-        <section class="painel">
+    <main class="pagina-secundaria espera-container">
+
+        <section class="painel espera-painel">
 
             <div class="icone-grande">♡</div>
 
+
             {% if solicitacao.status == "aguardando" %}
+
+                <span class="destaque">
+                    ESTAMOS AQUI COM VOCÊ
+                </span>
 
                 <h1>Estamos procurando alguém para ouvir você.</h1>
 
@@ -99,6 +275,9 @@
                     Sua solicitação foi recebida.
                     Aguarde um momento, estamos procurando um ouvinte disponível.
                 </p>
+
+
+                <!-- POSIÇÃO NA FILA -->
 
                 <div class="aviso-anonimo">
 
@@ -114,6 +293,9 @@
 
                 </div>
 
+
+                <!-- IDENTIFICAÇÃO -->
+
                 <div class="aviso-fila">
 
                     <h2>Sua identificação</h2>
@@ -127,6 +309,9 @@
 
                 </div>
 
+
+                <!-- MENSAGEM DE ACOLHIMENTO -->
+
                 <div class="mensagem-acolhimento">
 
                     <h2>Uma mensagem para você ♡</h2>
@@ -137,6 +322,9 @@
                     </p>
 
                 </div>
+
+
+                <!-- EXERCÍCIO DE RESPIRAÇÃO -->
 
                 <div class="respiracao">
 
@@ -164,13 +352,18 @@
 
                 </div>
 
+
                 <p class="texto-pequeno">
                     Esta página atualiza automaticamente a cada 5 segundos.
                     Durante o exercício de respiração, a atualização fica pausada.
                 </p>
 
+
+                <!-- CANCELAR ESPERA -->
+
                 <form method="POST"
-                      action="{{ url_for('cancelar_fila') }}">
+                      action="{{ url_for('cancelar_fila') }}"
+                      class="form-cancelar">
 
                     <input type="hidden"
                            name="csrf_token"
@@ -182,9 +375,14 @@
 
                 </form>
 
+
             {% elif solicitacao.status == "atendido" %}
 
                 {% if solicitacao.conversa_id %}
+
+                    <span class="destaque">
+                        SEU MOMENTO CHEGOU
+                    </span>
 
                     <h1>Seu ouvinte está esperando por você!</h1>
 
@@ -204,8 +402,8 @@
                     </div>
 
                     <a href="{{ url_for('chat', conversa_id=solicitacao.conversa_id) }}"
-                       class="botao">
-                        Entrar no chat
+                       class="botao botao-entrar-chat">
+                        Entrar no chat →
                     </a>
 
                     <p class="texto-pequeno">
@@ -214,6 +412,10 @@
 
                 {% else %}
 
+                    <span class="destaque">
+                        QUASE LÁ
+                    </span>
+
                     <h1>Sua solicitação foi aceita!</h1>
 
                     <p class="subtitulo">
@@ -221,7 +423,7 @@
                         Aguarde só mais um instante.
                     </p>
 
-                    <div class="aviso-anonimo">
+                    <div class="mensagem-preparacao">
 
                         <h2>Estamos preparando seu atendimento.</h2>
 
@@ -233,7 +435,12 @@
 
                 {% endif %}
 
+
             {% else %}
+
+                <span class="destaque">
+                    ATENDIMENTO ENCERRADO
+                </span>
 
                 <h1>Sua solicitação foi encerrada.</h1>
 
@@ -242,7 +449,7 @@
                 </p>
 
                 <a href="{{ url_for('acolhido') }}" class="botao">
-                    Voltar ao acolhimento
+                    Voltar ao acolhimento →
                 </a>
 
             {% endif %}
@@ -251,11 +458,14 @@
 
     </main>
 
+
     <footer>
-        <p>Vozes Livres © 2026</p>
+        <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
     </footer>
 
+
     {% if solicitacao.status == "aguardando" %}
+
     <script>
 
         // MENSAGENS DE ACOLHIMENTO
@@ -350,7 +560,6 @@
 
             circulo.classList.remove("inspirar", "expirar");
 
-            // Pequeno intervalo para garantir a transição visual.
             void circulo.offsetWidth;
 
             circulo.classList.add(etapaAtual.classe);
@@ -413,6 +622,7 @@
         });
 
     </script>
+
     {% endif %}
 
 </body>

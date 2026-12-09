@@ -8,6 +8,8 @@
 
     <title>Administração | Vozes Livres</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
@@ -16,90 +18,160 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px 18px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            justify-content: center;
+            background: var(--creme);
+            color: var(--texto);
         }
 
         .cartao {
             width: 100%;
-            max-width: 420px;
-            padding: 35px;
-            background: white;
+            max-width: 410px;
+            padding: 38px 35px;
+            border: 1px solid var(--borda);
             border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            background: var(--branco);
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.06);
+        }
+
+        .identidade {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .icone {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: var(--verde-claro);
+            font-size: 25px;
         }
 
         h1 {
-            margin-bottom: 8px;
-            color: #285b42;
-            text-align: center;
+            margin: 0 0 8px;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
         }
 
         .subtitulo {
-            margin-bottom: 25px;
-            color: #718679;
-            text-align: center;
+            margin: 0;
+            color: var(--texto-suave);
             font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .identificacao {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: var(--verde-suave);
+            color: var(--verde);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .campo {
+            margin-bottom: 19px;
         }
 
         label {
             display: block;
-            margin: 15px 0 7px;
-            font-weight: bold;
-            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--texto);
+            font-size: 13px;
+            font-weight: 600;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #cbded1;
-            border-radius: 9px;
-            font-size: 15px;
+            min-height: 47px;
+            padding: 12px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--texto);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input:focus {
-            outline: 2px solid #a6d5b8;
+            border-color: var(--verde-medio);
+            box-shadow: 0 0 0 3px rgba(85, 148, 119, 0.12);
+        }
+
+        input::placeholder {
+            color: #9AA59E;
         }
 
         button {
             width: 100%;
-            margin-top: 25px;
-            padding: 14px;
+            min-height: 47px;
+            margin-top: 7px;
+            padding: 13px 16px;
             border: none;
             border-radius: 10px;
-            background: #39845c;
+            background: var(--verde);
             color: white;
-            font-size: 15px;
-            font-weight: bold;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
         }
 
         button:hover {
-            background: #2d704d;
+            background: var(--verde-escuro);
         }
 
         .mensagem {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 8px;
-            background: #fff1e8;
-            color: #9b4b32;
+            margin-top: 16px;
+            padding: 12px 14px;
+            border: 1px solid #F0D5D0;
+            border-radius: 10px;
+            background: #FFF2EF;
+            color: #A33B32;
             font-size: 13px;
+            line-height: 1.5;
             text-align: center;
         }
 
         .voltar {
             display: block;
-            margin-top: 20px;
-            color: #39845c;
+            margin-top: 25px;
+            padding-top: 19px;
+            border-top: 1px solid var(--borda);
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
             text-align: center;
             text-decoration: none;
-            font-size: 14px;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .cartao {
+                padding: 30px 23px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
@@ -108,11 +180,21 @@
 
     <main class="cartao">
 
-        <h1>🌿 Vozes Livres</h1>
+        <header class="identidade">
 
-        <p class="subtitulo">
-            Área administrativa
-        </p>
+            <div class="icone">🌿</div>
+
+            <h1>Vozes Livres</h1>
+
+            <p class="subtitulo">
+                Acesso à área administrativa
+            </p>
+
+            <span class="identificacao">
+                Acesso restrito
+            </span>
+
+        </header>
 
         <form method="POST" action="{{ url_for('admin_login') }}">
 
@@ -122,27 +204,35 @@
                 value="{{ token }}"
             >
 
-            <label for="usuario">Usuário</label>
+            <div class="campo">
 
-            <input
-                type="text"
-                id="usuario"
-                name="usuario"
-                placeholder="Digite seu usuário"
-                autocomplete="username"
-                required
-            >
+                <label for="usuario">Usuário</label>
 
-            <label for="senha">Senha</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Digite seu usuário"
+                    autocomplete="username"
+                    required
+                >
 
-            <input
-                type="password"
-                id="senha"
-                name="senha"
-                placeholder="Digite sua senha"
-                autocomplete="current-password"
-                required
-            >
+            </div>
+
+            <div class="campo">
+
+                <label for="senha">Senha</label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
 
             <button type="submit">
                 Entrar na administração
@@ -161,7 +251,7 @@
         {% endwith %}
 
         <a href="{{ url_for('inicio') }}" class="voltar">
-            Voltar ao início
+            ← Voltar ao início
         </a>
 
     </main>

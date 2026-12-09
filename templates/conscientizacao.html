@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espaço de Conscientização | Vozes Livres</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --verde: #28664F;
+            --verde-escuro: #1D503D;
+            --verde-medio: #559477;
+            --verde-claro: #E8F3ED;
+            --verde-suave: #F1F6F0;
+            --creme: #FBFAF6;
+            --branco: #FFFFFF;
+            --texto: #293A32;
+            --texto-suave: #74817B;
+            --borda: #E7EAE4;
+            --borda-verde: #D6E5DA;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--creme);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda);
+            padding: 17px 7%;
+        }
+
+        .cabecalho {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .marca {
+            color: var(--verde);
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .voltar {
+            color: var(--verde);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 10px 17px;
+            border: 1px solid var(--borda-verde);
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .voltar:hover {
+            background: var(--verde-claro);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .apresentacao {
+            background: linear-gradient(120deg, #E8F3ED, #F4F7F0);
+            border: 1px solid var(--borda-verde);
+            border-radius: 22px;
+            padding: 42px;
+            margin-bottom: 38px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            color: var(--verde);
+            background: var(--branco);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .apresentacao h1 {
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.2;
+            color: var(--verde-escuro);
+            max-width: 650px;
+            margin-bottom: 15px;
+        }
+
+        .apresentacao p {
+            color: #56685E;
+            line-height: 1.8;
+            max-width: 700px;
+            font-size: 15px;
+        }
+
+        .titulo-secao {
+            margin-bottom: 20px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 23px;
+            color: var(--verde-escuro);
+            margin-bottom: 7px;
+        }
+
+        .titulo-secao p {
+            color: var(--texto-suave);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .temas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .tema {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 17px;
+            padding: 24px;
+            transition: .2s;
+        }
+
+        .tema:hover {
+            border-color: var(--borda-verde);
+            transform: translateY(-2px);
+        }
+
+        .icone {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--verde-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .tema h3 {
+            font-size: 17px;
+            color: var(--verde-escuro);
+            margin-bottom: 10px;
+        }
+
+        .tema p {
+            color: var(--texto-suave);
+            font-size: 14px;
+            line-height: 1.75;
+            margin-bottom: 15px;
+        }
+
+        details {
+            border-top: 1px solid var(--borda);
+            padding-top: 13px;
+        }
+
+        summary {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            float: right;
+            font-size: 18px;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        .conteudo {
+            padding-top: 13px;
+            color: var(--texto-suave);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .conteudo ul {
+            padding-left: 19px;
+            margin-top: 8px;
+        }
+
+        .conteudo li {
+            margin-bottom: 6px;
+        }
+
+        .apoio {
+            margin-top: 38px;
+            background: var(--verde-escuro);
+            color: white;
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .apoio h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .apoio > p {
+            color: #E0EDE5;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .recursos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .recurso {
+            background: rgba(255, 255, 255, .10);
+            border: 1px solid rgba(255, 255, 255, .17);
+            padding: 17px;
+            border-radius: 13px;
+        }
+
+        .recurso strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .recurso span {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #E0EDE5;
+        }
+
+        .recurso a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .aviso {
+            margin-top: 17px;
+            color: #E0EDE5;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .mensagem-final {
+            text-align: center;
+            padding: 35px 15px 10px;
+        }
+
+        .mensagem-final h2 {
+            color: var(--verde-escuro);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .mensagem-final p {
+            color: var(--texto-suave);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--texto-suave);
+            font-size: 12px;
+            border-top: 1px solid var(--borda);
+            margin-top: 35px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            main {
+                margin: 25px auto;
+                padding: 0 16px;
+            }
+
+            .apresentacao {
+                padding: 27px 22px;
+            }
+
+            .temas {
+                grid-template-columns: 1fr;
+            }
+
+            .recursos {
+                grid-template-columns: 1fr;
+            }
+
+            .apoio {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="cabecalho">
+            <a href="{{ url_for('inicio') }}" class="marca">
+                🌿 Vozes Livres
+            </a>
+
+            <a href="{{ url_for('inicio') }}" class="voltar">
+                ← Voltar
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="apresentacao">
+            <span class="etiqueta">INFORMAÇÃO TAMBÉM É ACOLHIMENTO</span>
+
+            <h1>Conhecer, compreender e cuidar também faz parte da nossa jornada.</h1>
+
+            <p>
+                Este espaço foi criado para compartilhar informações sobre
+                saúde emocional, relações sociais e bem-estar. Explore os temas,
+                conheça algumas orientações e lembre-se: você não precisa
+                enfrentar tudo sozinho.
+            </p>
+        </section>
+
+        <section>
+            <div class="titulo-secao">
+                <h2>Explore os temas</h2>
+                <p>
+                    Escolha um assunto para aprender mais. Você pode abrir
+                    cada cartão para encontrar informações e orientações.
+                </p>
+            </div>
+
+            <div class="temas">
+
+                <article class="tema">
+                    <div class="icone">💚</div>
+                    <h3>Saúde emocional</h3>
+                    <p>
+                        A saúde emocional envolve reconhecer sentimentos,
+                        compreender necessidades e desenvolver maneiras
+                        saudáveis de lidar com as experiências da vida.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            Cuidar da saúde emocional não significa estar
+                            feliz o tempo inteiro. Significa reconhecer
+                            o que sentimos e buscar apoio quando necessário.
+
+                            <ul>
+                                <li>Respeite seus próprios limites.</li>
+                                <li>Converse com pessoas de confiança.</li>
+                                <li>Reserve momentos para descansar.</li>
+                                <li>Não tenha vergonha de pedir ajuda.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="tema">
+                    <div class="icone">🌱</div>
+                    <h3>Ansiedade e estresse</h3>
+                    <p>
+                        Preocupações, cobranças e situações difíceis podem
+                        provocar tensão. Conhecer esses sentimentos ajuda
+                        a identificar quando precisamos desacelerar.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            Ansiedade e estresse podem se manifestar de
+                            diferentes maneiras, como inquietação,
+                            preocupação excessiva, dificuldade de concentração
+                            e tensão.
+
+                            <ul>
+                                <li>Faça pequenas pausas durante o dia.</li>
+                                <li>Experimente respirar lentamente.</li>
+                                <li>Organize suas tarefas por prioridade.</li>
+                                <li>Converse com alguém de confiança.</li>
+                            </ul>
+
+                            Se o sofrimento persistir ou prejudicar sua rotina,
+                            procure apoio profissional.
+                        </div>
+                    </details>
+                </article>
+
+                <article class="tema">
+                    <div class="icone">🤝</div>
+                    <h3>Bullying e cyberbullying</h3>
+                    <p>
+                        Agressões, humilhações e intimidações podem acontecer
+                        presencialmente ou no ambiente digital. Nenhuma pessoa
+                        merece ser tratada dessa maneira.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            O bullying envolve comportamentos agressivos e
+                            repetitivos. O cyberbullying acontece por meio
+                            de redes sociais, aplicativos e outros ambientes
+                            digitais.
+
+                            <ul>
+                                <li>Não compartilhe conteúdos humilhantes.</li>
+                                <li>Guarde registros de situações de violência digital.</li>
+                                <li>Procure um adulto ou pessoa de confiança.</li>
+                                <li>Comunique a escola quando necessário.</li>
+                                <li>Não responsabilize a vítima pela agressão.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="tema">
+                    <div class="icone">✨</div>
+                    <h3>Autoestima e autoconhecimento</h3>
+                    <p>
+                        Conhecer suas qualidades, reconhecer suas dificuldades
+                        e respeitar sua individualidade são passos importantes
+                        para construir uma relação mais saudável consigo.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            A autoestima está relacionada à maneira como
+                            percebemos e valorizamos a nós mesmos.
+
+                            <ul>
+                                <li>Evite comparar sua vida com a de outras pessoas.</li>
+                                <li>Reconheça suas conquistas, mesmo as pequenas.</li>
+                                <li>Respeite seu próprio ritmo.</li>
+                                <li>Entenda que cometer erros faz parte do aprendizado.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="tema">
+                    <div class="icone">🫂</div>
+                    <h3>Solidão e relações sociais</h3>
+                    <p>
+                        Sentir-se sozinho pode acontecer mesmo quando estamos
+                        cercados de pessoas. Construir vínculos de confiança
+                        e compartilhar sentimentos pode ajudar.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            A solidão é uma experiência individual e não
+                            significa que exista algo errado com você.
+
+                            <ul>
+                                <li>Procure conversar com alguém em quem confia.</li>
+                                <li>Participe de atividades que despertem seu interesse.</li>
+                                <li>Permita-se conhecer novas pessoas.</li>
+                                <li>Não ignore seus sentimentos.</li>
+                                <li>Busque apoio quando a solidão causar sofrimento.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="tema">
+                    <div class="icone">💬</div>
+                    <h3>A importância de pedir ajuda</h3>
+                    <p>
+                        Pedir ajuda não é sinal de fraqueza. Compartilhar
+                        dificuldades com alguém preparado para ouvir pode
+                        ser um passo importante para encontrar apoio.
+                    </p>
+
+                    <details>
+                        <summary>Saiba mais</summary>
+                        <div class="conteudo">
+                            Você pode começar procurando alguém de confiança,
+                            um profissional de saúde ou um serviço de apoio.
+
+                            <ul>
+                                <li>Fale sobre o que está acontecendo.</li>
+                                <li>Explique como você tem se sentido.</li>
+                                <li>Não espere chegar ao limite para procurar ajuda.</li>
+                                <li>Se não conseguir falar, tente escrever o que sente.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="apoio">
+            <h2>Você não precisa enfrentar tudo sozinho.</h2>
+
+            <p>
+                Se você ou alguém próximo estiver passando por um momento
+                difícil, existem serviços que oferecem orientação e apoio.
+            </p>
+
+            <div class="recursos">
+
+                <div class="recurso">
+                    <strong>188 — CVV</strong>
+                    <span>
+                        Apoio emocional gratuito, sigiloso e disponível
+                        24 horas por dia.
+                        <br>
+                        <a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer">
+                            Acessar o site
+                        </a>
+                    </span>
+                </div>
+
+                <div class="recurso">
+                    <strong>192 — SAMU</strong>
+                    <span>
+                        Serviço de atendimento móvel de urgência para
+                        situações de emergência médica.
+                    </span>
+                </div>
+
+                <div class="recurso">
+                    <strong>UBS e CAPS</strong>
+                    <span>
+                        Serviços do SUS que podem oferecer atendimento
+                        e acompanhamento em saúde.
+                    </span>
+                </div>
+
+            </div>
+
+            <p class="aviso">
+                Em situações de perigo imediato, procure um serviço de
+                emergência ou peça a alguém de confiança para permanecer
+                com você enquanto busca ajuda. O Vozes Livres é um espaço
+                de apoio entre pessoas e não substitui atendimento
+                profissional ou serviços de emergência.
+            </p>
+        </section>
+
+        <section class="mensagem-final">
+            <h2>Informar também é uma forma de cuidar. 🌿</h2>
+
+            <p>
+                Respeite seus sentimentos, acolha as pessoas ao seu redor
+                e lembre-se de que pedir ajuda é um ato de coragem.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        Vozes Livres · Um espaço de escuta, informação e acolhimento.
+    </footer>
+
+</body>
+</html>

@@ -8,6 +8,8 @@
 
     <title>Denunciar ouvinte | Vozes Livres</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
@@ -16,59 +18,74 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 20px;
+            padding: 40px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            background: var(--creme);
+            color: var(--texto);
         }
 
         .cartao {
             width: 100%;
-            max-width: 520px;
-            padding: 35px;
-            background: white;
+            max-width: 540px;
+            padding: 38px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
             border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            box-shadow: 0 8px 30px rgba(35, 75, 55, 0.06);
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 26px;
         }
 
         .icone {
-            font-size: 38px;
-            margin-bottom: 12px;
-            text-align: center;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: var(--verde-claro);
+            font-size: 25px;
         }
 
         h1 {
-            margin-top: 0;
-            color: #285b42;
+            margin: 0 0 10px;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
             font-size: 25px;
-            text-align: center;
+            font-weight: 800;
         }
 
         p {
-            color: #647d6d;
-            line-height: 1.6;
+            color: var(--texto-suave);
             font-size: 14px;
+            line-height: 1.7;
         }
 
         .introducao {
-            text-align: center;
+            max-width: 410px;
+            margin: 0 auto;
         }
 
         .orientacao {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 12px;
-            background: #eff9f2;
-            border: 1px solid #d4eadb;
+            margin: 25px 0;
+            padding: 17px 18px;
+            border: 1px solid var(--borda-verde);
+            border-radius: 13px;
+            background: var(--verde-suave);
         }
 
         .orientacao h2 {
-            margin: 0 0 8px;
-            color: #34704e;
-            font-size: 15px;
+            margin: 0 0 7px;
+            color: var(--verde);
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
         }
 
         .orientacao p {
@@ -76,57 +93,77 @@
             font-size: 13px;
         }
 
+        .erro {
+            margin: 12px 0;
+            padding: 12px 14px;
+            border: 1px solid #F0D5D0;
+            border-radius: 10px;
+            background: #FFF4F1;
+            color: #A33B32;
+            font-size: 13px;
+        }
+
         label {
             display: block;
-            margin: 22px 0 8px;
-            font-weight: bold;
+            margin: 21px 0 8px;
+            color: var(--texto);
             font-size: 14px;
+            font-weight: 600;
         }
 
         select,
         textarea {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #cbded1;
+            padding: 13px 14px;
+            border: 1px solid var(--borda);
             border-radius: 10px;
-            font-family: Arial, sans-serif;
+            background: #fff;
+            color: var(--texto);
+            font-family: 'DM Sans', sans-serif;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         select:focus,
         textarea:focus {
-            border-color: #39845c;
-            box-shadow: 0 0 0 2px #d9f0e2;
+            border-color: var(--verde-medio);
+            box-shadow: 0 0 0 3px rgba(85, 148, 119, 0.12);
         }
 
         textarea {
-            min-height: 120px;
+            min-height: 125px;
             resize: vertical;
+        }
+
+        textarea::placeholder {
+            color: #9AA59E;
         }
 
         .observacao {
             margin-top: 8px;
+            color: var(--texto-suave);
             font-size: 12px;
-            color: #718679;
+            line-height: 1.6;
         }
 
         .contador {
             display: block;
-            margin-top: 6px;
-            text-align: right;
+            margin-top: 7px;
+            color: var(--texto-suave);
             font-size: 12px;
-            color: #718679;
+            text-align: right;
         }
 
         .aviso {
-            margin-top: 20px;
-            padding: 13px;
-            border-radius: 10px;
-            background: #fff8df;
-            color: #765b1b;
+            margin-top: 22px;
+            padding: 14px 16px;
+            border: 1px solid #EEE5C8;
+            border-radius: 11px;
+            background: #FFFBEE;
+            color: #78652F;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .botoes {
@@ -139,47 +176,50 @@
         button,
         .voltar {
             width: 100%;
-            padding: 14px;
+            min-height: 46px;
+            padding: 13px 16px;
             border: none;
             border-radius: 10px;
-            font-weight: bold;
+            font-family: 'DM Sans', sans-serif;
             font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
             text-align: center;
             text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
         }
 
         .botao-enviar {
-            background: #39845c;
+            background: var(--verde);
             color: white;
         }
 
         .botao-enviar:hover {
-            background: #2d704d;
+            background: var(--verde-escuro);
+            transform: translateY(-1px);
         }
 
         .voltar {
-            background: #edf4ef;
-            color: #426b55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--verde-suave);
+            color: var(--verde);
         }
 
-        .erro {
-            margin-top: 12px;
-            padding: 10px;
-            border-radius: 8px;
-            background: #fff0ed;
-            color: #a33b32;
-            font-size: 13px;
+        .voltar:hover {
+            background: var(--verde-claro);
         }
 
         .privacidade {
-            margin-top: 18px;
-            text-align: center;
+            margin: 20px 0 0;
+            color: var(--texto-suave);
             font-size: 12px;
-            color: #718679;
+            line-height: 1.6;
+            text-align: center;
         }
 
-        /* Janela personalizada de confirmação */
+        /* Modal de confirmação */
 
         .modal {
             position: fixed;
@@ -189,7 +229,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background: rgba(20, 45, 32, 0.55);
+            background: rgba(24, 53, 40, 0.55);
         }
 
         .modal[hidden] {
@@ -198,27 +238,36 @@
 
         .modal-conteudo {
             width: 100%;
-            max-width: 420px;
-            padding: 28px;
+            max-width: 410px;
+            padding: 30px;
+            border: 1px solid var(--borda);
             border-radius: 18px;
             background: white;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
             text-align: center;
         }
 
         .modal-icone {
-            font-size: 36px;
-            margin-bottom: 12px;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: var(--verde-claro);
+            font-size: 24px;
         }
 
         .modal-conteudo h2 {
-            margin: 0 0 12px;
-            color: #285b42;
-            font-size: 21px;
+            margin: 0 0 10px;
+            color: var(--verde-escuro);
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
         }
 
         .modal-conteudo p {
-            margin-bottom: 22px;
+            margin: 0 0 22px;
         }
 
         .modal-botoes {
@@ -227,17 +276,21 @@
         }
 
         .botao-cancelar {
-            background: #edf4ef;
-            color: #426b55;
+            background: var(--verde-suave);
+            color: var(--verde);
+        }
+
+        .botao-cancelar:hover {
+            background: var(--verde-claro);
         }
 
         .botao-confirmar {
-            background: #39845c;
+            background: var(--verde);
             color: white;
         }
 
         .botao-confirmar:hover {
-            background: #2d704d;
+            background: var(--verde-escuro);
         }
 
         button:disabled {
@@ -245,13 +298,21 @@
             cursor: not-allowed;
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 550px) {
+            body {
+                padding: 20px 14px;
+            }
+
             .cartao {
-                padding: 25px 20px;
+                padding: 27px 21px;
+            }
+
+            h1 {
+                font-size: 22px;
             }
 
             .modal-conteudo {
-                padding: 23px;
+                padding: 25px 20px;
             }
 
             .modal-botoes {
@@ -265,15 +326,19 @@
 
     <main class="cartao">
 
-        <div class="icone">⚠️</div>
+        <header class="cabecalho">
 
-        <h1>Denunciar ouvinte</h1>
+            <div class="icone">⚠️</div>
 
-        <p class="introducao">
-            Sua segurança é importante para nós.
-            Conte o que aconteceu para que a equipe do
-            Vozes Livres possa analisar a situação.
-        </p>
+            <h1>Denunciar ouvinte</h1>
+
+            <p class="introducao">
+                Sua segurança é importante para nós.
+                Conte o que aconteceu para que a equipe do
+                Vozes Livres possa analisar a situação.
+            </p>
+
+        </header>
 
         <div class="orientacao">
 
@@ -379,8 +444,6 @@
         </p>
 
     </main>
-
-    <!-- MODAL DE CONFIRMAÇÃO -->
 
     <div
         class="modal"

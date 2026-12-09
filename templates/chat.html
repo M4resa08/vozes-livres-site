@@ -8,173 +8,273 @@
 
     <title>Conversa | Vozes Livres</title>
 
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
         * {
             box-sizing: border-box;
         }
 
+        html,
         body {
+            width: 100%;
+            height: 100%;
             margin: 0;
+        }
+
+        body {
             min-height: 100vh;
-            padding: 20px;
-            background: #eff8f3;
-            font-family: Arial, sans-serif;
-            color: #254b3b;
+            min-height: 100dvh;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FBFAF6;
+            color: #293A32;
+            font-family: 'DM Sans', sans-serif;
+            overflow: hidden;
         }
 
         .pagina-chat {
             width: 100%;
             max-width: 850px;
-            height: 88vh;
-            min-height: 500px;
-            margin: 0 auto;
+            height: calc(100vh - 16px);
+            height: calc(100dvh - 16px);
+            min-height: 0;
             display: flex;
             flex-direction: column;
-            background: white;
-            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.10);
+            border: 1px solid #E7EAE4;
+            border-radius: 18px;
+            background: #FFFFFF;
+            box-shadow: 0 8px 30px rgba(40, 90, 65, 0.07);
         }
 
+        /* CABEÇALHO */
+
         .cabecalho {
-            padding: 22px;
-            background: #d9f0e2;
-            border-bottom: 1px solid #c6e4d2;
+            flex-shrink: 0;
+            padding: 8px 20px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E7EAE4;
         }
 
         .cabecalho h1 {
-            margin: 0 0 7px;
-            font-size: 23px;
+            margin: 0 0 2px;
+            color: #28664F;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
         }
 
-        .cabecalho p {
+        .cabecalho > p {
             margin: 0;
-            color: #557563;
-            font-size: 14px;
+            color: #74817B;
+            font-size: 11px;
         }
 
         .identificacao {
-            margin-top: 12px;
-            font-size: 13px;
-            color: #426b55;
+            margin-top: 5px;
+            padding: 5px 9px;
+            border-radius: 7px;
+            background: #F1F6F0;
+            color: #426B55;
+            font-size: 10px;
+            line-height: 1.3;
         }
+
+        /* AVISO */
 
         .aviso {
-            margin: 15px 20px 0;
-            padding: 12px;
-            border-radius: 10px;
-            background: #fff8df;
-            color: #765b1b;
-            font-size: 13px;
-            line-height: 1.5;
+            flex-shrink: 0;
+            margin: 6px 14px 0;
+            padding: 6px 10px;
+            border: 1px solid #E5EBDD;
+            border-radius: 8px;
+            background: #F7F9F2;
+            color: #65745F;
+            font-size: 10px;
+            line-height: 1.4;
         }
 
+        /* ORIENTAÇÕES */
+
         .orientacoes {
-            margin: 12px 20px 0;
-            border: 1px solid #cce6d5;
-            border-radius: 10px;
-            background: #f2faf5;
+            flex-shrink: 0;
+            margin: 5px 14px 0;
             overflow: hidden;
+            border: 1px solid #DCE9DE;
+            border-radius: 8px;
+            background: #F7FAF7;
         }
 
         .orientacoes summary {
-            padding: 12px 14px;
-            color: #34704e;
-            font-size: 13px;
-            font-weight: bold;
+            padding: 7px 11px;
+            color: #28664F;
+            font-size: 10px;
+            font-weight: 700;
             cursor: pointer;
         }
 
         .conteudo-orientacoes {
-            padding: 0 14px 14px;
-            color: #526b5b;
-            font-size: 13px;
-            line-height: 1.6;
+            padding: 0 13px 8px;
+            color: #65736B;
+            font-size: 10px;
+            line-height: 1.5;
         }
 
         .conteudo-orientacoes p {
-            margin: 7px 0;
+            margin: 5px 0;
         }
 
         .conteudo-orientacoes ul {
-            padding-left: 20px;
-            margin: 8px 0;
+            padding-left: 18px;
+            margin: 5px 0;
         }
 
         .conteudo-orientacoes li {
-            margin-bottom: 5px;
+            margin-bottom: 3px;
         }
 
-        .mensagens {
-            flex: 1;
-            padding: 20px;
+        /* HISTÓRICO DA CONVERSA */
+
+        .pagina-chat > section.mensagens {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            padding: 18px 20px;
+            overflow-x: hidden;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 12px;
+            background: #FFFFFF;
+            scroll-behavior: smooth;
+            overscroll-behavior: contain;
         }
 
         .mensagem {
             max-width: 78%;
             padding: 12px 15px;
             border-radius: 15px;
-            line-height: 1.5;
+            line-height: 1.6;
+            font-size: 14px;
             overflow-wrap: anywhere;
+            flex-shrink: 0;
         }
 
         .mensagem.estudante {
             align-self: flex-end;
-            background: #d9f0e2;
+            border: 1px solid #DCEADF;
             border-bottom-right-radius: 4px;
+            background: #E8F3ED;
+            color: #293A32;
         }
 
         .mensagem.ouvinte {
             align-self: flex-start;
-            background: #f0f2ef;
+            border: 1px solid #E7EAE4;
             border-bottom-left-radius: 4px;
+            background: #F7F8F5;
+            color: #293A32;
         }
 
         .remetente {
             display: block;
             margin-bottom: 5px;
+            color: #559477;
             font-size: 11px;
-            font-weight: bold;
-            color: #557563;
+            font-weight: 700;
         }
 
         .horario {
             display: block;
             margin-top: 7px;
+            color: #89948E;
             text-align: right;
             font-size: 10px;
-            color: #6d8476;
         }
 
+        .mensagem-sistema {
+            align-self: center;
+            padding: 10px;
+            color: #89948E;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* ALERTA */
+
+        .alerta-risco {
+            flex-shrink: 0;
+            margin: 5px 14px;
+            padding: 8px 10px;
+            border: 1px solid #F0DED4;
+            border-radius: 9px;
+            background: #FFF6F0;
+            color: #7C3E20;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .alerta-risco a {
+            color: #7C3E20;
+            font-weight: 700;
+        }
+
+        .bloqueado {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* ENVIO DE MENSAGENS */
+
         .formulario-mensagem {
+            flex-shrink: 0;
             display: flex;
+            align-items: flex-end;
             gap: 10px;
-            padding: 15px 20px;
-            border-top: 1px solid #e5eee8;
+            padding: 8px 14px;
+            border-top: 1px solid #E7EAE4;
+            background: #FFFFFF;
         }
 
         .formulario-mensagem textarea {
             flex: 1;
-            min-height: 48px;
-            max-height: 120px;
+            min-width: 0;
+            min-height: 44px;
+            max-height: 100px;
             resize: vertical;
-            padding: 13px;
-            border: 1px solid #cbded1;
-            border-radius: 12px;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
+            padding: 11px 13px;
+            border: 1px solid #DCE5DC;
+            border-radius: 11px;
+            outline: none;
+            background: #FBFCFA;
+            color: #293A32;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .formulario-mensagem textarea:focus {
+            border-color: #86A995;
+            box-shadow: 0 0 0 3px rgba(85, 148, 119, 0.10);
+        }
+
+        .formulario-mensagem textarea::placeholder {
+            color: #9AA59E;
         }
 
         button {
             border: none;
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 12px 18px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
-            font-weight: bold;
+            transition: background 0.2s, opacity 0.2s;
         }
 
         button:disabled {
@@ -183,83 +283,73 @@
         }
 
         .botao-enviar {
-            background: #39845c;
-            color: white;
+            background: #28664F;
+            color: #FFFFFF;
         }
 
         .botao-enviar:hover {
-            background: #2d704d;
+            background: #1D503D;
         }
 
+        /* RODAPÉ */
+
         .rodape {
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            padding: 12px 20px;
-            border-top: 1px solid #e5eee8;
+            padding: 7px 14px;
+            border-top: 1px solid #E7EAE4;
+            background: #FBFCFA;
         }
 
         .rodape small {
-            color: #718679;
+            max-width: 230px;
+            color: #89948E;
+            font-size: 9px;
             line-height: 1.4;
         }
 
         .botoes-rodape {
             display: flex;
             align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
             justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .botoes-rodape form {
+            margin: 0;
         }
 
         .botao-encerrar {
-            background: #f8e4e1;
-            color: #9c4037;
+            background: #F8EAE7;
+            color: #9C5148;
+        }
+
+        .botao-encerrar:hover {
+            background: #F2DEDA;
         }
 
         .botao-denunciar {
-            background: #fff1e8;
-            color: #9b4b32;
-            text-decoration: none;
             display: inline-block;
-            padding: 12px 15px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: bold;
+            padding: 9px 11px;
+            border: 1px solid #F0DED4;
+            border-radius: 10px;
+            background: #FFF8F3;
+            color: #9B6048;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+            transition: background 0.2s;
         }
 
         .botao-denunciar:hover {
-            background: #f9dfd2;
+            background: #F9EDE5;
         }
 
-        .mensagem-sistema {
-            align-self: center;
-            padding: 10px;
-            color: #718679;
-            font-size: 13px;
-            text-align: center;
-        }
-
-        .alerta-risco {
-            margin: 10px 20px;
-            padding: 14px;
-            border-radius: 10px;
-            background: #fff1e8;
-            color: #7c3e20;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .alerta-risco a {
-            color: #7c3e20;
-            font-weight: bold;
-        }
-
-        .bloqueado {
-            opacity: 0.6;
-            pointer-events: none;
-        }
+        /* TELAS MENORES */
 
         @media (max-width: 600px) {
             body {
@@ -267,9 +357,31 @@
             }
 
             .pagina-chat {
+                width: 100%;
                 height: 100vh;
-                min-height: 100vh;
+                height: 100dvh;
+                min-height: 0;
+                border: none;
                 border-radius: 0;
+            }
+
+            .cabecalho {
+                padding: 9px 13px;
+            }
+
+            .cabecalho h1 {
+                font-size: 19px;
+            }
+
+            .aviso,
+            .orientacoes {
+                margin-right: 9px;
+                margin-left: 9px;
+            }
+
+            .pagina-chat > section.mensagens {
+                min-height: 0;
+                padding: 13px 11px;
             }
 
             .mensagem {
@@ -277,22 +389,77 @@
             }
 
             .formulario-mensagem {
-                padding: 12px;
+                padding: 8px 10px;
             }
 
             .formulario-mensagem textarea {
-                min-width: 0;
+                padding: 11px;
+            }
+
+            .formulario-mensagem button {
+                padding: 11px 13px;
             }
 
             .rodape {
-                padding: 12px;
                 align-items: flex-start;
                 flex-direction: column;
+                padding: 8px 10px;
+            }
+
+            .rodape small {
+                max-width: 100%;
             }
 
             .botoes-rodape {
                 width: 100%;
-                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 370px) {
+            .botoes-rodape {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .botoes-rodape form,
+            .botoes-rodape button,
+            .botao-denunciar {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* JANELAS COM POUCA ALTURA */
+
+        @media (max-height: 600px) and (min-width: 601px) {
+            .cabecalho {
+                padding: 5px 18px;
+            }
+
+            .identificacao {
+                margin-top: 3px;
+                padding: 4px 8px;
+            }
+
+            .aviso {
+                margin-top: 4px;
+                padding: 5px 9px;
+            }
+
+            .orientacoes {
+                margin-top: 4px;
+            }
+
+            .orientacoes summary {
+                padding: 5px 9px;
+            }
+
+            .formulario-mensagem {
+                padding: 6px 12px;
+            }
+
+            .rodape {
+                padding: 5px 12px;
             }
         }
     </style>
