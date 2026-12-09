@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -84,6 +83,46 @@
             color: #426B55;
             font-size: 10px;
             line-height: 1.3;
+        }
+
+
+        .identificacoes-participantes {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .identificacao-participante {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 6px 9px;
+            border: 1px solid #DCE9DF;
+            border-radius: 10px;
+            background: #F7FAF7;
+        }
+
+        .foto-identificacao {
+            display: block;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            object-fit: contain;
+            border-radius: 9px;
+            background: #FFFFFF;
+        }
+
+        .texto-identificacao {
+            color: #65736B;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .texto-identificacao strong {
+            color: #28664F;
         }
 
         /* AVISO */
@@ -532,12 +571,6 @@
                 grid-template-columns: 180px minmax(0, 1fr);
             }
 
-            .identificacao-participante {
-                grid-column: 1 / -1;
-                grid-row: 2;
-                justify-content: flex-start;
-                border-top: 1px solid #dce9df;
-            }
 
             .acoes-cabecalho {
                 grid-column: 2;
@@ -590,10 +623,14 @@
                 font-size: 11px;
             }
 
-            .identificacao-participante {
+            .identificacoes-participantes {
                 grid-column: 1 / -1;
                 grid-row: 2;
-                padding: 8px 0;
+                align-items: stretch;
+            }
+
+            .identificacao-participante {
+                flex: 1 1 210px;
             }
 
             .foto-identificacao {
@@ -769,32 +806,46 @@
                 <p>Um espaço de escuta e acolhimento.</p>
             </div>
 
-            <!-- IDENTIFICAÇÃO DA OUTRA PESSOA -->
+            <!-- PERSONAGENS DOS DOIS PARTICIPANTES -->
 
-            <div class="identificacao-participante">
+            <div class="identificacoes-participantes">
 
-                {% if personagem_outro and personagem_outro.imagem %}
-                    <img
-                        src="{{ url_for('static', filename=personagem_outro.imagem) }}"
-                        alt="Personagem da outra pessoa"
-                        class="foto-identificacao"
-                    >
-                {% endif %}
-
-                <div class="texto-identificacao">
-
-                    {% if papel == "estudante" %}
-
-                        Você será acolhido por uma pessoa identificada por
-                        <strong>{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}</strong>.
-
+                <div class="identificacao-participante">
+                    {% if personagem_proprio and personagem_proprio.imagem %}
+                        <img
+                            src="{{ url_for('static', filename=personagem_proprio.imagem) }}"
+                            alt="Seu personagem"
+                            class="foto-identificacao"
+                            onerror="this.style.display='none';"
+                        >
                     {% else %}
-
-                        Você deve acolher uma pessoa identificada por
-                        <strong>{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}</strong>.
-
+                        <div class="foto-identificacao" aria-hidden="true">♡</div>
                     {% endif %}
+                    <div class="texto-identificacao">
+                        Seu personagem<br>
+                        <strong>{{ personagem_proprio.nome if personagem_proprio and personagem_proprio.nome else 'Perfil anônimo' }}</strong>
+                    </div>
+                </div>
 
+                <div class="identificacao-participante">
+                    {% if personagem_outro and personagem_outro.imagem %}
+                        <img
+                            src="{{ url_for('static', filename=personagem_outro.imagem) }}"
+                            alt="Personagem da outra pessoa"
+                            class="foto-identificacao"
+                            onerror="this.style.display='none';"
+                        >
+                    {% else %}
+                        <div class="foto-identificacao" aria-hidden="true">♡</div>
+                    {% endif %}
+                    <div class="texto-identificacao">
+                        {% if papel == "estudante" %}
+                            Pessoa que acolhe<br>
+                        {% else %}
+                            Pessoa acolhida<br>
+                        {% endif %}
+                        <strong>{{ personagem_outro.nome if personagem_outro and personagem_outro.nome else 'Perfil anônimo' }}</strong>
+                    </div>
                 </div>
 
             </div>

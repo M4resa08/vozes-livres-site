@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -112,15 +111,24 @@
         }
 
         .avatar-ouvinte {
-            width: 48px;
-            height: 48px;
+            width: 58px;
+            height: 58px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 15px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 16px;
             background: #E8F3ED;
             color: #28664F;
             font-size: 25px;
+        }
+
+        .avatar-ouvinte img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .perfil-identificacao h3 {
@@ -625,15 +633,24 @@
         }
 
         .solicitacao-avatar {
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
             border-radius: 13px;
             background: #E8F3ED;
             color: #28664F;
             font-size: 22px;
+        }
+
+        .solicitacao-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .solicitacao-cabecalho h3 {
@@ -845,7 +862,17 @@
 
                 <div class="perfil-identificacao">
 
-                    <div class="avatar-ouvinte">♡</div>
+                    <div class="avatar-ouvinte">
+                        {% if usuario.personagem_imagem %}
+                            <img
+                                src="{{ url_for('static', filename=usuario.personagem_imagem) }}"
+                                alt="Personagem {{ usuario.personagem_nome or 'do ouvinte' }}"
+                                onerror="this.style.display='none'; this.parentElement.textContent='♡';"
+                            >
+                        {% else %}
+                            ♡
+                        {% endif %}
+                    </div>
 
                     <div>
                         <h3>{{ usuario.identificador }}</h3>
@@ -1247,7 +1274,17 @@
 
                             <div class="solicitacao-cabecalho">
 
-                                <div class="solicitacao-avatar">♡</div>
+                                <div class="solicitacao-avatar">
+                                    {% if estudante.personagem_imagem %}
+                                        <img
+                                            src="{{ url_for('static', filename=estudante.personagem_imagem) }}"
+                                            alt="Personagem da pessoa acolhida"
+                                            onerror="this.style.display='none'; this.parentElement.textContent='♡';"
+                                        >
+                                    {% else %}
+                                        ♡
+                                    {% endif %}
+                                </div>
 
                                 <div>
                                     <h3>Solicitação #{{ estudante.id }}</h3>

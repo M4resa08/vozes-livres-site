@@ -616,9 +616,40 @@ def ouvinte():
         flash("Sua conta não está habilitada para acessar o painel.", "erro")
         return redirect(url_for("login_ouvinte"))
 
+    # Contas criadas antes do cadastro de personagens podem estar sem imagem.
+    # Nesse caso, atribui um personagem ativo e busca seus dados novamente.
+    if not usuario["personagem_id"] or not usuario["personagem_imagem"]:
+        novo_personagem_id = sortear_personagem(conexao)
+        if novo_personagem_id is not None:
+            conexao.execute("""
+                UPDATE usuarios
+                SET personagem_id = ?
+                WHERE id = ? AND papel = 'ouvinte'
+            """, (novo_personagem_id, session["usuario_id"]))
+            usuario = conexao.execute("""
+                SELECT
+                    usuarios.identificador,
+                    usuarios.codigo,
+                    usuarios.personagem_id,
+                    personagens.nome AS personagem_nome,
+                    personagens.imagem AS personagem_imagem,
+                    perfis_ouvintes.pontos,
+                    perfis_ouvintes.media,
+                    perfis_ouvintes.status,
+                    perfis_ouvintes.disponivel
+                FROM usuarios
+                LEFT JOIN personagens
+                    ON usuarios.personagem_id = personagens.id
+                LEFT JOIN perfis_ouvintes
+                    ON usuarios.id = perfis_ouvintes.usuario_id
+                WHERE usuarios.id = ?
+            """, (session["usuario_id"],)).fetchone()
+            conexao.commit()
+
     fila = conexao.execute("""
         SELECT
             fila_espera.id,
+            fila_espera.codigo_anonimo,
             fila_espera.sentimento,
             fila_espera.criado_em,
             personagens.nome AS personagem_nome,
@@ -652,7 +683,6 @@ def ouvinte():
         fila=fila,
         token=obter_token()
     )
-
 
 # --------------------------------------------------
 # FICAR DISPONÍVEL OU INDISPONÍVEL
