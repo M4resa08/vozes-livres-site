@@ -191,6 +191,89 @@
         .aviso-privacidade {
             margin-top: 20px;
             line-height: 1.6;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .sentimentos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .opcao-sentimento {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 112px;
+            padding: 12px 7px;
+            background: #fafcfb;
+            border: 1px solid #e1ebe3;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .opcao-sentimento:hover {
+            border-color: #9bc7a6;
+            background: #f1f8f3;
+        }
+
+        .opcao-sentimento:has(input:checked) {
+            border: 2px solid #4b9563;
+            background: #edf7ef;
+        }
+
+        .opcao-sentimento input {
+            accent-color: #34784b;
+        }
+
+        .opcao-sentimento span {
+            font-size: 27px;
+        }
+
+        .opcao-sentimento strong {
+            color: #4b6251;
+            font-size: 13px;
+        }
+
+        .botao-formulario {
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .aviso-privacidade {
+            text-align: center;
+            margin-top: 13px;
+        }
+
+        .link-voltar {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #39744e;
+        }
+
+        .mensagem {
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .painel-acolhido {
+                padding: 20px 15px;
+                margin: 18px auto;
+            }
+
+            .sentimentos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 9px;
+            }
+
+            .opcao-sentimento {
+                min-height: 105px;
+            }
         }
 
         /* RESPONSIVIDADE */
@@ -236,7 +319,7 @@
 
         <section class="painel painel-acolhido">
 
-            <div class="icone-grande">♡</div>
+            <div class="cabecalho-acolhido">
 
             <span class="destaque">
                 UM MOMENTO PARA VOCÊ
@@ -266,7 +349,7 @@
                     Não precisamos saber seu nome, e-mail ou matrícula.
                 </p>
 
-            </div>
+            </section>
 
 
             <!-- ORIENTAÇÕES -->
@@ -355,17 +438,30 @@
                 </div>
 
 
-                <div class="aviso-limites">
+                    <div class="orientacao-item">
+                        <span>💬</span>
+                        <p>
+                            <strong>Fale no seu tempo.</strong>
+                            Você pode conversar sobre o que está sentindo,
+                            sem obrigação de contar algo que não deseja.
+                        </p>
+                    </div>
 
                     <strong>Uma informação importante</strong>
 
-                    <p>
-                        O Vozes Livres oferece acolhimento entre estudantes
-                        e não substitui acompanhamento psicológico,
-                        atendimento médico ou serviços de emergência.
-                        Se estiver em perigo imediato, procure ajuda
-                        profissional ou um serviço de emergência.
-                    </p>
+                    <div class="aviso-limites">
+
+                        <strong>Uma informação importante:</strong>
+
+                        <p>
+                            O Vozes Livres oferece acolhimento entre estudantes
+                            e não substitui acompanhamento psicológico,
+                            atendimento médico ou serviços de emergência.
+                            Se estiver em perigo imediato, procure ajuda
+                            profissional ou um serviço de emergência.
+                        </p>
+
+                    </div>
 
                 </div>
 
@@ -535,6 +631,21 @@
     <footer>
         <p>Vozes Livres ♡ — Um espaço de escuta, respeito e cuidado.</p>
     </footer>
+
+    <script>
+        function alternarOrientacoes() {
+            const orientacoes = document.getElementById("orientacoes-acolhimento");
+            const botao = document.getElementById("botao-orientacoes");
+
+            orientacoes.classList.toggle("aberto");
+
+            if (orientacoes.classList.contains("aberto")) {
+                botao.textContent = "Recolher orientações";
+            } else {
+                botao.textContent = "Mostrar orientações";
+            }
+        }
+    </script>
 
 </body>
 </html>

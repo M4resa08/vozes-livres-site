@@ -239,7 +239,22 @@ def contem_termo(texto, termos):
             + r"(?!\w)"
         )
 
-        if re.search(padrao, texto):
+def contem_termo(texto, termos):
+
+    normalizado, compacto = preparar_texto(texto)
+
+    for termo in termos:
+
+        termo_normalizado, termo_compacto = preparar_texto(termo)
+
+        # Procura a expressão na escrita normal
+        padrao = r"(?<!\w)" + re.escape(termo_normalizado) + r"(?!\w)"
+
+        if re.search(padrao, normalizado):
+            return True
+
+        # Procura também com espaços e pontuação removidos
+        if termo_compacto and termo_compacto in compacto:
             return True
 
     return False

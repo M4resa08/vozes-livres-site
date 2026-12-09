@@ -29,6 +29,8 @@
             margin: auto;
         }
 
+        /* CABEÇALHO */
+
         header {
             display: flex;
             justify-content: space-between;
@@ -64,6 +66,11 @@
             font-weight: 800;
         }
 
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 28px;
+        }
+
         header p {
             margin: 5px 0 0;
             color: var(--texto-suave);
@@ -86,6 +93,12 @@
         .botao-sair:hover {
             background: #FBE8E4;
         }
+
+        .botao-sair:hover {
+            background: #f1d6d2;
+        }
+
+        /* SEÇÕES */
 
         .secao {
             margin-bottom: 25px;
@@ -112,6 +125,35 @@
             font-size: 17px;
             font-weight: 750;
         }
+
+        .secao h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* PERSONAGENS */
+
+        .secao-personagens p {
+            margin: 0 0 12px;
+            color: #536b5d;
+            line-height: 1.5;
+        }
+
+        .link-personagens {
+            display: inline-block;
+            margin-top: 3px;
+
+            color: #34704d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .link-personagens:hover {
+            text-decoration: underline;
+        }
+
+        /* TABELAS */
 
         .tabela-container {
             width: 100%;
@@ -154,6 +196,8 @@
             background: #FAFCFA;
         }
 
+        /* STATUS */
+
         .status {
             display: inline-flex;
             align-items: center;
@@ -188,6 +232,8 @@
             font-weight: 700;
         }
 
+        /* BOTÕES */
+
         .botao-detalhes {
             display: inline-flex;
             align-items: center;
@@ -197,6 +243,7 @@
             background: var(--verde);
             color: white;
             text-decoration: none;
+
             font-size: 12px;
             font-weight: 600;
             transition: background 0.2s;
@@ -204,6 +251,10 @@
 
         .botao-detalhes:hover {
             background: var(--verde-escuro);
+        }
+
+        .botao-detalhes:hover {
+            background: #2d704d;
         }
 
         .botao-reativar {
@@ -223,6 +274,16 @@
             background: #D8EBDD;
         }
 
+        .botao-reativar:hover {
+            background: #c5e8d2;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ESTADO VAZIO */
+
         .vazio {
             margin: 0;
             padding: 30px 15px;
@@ -233,6 +294,8 @@
             font-size: 13px;
             text-align: center;
         }
+
+        /* CELULARES */
 
         @media (max-width: 600px) {
             body {
@@ -254,6 +317,15 @@
             header p {
                 font-size: 13px;
                 line-height: 1.5;
+            }
+
+            header {
+                padding: 18px;
+                margin-bottom: 18px;
+            }
+
+            header h1 {
+                font-size: 23px;
             }
 
             .secao {
@@ -278,6 +350,8 @@
 <body>
 
     <main class="container">
+
+        <!-- CABEÇALHO PRINCIPAL -->
 
         <header>
 
@@ -310,6 +384,30 @@
             </form>
 
         </header>
+
+
+        <!-- GERENCIAMENTO DE PERSONAGENS -->
+
+        <section class="secao secao-personagens">
+
+            <h2>🎭 Personagens</h2>
+
+            <p>
+                Cadastre personagens e controle quais podem ser sorteados
+                para estudantes e ouvintes.
+            </p>
+
+            <a
+                href="{{ url_for('admin_personagens') }}"
+                class="link-personagens"
+            >
+                Gerenciar personagens →
+            </a>
+
+        </section>
+
+
+        <!-- DENÚNCIAS RECEBIDAS -->
 
         <section class="secao">
 
@@ -402,6 +500,9 @@
             {% endif %}
 
         </section>
+
+
+        <!-- GERENCIAMENTO DE OUVINTES -->
 
         <section class="secao">
 

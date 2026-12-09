@@ -308,8 +308,12 @@
             font-size: 28px;
         }
 
-        .conteudo-guia {
-            display: none;
+        .painel-disponibilidade {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .conteudo-guia.aberto {
@@ -965,7 +969,8 @@
 
                 <span class="guia-coracao">♡</span>
 
-            </div>
+                        <form method="POST"
+                              action="{{ url_for('trocar_personagem') }}">
 
             <div class="conteudo-guia" id="conteudo-guia">
 
@@ -1154,7 +1159,10 @@
 
             <div class="disponibilidade-card">
 
-                {% if usuario.disponivel %}
+                    {% if usuario.disponivel %}
+                        <p class="status-disponivel">
+                            Você está disponível para atender.
+                        </p>
 
                     <div class="status-disponibilidade disponivel">
                         <span class="status-ponto"></span>
@@ -1166,13 +1174,11 @@
                         enquanto você estiver disponível.
                     </p>
 
-                    <form method="POST"
-                          action="{{ url_for('disponibilidade') }}">
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ obter_token() }}">
 
-                        <input type="hidden"
-                               name="csrf_token"
-                               value="{{ obter_token() }}">
-
+                    {% if usuario.disponivel %}
                         <button type="submit"
                                 class="botao botao-secundario">
                             Ficar indisponível
@@ -1202,10 +1208,11 @@
                         <button type="submit" class="botao">
                             Ficar disponível
                         </button>
+                    {% endif %}
 
-                    </form>
+                </form>
 
-                {% endif %}
+            </section>
 
             </div>
 
@@ -1488,7 +1495,6 @@
                 }
 
             }
-
         }
 
         // Atualiza a fila a cada 15 segundos.
